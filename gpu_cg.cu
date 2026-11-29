@@ -15,7 +15,9 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <iomanip>
 #include <limits>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -26,6 +28,7 @@
 #include "rcm.h"
 #include "spmv.h"
 #include "spmv_kernels.cuh"
+#include "solver.cpp"  // Shared host-side extended residual/refinement utilities.
 
 #define CUDA_CHECK(x)                                                      \
     do {                                                                   \
@@ -41,11 +44,13 @@ namespace {
 
 constexpr int kThreads = 256;
 constexpr int kMaxDotBlocks = 1024;
-constexpr int kMaxIterations = 50000;
-constexpr double kRtol = 1e-8;
+int kMaxIterations = 50000;
+double kRtol = 1e-8;
 constexpr double kAtol = 0.0;
-constexpr int kWarmups = 1;
-constexpr int kRepeats = 5;
+int kWarmups = 1;
+int kRepeats = 5;
+std::string solver_method = "jacobi_pcg";
+std::string rhs_kind = "ones";
 constexpr int kCheckInterval = 50;
 
 constexpr int kRunning = 0;
@@ -60,8 +65,11 @@ struct GpuCgResult {
     double residual_norm = std::numeric_limits<double>::infinity();
     double relative_residual = std::numeric_limits<double>::infinity();
     double solve_ms = 0.0;
+    double download_ms = 0.0;
     std::string status = "numerical_failure";
     std::vector<double> x;
+    fem::ExtendedVector x_extended;
+    int refinement_steps = 0;
 };
 
 __global__ void dot_kernel(
@@ -368,6 +376,8 @@ double stable_norm(const std::vector<double>& values)
     for (double v : values) {
         const long double mag = std::abs(static_cast<long double>(v));
 
+        if (!std::isfinite(mag)) return std::numeric_limits<double>::infinity();
+
         if (mag == 0.0L) {
             continue;
         }
@@ -469,6 +479,7 @@ struct DeviceProblem {
     bool graph_ready = false;
 
     double setup_ms = 0.0;
+    double graph_setup_ms = 0.0;
 
     DeviceProblem(
         const CSR& A,
@@ -479,8 +490,8 @@ struct DeviceProblem {
 
         const auto start = std::chrono::steady_clock::now();
 
-        const std::vector<double> h_inverse_diagonal =
-            build_jacobi_inverse(A);
+        const std::vector<double> h_inverse_diagonal = solver_method == "cg"
+            ? std::vector<double>(static_cast<std::size_t>(n), 1.0) : build_jacobi_inverse(A);
 
         CUDA_CHECK(cudaMalloc(
             &rowIdx,
@@ -631,6 +642,8 @@ struct DeviceProblem {
             return;
         }
 
+        const auto graph_start = std::chrono::steady_clock::now();
+
         CUDA_CHECK(cudaStreamBeginCapture(
             graph_stream,
             cudaStreamCaptureModeGlobal));
@@ -680,22 +693,30 @@ struct DeviceProblem {
             0));
 
         graph_ready = true;
+        graph_setup_ms = std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - graph_start).count();
     }
 };
 
 GpuCgResult solve_gpu(
     DeviceProblem& d,
     const CSR& A,
-    const std::vector<double>& rhs)
+    const std::vector<double>& rhs,
+    double tolerance_override = -1.0,
+    int iteration_budget = -1)
 {
     GpuCgResult result;
 
     const int n = d.n;
     const int blocks = blocks_for(n);
+    double* const starting_rho = d.rho;
 
     const double bnorm = stable_norm(rhs);
-    const double tolerance = std::max(kAtol, kRtol * bnorm);
+    const double tolerance = tolerance_override >= 0 ? tolerance_override : std::max(kAtol, kRtol * bnorm);
+    const int budget = iteration_budget >= 0 ? iteration_budget : kMaxIterations;
     const double tolerance_sq = tolerance * tolerance;
+
+    d.build_graph(tolerance_sq, blocks);
 
     const auto start = std::chrono::steady_clock::now();
 
@@ -734,10 +755,29 @@ GpuCgResult solve_gpu(
 
         int completed = 0;
 
-        while (completed < kMaxIterations) {
-            CUDA_CHECK(cudaGraphLaunch(
-                d.graph_exec,
-                d.graph_stream));
+        while (completed < budget) {
+            const int steps = std::min(kCheckInterval, budget - completed);
+            if (steps == kCheckInterval) {
+                CUDA_CHECK(cudaGraphLaunch(d.graph_exec, d.graph_stream));
+            } else {
+                // A short final interval also handles residual restarts without
+                // exceeding the user's iteration budget. Reuse the same kernels.
+                for (int step = 0; step < steps; ++step) {
+                    CUDA_CHECK(cudaMemsetAsync(d.pAp, 0, sizeof(double), d.graph_stream));
+                    spmv_warp_dot(n, d.rowIdx, d.colIdx, d.vals, d.p, d.Ap,
+                                  d.pAp, d.graph_stream);
+                    CUDA_CHECK(cudaMemsetAsync(d.rho_new, 0, sizeof(double), d.graph_stream));
+                    CUDA_CHECK(cudaMemsetAsync(d.rr_new, 0, sizeof(double), d.graph_stream));
+                    update_x_r_z_kernel<<<blocks, kThreads, 0, d.graph_stream>>>(
+                        n, d.x, d.r, d.z, d.p, d.Ap, d.inverse_diagonal,
+                        d.rho, d.pAp, d.rho_new, d.rr_new, d.status);
+                    update_p_kernel<<<blocks, kThreads, 0, d.graph_stream>>>(
+                        n, d.z, d.p, d.rho, d.rho_new, d.rr_new,
+                        tolerance_sq, d.status, step + 1);
+                    CUDA_CHECK(cudaGetLastError());
+                    std::swap(d.rho, d.rho_new);
+                }
+            }
 
             int h_status = kRunning;
 
@@ -751,14 +791,14 @@ GpuCgResult solve_gpu(
             CUDA_CHECK(cudaStreamSynchronize(d.graph_stream));
 
             if (h_status == kNonpositiveCurvature) {
-                completed += kCheckInterval;
+                completed += steps;
                 result.iterations = completed;
                 result.status = "nonpositive_curvature";
                 break;
             }
 
             if (h_status == kNumericalFailure) {
-                completed += kCheckInterval;
+                completed += steps;
                 result.iterations = completed;
                 result.status = "numerical_failure";
                 break;
@@ -828,7 +868,7 @@ GpuCgResult solve_gpu(
                 continue;
             }
 
-            completed += kCheckInterval;
+            completed += steps;
             result.iterations = completed;
         }
     }
@@ -839,6 +879,11 @@ GpuCgResult solve_gpu(
         std::chrono::duration<double, std::milli>(
             std::chrono::steady_clock::now() - start).count();
 
+    // A short odd interval swaps host pointer roles; the cached graph retains
+    // its original addresses for the next solve.
+    if (d.rho != starting_rho) std::swap(d.rho, d.rho_new);
+
+    const auto download_start = std::chrono::steady_clock::now();
     result.x.resize(static_cast<std::size_t>(n));
 
     CUDA_CHECK(cudaMemcpy(
@@ -847,43 +892,133 @@ GpuCgResult solve_gpu(
         static_cast<std::size_t>(n) * sizeof(double),
         cudaMemcpyDeviceToHost));
 
-    result.relative_residual =
-        cpu_relative_residual(A, rhs, result.x);
-
-    result.residual_norm =
-        result.relative_residual * bnorm;
-
-    if (result.status == "converged" &&
-        (!std::isfinite(result.relative_residual) ||
-         result.relative_residual > kRtol)) {
-        result.status = "numerical_failure";
-    }
+    result.download_ms = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - download_start).count();
 
     return result;
 }
 
+// Host-assisted mixed-precision refinement. Matrix and FP64 correction solves
+// stay on the GPU; residuals and the accumulated solution use host long double.
+GpuCgResult solve_gpu_refined(DeviceProblem& device, const CSR& a,
+                              const std::vector<double>& rhs) {
+    if (std::numeric_limits<long double>::digits <= std::numeric_limits<double>::digits)
+        throw std::runtime_error("Refined PCG requires long double wider than double");
+    constexpr double inner_tolerance = 1e-2;
+    device.build_graph(inner_tolerance * inner_tolerance, blocks_for(device.n));
+    const auto start = std::chrono::steady_clock::now();
+    GpuCgResult result;
+    result.x_extended.assign(rhs.size(), 0.0L);
+    const long double b_norm = fem::extended_vector_norm(fem::ExtendedVector(rhs.begin(), rhs.end()));
+    const long double tolerance = std::max(static_cast<long double>(kAtol), kRtol * b_norm);
+    auto finish = [&](const char* status) {
+        const long double actual = fem::true_residual_norm_extended(a, rhs, result.x_extended);
+        result.residual_norm = static_cast<double>(actual);
+        result.relative_residual = static_cast<double>(b_norm > 0 ? actual / b_norm : actual);
+        result.status = std::isfinite(actual) && actual <= tolerance ? "converged" : status;
+        result.x.resize(rhs.size());
+        for (std::size_t i = 0; i < rhs.size(); ++i)
+            result.x[i] = static_cast<double>(result.x_extended[i]);
+        const double wall_ms = std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - start).count();
+        // Correction downloads are reported separately, without double counting.
+        result.solve_ms = std::max(0.0, wall_ms - result.download_ms);
+        return result;
+    };
+    constexpr int max_refinements = 12;
+    for (int outer = 0; outer <= max_refinements; ++outer) {
+        const auto r = fem::extended_residual(a, rhs, result.x_extended);
+        const long double r_norm = fem::extended_vector_norm(r);
+        if (!std::isfinite(r_norm)) return finish("numerical_failure");
+        if (r_norm <= tolerance) return finish("converged");
+        if (result.iterations >= kMaxIterations) return finish("max_iterations");
+        if (outer == max_refinements) return finish("precision_limit");
+        std::vector<double> normalized_rhs(r.size());
+        for (std::size_t i = 0; i < r.size(); ++i)
+            normalized_rhs[i] = static_cast<double>(r[i] / r_norm);
+        CUDA_CHECK(cudaMemcpy(device.b, normalized_rhs.data(), normalized_rhs.size() * sizeof(double),
+                              cudaMemcpyHostToDevice));
+        const auto inner = solve_gpu(device, a, normalized_rhs, inner_tolerance,
+                                     kMaxIterations - result.iterations);
+        result.iterations += inner.iterations;
+        result.download_ms += inner.download_ms;
+        if (inner.status != "converged" && inner.status != "max_iterations")
+            return finish(inner.status.c_str());
+        if (!std::all_of(inner.x.begin(), inner.x.end(), [](double v) { return std::isfinite(v); }))
+            return finish("numerical_failure");
+        for (std::size_t i = 0; i < result.x_extended.size(); ++i)
+            result.x_extended[i] += r_norm * static_cast<long double>(inner.x[i]);
+        ++result.refinement_steps;
+    }
+    return finish("precision_limit");
+}
+
 void write_header(std::ofstream& out)
 {
+    out << std::setprecision(17);
     out
         << "matrix,n,nnz,ordering,backend,"
            "repeat,solve_ms,iterations,"
            "relative_residual,status,correct,"
            "reordering_ms,rhs_permutation_ms,"
            "gpu_setup_ms,solve_plus_setup_ms,"
-           "end_to_end_ms,rtol,atol,"
-           "max_iterations\n";
+           "accounted_total_ms,rtol,atol,"
+           "max_iterations,solver,rhs,graph_setup_ms,solution_download_ms,verification_ms,verified_solve_ms,"
+           "solution_precision,refinement_steps,residual_precision\n";
 }
 
-void run_ordering(
+bool run_ordering(
     const std::string& matrix_name,
     const char* ordering,
     const CSR& A,
     const std::vector<double>& rhs,
     double reordering_ms,
     double rhs_permutation_ms,
+    const CSR& original,
+    const std::vector<double>& original_rhs,
+    const std::vector<int>& new_to_old,
     std::ofstream& out)
 {
     DeviceProblem device(A, rhs);
+    bool all_correct = true;
+    auto solve = [&] {
+        return solver_method == "jacobi_pcg_refined" ? solve_gpu_refined(device, A, rhs) : solve_gpu(device, A, rhs);
+    };
+    auto verify = [&](GpuCgResult& result) {
+        if (!result.x_extended.empty()) {
+            auto restored = result.x_extended;
+            if (!new_to_old.empty()) {
+                if (new_to_old.size() != restored.size())
+                    throw std::invalid_argument("Permutation dimension mismatch");
+                for (std::size_t i = 0; i < restored.size(); ++i)
+                    restored[static_cast<std::size_t>(new_to_old[i])] = result.x_extended[i];
+            }
+            const long double residual = fem::true_residual_norm_extended(original, original_rhs, restored);
+            const long double b_norm = fem::extended_vector_norm(fem::ExtendedVector(original_rhs.begin(), original_rhs.end()));
+            result.residual_norm = static_cast<double>(residual);
+            result.relative_residual = static_cast<double>(b_norm > 0 ? residual / b_norm : residual);
+            const bool correct = result.status == "converged" && std::isfinite(residual) &&
+                residual <= std::max(static_cast<long double>(kAtol), kRtol * b_norm);
+            if (!correct && result.status == "converged") result.status = "numerical_failure";
+            return correct;
+        }
+        auto restored = result.x;
+        if (!new_to_old.empty()) {
+            if (new_to_old.size() != restored.size())
+                throw std::invalid_argument("Permutation dimension mismatch");
+            for (std::size_t i = 0; i < restored.size(); ++i)
+                restored[static_cast<std::size_t>(new_to_old[i])] = result.x[i];
+        }
+        const bool finite = std::all_of(restored.begin(), restored.end(),
+                                       [](double v) { return std::isfinite(v); });
+        result.relative_residual = finite ? cpu_relative_residual(original, original_rhs, restored)
+            : std::numeric_limits<double>::infinity();
+        result.residual_norm = result.relative_residual * stable_norm(original_rhs);
+        const bool correct = result.status == "converged" &&
+            std::isfinite(result.relative_residual) && result.relative_residual <= kRtol;
+        if (!correct && result.status == "converged") result.status = "numerical_failure";
+        return correct;
+    };
 
     std::printf(
         "%s / %s: n=%d nnz=%zu setup=%.3f ms\n",
@@ -894,8 +1029,8 @@ void run_ordering(
         device.setup_ms);
 
     for (int w = 0; w < kWarmups; ++w) {
-        const GpuCgResult warm =
-            solve_gpu(device, A, rhs);
+        GpuCgResult warm = solve();
+        all_correct = verify(warm) && all_correct;
 
         std::printf(
             "  warmup: %s, %d iterations, rel=%.3e\n",
@@ -904,29 +1039,29 @@ void run_ordering(
             warm.relative_residual);
     }
 
+    const bool warmups_correct = all_correct;
     for (int repeat = 0; repeat < kRepeats; ++repeat) {
-        const GpuCgResult result =
-            solve_gpu(device, A, rhs);
-
-        const bool correct =
-            result.status == "converged" &&
-            std::isfinite(result.relative_residual) &&
-            result.relative_residual <= kRtol;
+        GpuCgResult result = solve();
+        const auto verification_start = std::chrono::steady_clock::now();
+        const bool correct = verify(result) && warmups_correct;
+        const double verification_ms = std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now() - verification_start).count();
+        all_correct = correct && all_correct;
 
         const double solve_plus_setup =
             result.solve_ms + device.setup_ms;
 
-        const double end_to_end =
+        const double accounted_total =
             solve_plus_setup +
             reordering_ms +
-            rhs_permutation_ms;
+            rhs_permutation_ms + device.graph_setup_ms + result.download_ms + verification_ms;
 
         out
             << '"' << matrix_name << '"'
             << ',' << A.numRows
             << ',' << A.vals.size()
             << ',' << ordering
-            << ',' << "gpu_warp_jacobi_pcg"
+            << ',' << (solver_method == "jacobi_pcg_refined" ? "gpu_host_refined_jacobi_pcg" : "gpu_warp_" + solver_method)
             << ',' << repeat
             << ',' << result.solve_ms
             << ',' << result.iterations
@@ -937,13 +1072,23 @@ void run_ordering(
             << ',' << rhs_permutation_ms
             << ',' << device.setup_ms
             << ',' << solve_plus_setup
-            << ',' << end_to_end
+            << ',' << accounted_total
             << ',' << kRtol
             << ',' << kAtol
             << ',' << kMaxIterations
+            << ',' << solver_method
+            << ',' << rhs_kind
+            << ',' << device.graph_setup_ms
+            << ',' << result.download_ms
+            << ',' << verification_ms
+            << ',' << result.solve_ms + result.download_ms + verification_ms
+            << ',' << (result.x_extended.empty() ? "fp64" : "host_extended")
+            << ',' << result.refinement_steps
+            << ',' << (result.x_extended.empty() ? "fp64_spmv" : "compensated_long_double")
             << '\n';
 
         out.flush();
+        if (!out) throw std::runtime_error("Failed writing benchmark CSV");
 
         std::printf(
             "  repeat %d: %.3f ms, "
@@ -955,23 +1100,59 @@ void run_ordering(
             result.status.c_str(),
             correct ? " [OK]" : " [FAIL]");
     }
+    return all_correct;
 }
 
 } // namespace
 
 int main(int argc, char** argv)
 {
-    if (argc != 3) {
+    if (argc < 3) {
         std::fprintf(
             stderr,
-            "Usage: %s INPUT.mtx OUTPUT.csv\n",
+            "Usage: %s INPUT.mtx OUTPUT.csv [--solver cg|jacobi_pcg|jacobi_pcg_refined] "
+            "[--max-iterations N] [--repeats N] [--warmups N] "
+            "[--rtol R] [--rhs ones|known]\n",
             argv[0]);
 
         return 1;
     }
 
     try {
+        for (int i = 3; i < argc; ++i) {
+            const std::string flag = argv[i];
+            if (i + 1 == argc) throw std::invalid_argument("Missing value for " + flag);
+            const std::string value = argv[++i];
+            std::size_t consumed = 0;
+            auto integer = [&] {
+                const int result = std::stoi(value, &consumed);
+                if (consumed != value.size()) throw std::invalid_argument("Invalid integer: " + value);
+                return result;
+            };
+            if (flag == "--solver") solver_method = value;
+            else if (flag == "--rhs") rhs_kind = value;
+            else if (flag == "--max-iterations") kMaxIterations = integer();
+            else if (flag == "--repeats") kRepeats = integer();
+            else if (flag == "--warmups") kWarmups = integer();
+            else if (flag == "--rtol") {
+                kRtol = std::stod(value, &consumed);
+                if (consumed != value.size()) throw std::invalid_argument("Invalid tolerance");
+            } else throw std::invalid_argument("Unknown option: " + flag);
+        }
+        if ((solver_method != "cg" && solver_method != "jacobi_pcg" && solver_method != "jacobi_pcg_refined") ||
+            (rhs_kind != "ones" && rhs_kind != "known") || kMaxIterations < 0 ||
+            kRepeats < 1 || kWarmups < 0 ||
+            !std::isfinite(kRtol) || kRtol < 0)
+            throw std::invalid_argument("Invalid solver or run settings");
         CUDA_CHECK(cudaFree(0));
+
+        int device_id = 0;
+        cudaDeviceProp properties{};
+        CUDA_CHECK(cudaGetDevice(&device_id));
+        CUDA_CHECK(cudaGetDeviceProperties(&properties, device_id));
+        std::printf("GPU: %s; memory: %.0f MiB; CUDA runtime: %d; solver: %s; rhs: %s\n",
+                    properties.name, properties.totalGlobalMem / (1024.0 * 1024.0),
+                    CUDART_VERSION, solver_method.c_str(), rhs_kind.c_str());
 
         const std::string input = argv[1];
         const std::string output = argv[2];
@@ -988,9 +1169,15 @@ int main(int argc, char** argv)
                 "PCG requires a nonempty square matrix");
         }
 
-        const std::vector<double> rhs(
+        std::vector<double> rhs(
             static_cast<std::size_t>(original.numRows),
             1.0);
+        if (rhs_kind == "known") {
+            std::vector<double> known_solution(rhs.size());
+            for (std::size_t i = 0; i < known_solution.size(); ++i)
+                known_solution[i] = 1.0 + static_cast<double>(i % 7) / 7.0;
+            spmv_serial(original, known_solution, rhs);
+        }
 
         const auto rcm_start =
             std::chrono::steady_clock::now();
@@ -1031,25 +1218,31 @@ int main(int argc, char** argv)
             matrix_bandwidth(reordered),
             rcm_ms);
 
-        run_ordering(
+        const bool original_correct = run_ordering(
             matrix_name,
             "original",
             original,
             rhs,
             0.0,
             0.0,
+            original,
+            rhs,
+            {},
             out);
 
-        run_ordering(
+        const bool reordered_correct = run_ordering(
             matrix_name,
             "reordered",
             reordered,
             reordered_rhs,
             rcm_ms,
             rhs_permutation_ms,
+            original,
+            rhs,
+            permutation,
             out);
 
-        return 0;
+        return original_correct && reordered_correct ? 0 : 2;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "%s\n", e.what());
         return 1;

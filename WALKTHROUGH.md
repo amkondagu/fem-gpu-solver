@@ -1,15 +1,15 @@
 # Walk through your part of the FEM project
 
 Your additions are **solver.cpp**, **benchmark.cpp**, **plot_results.py**, and this
-guide. The other repository files belong to the existing project. No extra
-reader, general SpMV kernel, RCM implementation, build system, logs or result
-bundles are included in this version.
+guide. The team supplies the reader, SpMV kernels, RCM implementation and GPU
+solver. The current integration also updates the CPU/GPU drivers so they agree
+on solver selection, residual verification and timing labels.
 
 ## 1. What each file does
 
 | File | Your responsibility |
 | --- | --- |
-| `solver.cpp` | Solve `A*x=b` with Conjugate Gradient and check convergence |
+| `solver.cpp` | Solve `A*x=b` with CG or Jacobi-PCG and check convergence |
 | `benchmark.cpp` | Run supplied serial/OpenMP operations, time solves, compare original/reordered systems, write CSV |
 | `plot_results.py` | Read that CSV and plot runtime, serial speedup and reordering effects |
 
@@ -38,7 +38,7 @@ From Terminal:
 
 ```sh
 cd "$HOME/Downloads/FEM Solver Project/fem-gpu-solver"
-c++ -std=c++17 -O2 -DFEM_DEMO benchmark.cpp -o /tmp/fem_demo
+c++ -std=c++17 -O2 -Iinclude -DFEM_DEMO benchmark.cpp -o /tmp/fem_demo
 /tmp/fem_demo /tmp/fem_demo.csv
 python3 plot_results.py /tmp/fem_demo.csv --output-dir /tmp/fem_plots
 ```
@@ -90,7 +90,7 @@ OpenMP? Which mathematical operations should remain the same?
 
 ## 4. Read the CG loop in solver.cpp
 
-Start with `CgOptions`, `CgResult`, then `conjugate_gradient`. Ignore the norm
+Start with `CgOptions`, `CgResult`, then `jacobi_pcg`. Ignore the norm
 helper on your first pass. `x` is the current guess; `r=b-A*x` is the residual;
 `p` is the search direction. With a zero initial guess, `r=p=b`.
 
@@ -116,9 +116,12 @@ r_new = [-1/2, 1/4]
 beta = 1/16
 ```
 
-The second step reaches `[1/11,7/11]` in exact arithmetic. The implementation
-forms equivalent ratios using scaled norms and normalized dot products to
-reduce overflow/underflow. Those helpers support the same CG equations.
+The second step reaches `[1/11,7/11]` in exact arithmetic for plain CG.
+`conjugate_gradient` uses the same iteration loop with identity preconditioning.
+The default `jacobi_pcg` instead uses `z[i]=r[i]/A[i,i]`, starts with `p=z`,
+and replaces each `r dot r` by `r dot z`. Its search direction is
+`p=z_new+beta*p`. A positive diagonal is required, but does not prove SPD.
+Norms are scaled and dot products accumulate in long double on the CPU.
 
 **Check:** Which callback call computes `Ap`, and which loop updates `x`?
 
@@ -206,20 +209,164 @@ relative residual, status, correctness, supplied reordering cost, measured RHS
 permutation cost, and stopping settings. `run_benchmark` returns false if a
 warmup or measured solve fails. Failed measured rows remain in the CSV.
 
-`load_results` in `plot_results.py` keeps converged/correct rows. Runtime bars
-show medians and observed min/max. Serial speedup uses the same matrix and
-ordering; reordering speedup matches backend, schedule and thread count. Matrix
-sizes/tolerances must match too. Keep different machines in separate CSVs.
-The reordering plot compares solve time only; include preprocessing and any
-per-solve vector mapping before claiming application-level payback.
+`plot_results.py` reads CPU and GPU CSVs together. It writes one summary CSV,
+including failures, and focused plots for CPU/GPU speedup, static CPU thread
+scaling, RCM effects and RCM break-even. A CG-versus-PCG plot is produced when
+matching data for both methods exists. A configuration with any failed measured
+repeat is excluded from performance plots. Dimensions, tolerances, iteration
+limits, solver and RHS must match; duplicate repeats are rejected. Keep separate
+machines and independent experiments in separate input directories.
 
-For the tiny demo you will see runtime and serial-baseline speedup plots. A
-reordering plot appears only when both original and reordered data are supplied.
-These tiny timings illustrate the machinery, not meaningful performance.
+CPU/GPU speedup uses the fastest passing OpenMP configuration measured for that
+matrix. The RCM comparison keeps that CPU configuration fixed between original
+and reordered systems. RCM break-even is `ceil((RCM+RHS setup)/per-solve saving)`,
+with a minimum of one solve. It is marked Never if reordered execution is not
+faster, and Unknown if setup costs are missing. This RCM-only estimate excludes
+differences in Jacobi/GPU/graph setup and is not a claim of full application payback.
 
-Tomorrow's useful work is controlled CPU scaling/scheduling and actual team-RCM
-comparisons, plus a separate CPU hotspot profile if needed to explain scaling.
-There are no CUDA kernels here for NCU to profile. Generated CSVs/charts are
-created only when you run the program; none are stored in this clean project.
+New CSVs distinguish the following timings:
 
-**Check:** Why can SpMV get faster while the overall CG solve improves little?
+- `solve_ms`: the solver's existing timer. CPU includes internal residual checks;
+  GPU includes its device convergence checks and excludes host download/checking.
+- `verification_ms`: restoring the solution and checking the original system.
+- `verified_solve_ms`: solver + output download (GPU only) + original-system check.
+  Use this for a host-verified CPU/GPU comparison.
+- `preconditioner_setup_ms` (CPU), `gpu_setup_ms` and `graph_setup_ms` (GPU):
+  separately measured setup. Graph construction is outside the GPU solve timer.
+- `accounted_total_ms`: verified solve + reported one-time setup + RCM/RHS costs.
+  This is a sum of measured phases, excluding file input, warmups, CSV output,
+  deallocation and CUDA-context initialization; it is not complete wall-clock time.
+
+Both drivers return exit code 2 for failed warmups/measured solves and preserve
+failed measured rows. GPU reordered solutions are checked against the original
+matrix and RHS after restoring their original indices. `--rhs known` forms
+`b=A*x_known` using a nonuniform vector, making permutation checks more useful
+than an all-ones RHS alone. It certifies the residual, not forward solution error.
+
+## 9. Build and test on LS6
+
+Build CPU code with the same optimization flags used for the measurements:
+
+```bash
+module load gcc/11.2.0
+mkdir -p build
+g++ -O3 -std=c++20 -fopenmp -Iinclude run_cpu_benchmarks.cpp read_mtx.cpp src/spmv.cpp src/rcm.cpp -o build/run_cpu_benchmarks
+module load cuda/12.2
+make -f Makefile.gpu_cg
+```
+
+Run GPU commands inside an allocated GPU job. Both drivers accept `--solver cg`
+or `--solver jacobi_pcg`, `--max-iterations N`, `--repeats N`, `--warmups N`,
+`--rtol R`, and `--rhs ones|known`. CPU also accepts `--serial-only` for a short
+correctness test, and `--static-only` to compare serial with static OpenMP at
+4, 16 and 32 threads without the dynamic/guided scheduling cases.
+Defaults remain PCG, 50,000 iterations, tolerance 1e-8,
+five measured repeats, one warmup, and the all-ones RHS.
+
+```bash
+mkdir -p results/validation/cpu results/validation/gpu
+./build/run_cpu_benchmarks INPUT.mtx results/validation/cpu/test.csv --rhs known --repeats 1 --warmups 0
+./gpu_cg INPUT.mtx results/validation/gpu/test.csv --rhs known --repeats 1 --warmups 0
+module load python3/3.9.7
+python3 plot_results.py results/validation/cpu results/validation/gpu --metric verified_solve_ms --output-dir plots/validation --title 'LS6 validation'
+```
+
+Use separate directories for CG and PCG, and distinct matrix filenames within
+each directory. Pass both sets to the plotter for a preconditioning comparison.
+Historical CSVs lack the new timing fields: use `--metric solve_ms` and supply
+`--legacy-solver jacobi_pcg --legacy-rhs ones` only if their provenance confirms
+those settings. Never invent missing verified/setup timings for old CSVs.
+
+Record the commit/diff, build command, `lscpu`, GPU name from `nvidia-smi`, module
+versions, and thread placement (`OMP_PLACES`/`OMP_PROC_BIND`) for final runs.
+Both drivers print basic hardware/compiler information. NCU/NSys profiling is
+separate evidence and does not replace ordinary timings or correctness checks.
+
+## 10. Refinement for ill-conditioned SPD systems
+
+`--solver jacobi_pcg_refined` is a separate numerical method. It keeps the
+accumulated solution and computes a compensated residual in host `long double`,
+then solves normalized correction equations with ordinary FP64 Jacobi-PCG.
+The inner correction target is 1e-2; the final original-system target remains
+the requested `rtol`/`atol`. The total inner iterations share one budget rather
+than restarting the budget at every correction. Difficult cases may need an
+explicit larger budget, for example `--max-iterations 100000`.
+
+The idea is to solve `A*correction = b-A*x`, then add the correction to `x`.
+Repeating a moderately accurate correction solve can reach a much tighter final
+residual when the residual and accumulated answer retain enough precision.
+The final answer still has to pass the original convergence check. Merely
+increasing the FP64 iteration limit does not recover digits already lost when
+storing the answer. Conversely, extra precision does not remove the need for
+enough iterations on a difficult matrix.
+
+The authoritative result is `CgResult::x_extended` in this mode. `x` is a rounded
+FP64 approximation retained for compatibility; rounding can lose the requested
+accuracy. Verification restores the extended solution to original ordering
+before checking the original matrix and RHS. `solution_precision`,
+`refinement_steps`, and `residual_precision` record this distinction in the CSV.
+This mode requires a platform where `long double` has more precision than
+`double`; it rejects platforms where those formats are identical.
+
+On GPU this mode is **host-assisted refinement**: the matrix remains on GPU for
+FP64 correction solves, but host extended-precision residuals and accumulation
+are part of the algorithm. Correction RHS uploads and host work are included in
+`solve_ms`; correction downloads are counted in `solution_download_ms` and in
+`verified_solve_ms`. It must be reported separately from the GPU-resident FP64
+CG/PCG modes. Its graph setup remains a separately reported one-time cost.
+
+`precision_limit` means the extended outer refinement stopped without meeting
+the original target. Nonpositive curvature is still a failure: refinement does
+not make a non-SPD input suitable for CG. In particular, the catalogued
+non-SPD matrix [`bcsstm27`](https://sparse.tamu.edu/HB/bcsstm27) remains an expected rejection.
+
+Keep new refinement results in a separate folder from the original FP64
+benchmarks. The old measurements remain evidence of the original algorithms;
+they are not rewritten as successful refined solves.
+
+For a quick correctness check on an allocated LS6 A100 node:
+
+```bash
+mkdir -p results/refinement-check
+./build/run_cpu_benchmarks matrices/NIST_matrices/nos7.mtx results/refinement-check/cpu.csv --solver jacobi_pcg_refined --max-iterations 100000 --serial-only --repeats 1 --warmups 0
+./gpu_cg matrices/NIST_matrices/nos7.mtx results/refinement-check/gpu.csv --solver jacobi_pcg_refined --max-iterations 100000 --repeats 1 --warmups 0
+```
+
+These commands check both original and reordered systems. One repeat is a
+correctness check; use warmups and repeated measurements for performance claims.
+
+For prior art on the general extra-precision refinement idea, see
+[LAPACK's extended refinement routine](https://netlib.org/lapack/explore-html/dc/df6/group__la__gerfsx__extended_ga12f55de49a83bdc9ba9a57a1acfa0203.html).
+Our correction equations use the team's PCG operations; this code does not call
+LAPACK's LU-based routine or compute its forward-error bounds.
+
+## 11. Validated LS6 results, November 28
+
+The six previously failing SPD cases now pass on both serial CPU and A100 GPU,
+before and after RCM, using `jacobi_pcg_refined` at `rtol=1e-8`, `atol=0`,
+an all-ones RHS, and a total budget of 100,000 iterations.
+The native FP64 GPU control still fails all twelve orderings at the same budget.
+The table shows the largest final relative residual across the two orderings:
+
+| Matrix | GPU FP64 PCG, 100k | GPU refined, 100k | CPU refined, 100k |
+| --- | ---: | ---: | ---: |
+| nos7 | 2.45e-08 | 3.69e-09 | 3.8e-09 |
+| s3rmq4m1 | 1.91e-06 | 9.11e-09 | 8.79e-09 |
+| s3rmt3m1 | 2.62e-06 | 8.61e-09 | 7.67e-09 |
+| s3rmt3m3 | 2.67e-06 | 8.99e-09 | 9.29e-09 |
+| s3dkq4m2 | 0.000119 | 9.7e-09 | 9.81e-09 |
+| s3dkt3m2 | 0.000327 | 9.85e-09 | 9.77e-09 |
+
+`bcsstk11` also passes as a regression control. Across both backends this gives
+28 converged rows and four expected `bcsstm27` nonpositive-curvature rejections.
+Repeated-solve/iteration-limit checks and all 12 serial/OpenMP integration
+checks passed. The two largest cases need more than the old 50,000-iteration
+budget, and the same-budget FP64 controls show that more iterations alone did
+not resolve these failures.
+
+The new evidence is in `results/ls6-a100-refinement-2026-11-28/`: `cpu.csv`,
+`gpu.csv`, and `metadata.json`. These are single-repeat correctness checks;
+their timings are not a performance study. The metadata records builds, source
+and input hashes, precision, settings, and the same-budget FP64 control.
+The earlier performance CSVs and plots remain unchanged in
+`results/ls6-a100-2026-11-28/`.

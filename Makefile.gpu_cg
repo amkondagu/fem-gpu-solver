@@ -12,6 +12,7 @@ SOURCES = \
 	src/rcm.cpp
 
 HEADERS = \
+	solver.cpp \
 	include/read_mtx.h \
 	include/spmv.h \
 	include/rcm.h \

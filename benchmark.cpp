@@ -25,6 +25,8 @@ struct BenchmarkOptions {
     int repeats = 3;
     int warmups = 1;
     CgOptions solver;
+    std::string method = "jacobi_pcg";
+    std::string rhs_label = "unspecified";
 };
 
 namespace {
@@ -55,6 +57,7 @@ bool run_benchmark(const std::string& matrix_name, const CSR& original,
                    const std::vector<int>& new_to_old = {},
                    double reordering_ms = -1.0) {
     if (!serial_multiply || options.repeats < 1 || options.warmups < 0 ||
+        (options.method != "cg" && options.method != "jacobi_pcg" && options.method != "jacobi_pcg_refined") ||
         !std::isfinite(reordering_ms) || (reordering_ms < 0 && reordering_ms != -1.0) ||
         original.numRows != original.numCols ||
         rhs.size() != static_cast<std::size_t>(original.numRows))
@@ -90,7 +93,9 @@ bool run_benchmark(const std::string& matrix_name, const CSR& original,
     if (!csv) throw std::runtime_error("Cannot create benchmark CSV: " + csv_path);
     csv << std::setprecision(17)
         << "matrix,n,nnz,ordering,backend,schedule,threads,repeat,solve_ms,iterations,"
-           "relative_residual,status,correct,reordering_ms,rhs_permutation_ms,rtol,atol,max_iterations\n";
+           "relative_residual,status,correct,reordering_ms,rhs_permutation_ms,rtol,atol,max_iterations,"
+           "solver,rhs,preconditioner_setup_ms,verification_ms,verified_solve_ms,solve_plus_setup_ms,accounted_total_ms,"
+           "solution_precision,refinement_steps,residual_precision\n";
     const double rhs_norm = vector_norm(rhs);
     const double threshold = std::max(options.solver.atol, options.solver.rtol * rhs_norm);
     auto solver_options = options.solver;
@@ -100,29 +105,49 @@ bool run_benchmark(const std::string& matrix_name, const CSR& original,
     for (int ordering = 0; ordering < (reordered ? 2 : 1); ++ordering) {
         const CSR& matrix = ordering ? *reordered : original;
         const Vector& b = ordering ? permuted_rhs : rhs;
-        const Vector inverse_diagonal = build_jacobi_inverse(matrix);
+        const auto setup_start = Clock::now();
+        const Vector inverse_diagonal = options.method == "cg"
+            ? Vector(static_cast<std::size_t>(matrix.numRows), 1.0) : build_jacobi_inverse(matrix);
+        const double setup_ms = milliseconds(setup_start);
         for (const auto& backend : cases) {
+            auto solve = [&] {
+                return options.method == "jacobi_pcg_refined"
+                    ? refined_jacobi_pcg(matrix, b, backend.multiply, inverse_diagonal, solver_options, serial_multiply)
+                    : jacobi_pcg(matrix, b, backend.multiply, inverse_diagonal, solver_options, serial_multiply);
+            };
+            bool warmups_correct = true;
             for (int warmup = 0; warmup < options.warmups; ++warmup) {
-                auto result = jacobi_pcg(matrix, b, backend.multiply, inverse_diagonal, solver_options, serial_multiply);
+                auto result = solve();
+                warmups_correct = warmups_correct && result.status == "converged";
                 all_correct = all_correct && result.status == "converged";
             }
             for (int repeat = 0; repeat < options.repeats; ++repeat) {
                 const auto start = Clock::now();
-                const auto result = jacobi_pcg(matrix, b, backend.multiply, inverse_diagonal, solver_options, serial_multiply);
+                const auto result = solve();
                 const double solve_ms = milliseconds(start);
 
+                const auto verification_start = Clock::now();
                 // Restore the solution, then check against the ORIGINAL system.
-                Vector restored = result.x;
-                if (ordering)
-                    for (std::size_t i = 0; i < rhs.size(); ++i) restored[new_to_old[i]] = result.x[i];
-                const bool finite = std::all_of(restored.begin(), restored.end(),
-                                                [](double value) { return std::isfinite(value); });
                 double residual = std::numeric_limits<double>::infinity();
-                if (finite) {
-                    try { residual = true_residual_norm(original, rhs, restored, serial_multiply); }
-                    catch (const std::runtime_error&) { /* Preserve a failed verification row. */ }
+                if (!result.x_extended.empty()) {
+                    ExtendedVector restored = result.x_extended;
+                    if (ordering)
+                        for (std::size_t i = 0; i < rhs.size(); ++i)
+                            restored[new_to_old[i]] = result.x_extended[i];
+                    if (std::all_of(restored.begin(), restored.end(), [](long double v) { return std::isfinite(v); }))
+                        residual = static_cast<double>(true_residual_norm_extended(original, rhs, restored));
+                } else {
+                    Vector restored = result.x;
+                    if (ordering)
+                        for (std::size_t i = 0; i < rhs.size(); ++i) restored[new_to_old[i]] = result.x[i];
+                    if (std::all_of(restored.begin(), restored.end(), [](double v) { return std::isfinite(v); })) {
+                        try { residual = true_residual_norm(original, rhs, restored, serial_multiply); }
+                        catch (const std::runtime_error&) { /* Preserve a failed verification row. */ }
+                    }
                 }
-                const bool correct = result.status == "converged" && std::isfinite(residual) && residual <= threshold;
+                const bool correct = warmups_correct && result.status == "converged" &&
+                    std::isfinite(residual) && residual <= threshold;
+                const double verification_ms = milliseconds(verification_start);
                 all_correct = all_correct && correct;
                 csv << csv_quote(matrix_name) << ',' << original.numRows << ',' << original.vals.size() << ','
                     << (ordering ? "reordered" : "original") << ',' << csv_quote(backend.name) << ','
@@ -132,7 +157,15 @@ bool run_benchmark(const std::string& matrix_name, const CSR& original,
                 if (!ordering) csv << 0;
                 else if (reordering_ms >= 0) csv << reordering_ms;
                 csv << ',' << (ordering ? rhs_permutation_ms : 0) << ',' << solver_options.rtol << ','
-                    << solver_options.atol << ',' << solver_options.max_iterations << '\n';
+                    << solver_options.atol << ',' << solver_options.max_iterations << ',' << options.method
+                    << ',' << csv_quote(options.rhs_label)
+                    << ',' << setup_ms << ',' << verification_ms << ',' << solve_ms + verification_ms
+                    << ',' << solve_ms + setup_ms << ',';
+                if (!ordering || reordering_ms >= 0)
+                    csv << solve_ms + setup_ms + verification_ms +
+                        (ordering ? reordering_ms + rhs_permutation_ms : 0.0);
+                csv << ',' << (result.x_extended.empty() ? "fp64" : "extended") << ',' << result.refinement_steps
+                    << ',' << (result.x_extended.empty() ? "fp64_spmv" : "compensated_long_double") << '\n';
             }
         }
     }
