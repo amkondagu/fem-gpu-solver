@@ -74,7 +74,13 @@ Warp remains the default. Subgroups support lanes 2/4/8/16/32, `--block-threads 
 
 ## Frozen overnight runner
 
-No GitHub Actions. Run inside an allocated A100 compute-node shell with 64 CPU cores available for the default sweep. Load site GCC/CUDA and compute-sanitizer. Nsight Compute, perf, and a supported OpenMP TSAN toolchain provide additional report evidence when available. No SSH account, scheduler partition or allocation is hard-coded.
+No GitHub Actions. Submit from the integration repository root:
+
+```bash
+sbatch -A YOUR_TACC_ALLOCATION scripts/slurm/overnight.slurm
+```
+
+The wrapper uses the existing gpu-a100-small queue, requests 24 hours, resets modules, loads gcc/cuda/python3, and selects thread counts up to the available allocation. It launches `bash scripts/benchmark/run_overnight.sh`. These module names match the historical job; live site defaults and GPU compilation cannot be confirmed from a CPU-only local machine. Direct runner invocations require modules to be loaded by the caller. Load site GCC/CUDA and compute-sanitizer. Nsight Compute, perf, and a supported OpenMP TSAN toolchain provide additional report evidence when available. No SSH account, scheduler partition or allocation is hard-coded.
 
 ```bash
 # Source must be committed and clean.
@@ -92,7 +98,7 @@ The runner stops on failed builds, correctness, GPU sanitizers, input checks, A/
 2. CPU unit/correctness tests, CPU/GPU known-solution smoke tests, every subgroup width/block size/broadcast setting with a capped grid-stride loop.
 3. GPU memcheck/racecheck and separately built CPU ThreadSanitizer.
 4. CPU perf thread experiments (one parallel case, original ordering, ten measured solves to amortize input/setup) and Nsight Compute fused warp/subgroup profiles. Perf counters still include process setup and verification.
-5. Full-solver A/B on bcsstk17/18, s1rmq4m1, s2rmt3m1, and lap2d 256/512/768. CPU before-code is reviewed Aashrith merge 6434e9f; GPU reference is the retained warp path. Same machine/settings/repetitions.
+5. Full-solver A/B on bcsstk17/18, s1rmq4m1, s2rmt3m1, and lap2d 256/512/768. On allocations below 32 requested threads the historical CPU driver uses its serial-only reference to avoid its hard-coded 4/16/32-thread cases. CPU before-code is reviewed Aashrith merge 6434e9f; GPU reference is the retained warp path. Same machine/settings/repetitions.
 6. Serial/OpenMP scaling and warp/all five subgroup widths on the explicit SPD performance set, original and RCM, 1 warmup/5 measurements.
 7. Final CSV, hash and frozen-source checks.
 

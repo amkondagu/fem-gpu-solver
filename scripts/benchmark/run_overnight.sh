@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One frozen revision: preflight -> tests -> sanitizers -> profiles -> A/B -> sweep.
-# Invoke in an allocated A100 compute-node shell after loading gcc/cuda/clang.
+# Modules are loaded by scripts/slurm/overnight.slurm; direct runs need gcc/cuda loaded.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 mode=full
@@ -185,10 +185,16 @@ mkdir -p "$base"
 git archive "$baseline" solver.cpp benchmark.cpp run_cpu_benchmarks.cpp read_mtx.cpp read_mtx.h include src | tar -x -C "$base"
 run cpu-before-build g++ -O3 -march=native -std=c++20 -fopenmp -I"$base/include" \
   "$base/run_cpu_benchmarks.cpp" "$base/read_mtx.cpp" "$base/src/spmv.cpp" "$base/src/rcm.cpp" -o "$OUT/cpu-before/run_cpu_benchmarks"
+baseline_cases=(--static-only)
+# The historical driver hard-codes 4/16/32-thread cases. On smaller allocations,
+# use its serial reference rather than oversubscribing or mislabeling old timings.
+if ! python3 -c 'import os; raise SystemExit(0 if len(os.sched_getaffinity(0)) >= 32 and max(map(int, os.environ["THREADS"].split(","))) >= 32 else 1)'; then
+  baseline_cases=(--serial-only)
+fi
 for name in bcsstk17 bcsstk18 s1rmq4m1 s2rmt3m1 lap2d_256x256 lap2d_512x512 lap2d_768x768; do
   path=$(resolve "$name")
-  run cpu-before "$OUT/cpu-before/run_cpu_benchmarks" "$path" "$OUT/cpu-before/$name.csv" "${common[@]}" --static-only
-  run cpu-after build/run_cpu_benchmarks "$path" "$OUT/ab/$name-cpu.csv" "${common[@]}" --threads 4,16,32
+  run cpu-before "$OUT/cpu-before/run_cpu_benchmarks" "$path" "$OUT/cpu-before/$name.csv" "${common[@]}" "${baseline_cases[@]}"
+  run cpu-after build/run_cpu_benchmarks "$path" "$OUT/ab/$name-cpu.csv" "${common[@]}" --threads "$THREADS"
   run cpu-ab python3 scripts/validation/check_results.py --reference "$OUT/cpu-before/$name.csv" "$OUT/ab/$name-cpu.csv"
   run gpu-warp build/gpu_cg "$path" "$OUT/ab/$name-warp.csv" "${common[@]}" --spmv warp
   for lanes in 2 4 8 16 32; do
