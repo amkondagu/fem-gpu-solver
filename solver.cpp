@@ -16,10 +16,11 @@
 
 namespace fem {
 using Vector = std::vector<double>;
+using ExtendedVector = std::vector<long double>;
 using Spmv = std::function<void(const CSR&, const Vector&, Vector&)>;
 
 struct CgOptions {
-    int max_iterations = 1000;
+    int max_iterations = 50000;
     double rtol = 1e-8;
     double atol = 0.0;
     bool record_history = false;
@@ -27,6 +28,10 @@ struct CgOptions {
 
 struct CgResult {
     Vector x;
+    // Refined solves return this authoritative solution. Rounding it to x can
+    // lose the requested residual accuracy on ill-conditioned systems.
+    ExtendedVector x_extended;
+    int refinement_steps = 0;
     int iterations = 0;
     double residual_norm = 0.0;
     double relative_residual = 0.0;
@@ -39,10 +44,11 @@ bool finite_vector(const Vector& values) {
     return std::all_of(values.begin(), values.end(), [](double v) { return std::isfinite(v); });
 }
 
-long double norm(const Vector& values) {
+template<class Scalar>
+long double norm(const std::vector<Scalar>& values) {
     // Scale before squaring so large/small finite vectors do not overflow/underflow.
     long double scale = 0, sum = 1;
-    for (double value : values) {
+    for (Scalar value : values) {
         const long double magnitude = std::abs(static_cast<long double>(value));
         if (!std::isfinite(magnitude)) return magnitude;
         if (magnitude == 0) continue;
@@ -65,6 +71,12 @@ long double normalized_dot(const Vector& a, const Vector& b,
     return sum;
 }
 
+long double dot(const Vector& a, const Vector& b) {
+    long double sum = 0;
+    for (std::size_t i = 0; i < a.size(); ++i) sum += static_cast<long double>(a[i]) * b[i];
+    return sum;
+}
+
 void check_vectors(const CSR& a, const Vector& b, const Vector& x) {
     if (a.numRows < 0 || a.numCols < 0 || b.size() != static_cast<std::size_t>(a.numRows) ||
         x.size() != static_cast<std::size_t>(a.numCols) || !finite_vector(b) || !finite_vector(x))
@@ -81,9 +93,41 @@ bool residual(const CSR& a, const Vector& b, const Vector& x, const Spmv& multip
         r[i] = static_cast<double>(static_cast<long double>(b[i]) - ax[i]);
     return finite_vector(r);
 }
+
+void apply_jacobi(const Vector& inverse_diagonal, const Vector& r, Vector& z) {
+    z.resize(r.size());
+    for (std::size_t i = 0; i < r.size(); ++i) z[i] = inverse_diagonal[i] * r[i];
+}
 }  // namespace detail
 
 double vector_norm(const Vector& values) { return static_cast<double>(detail::norm(values)); }
+
+long double extended_vector_norm(const ExtendedVector& values) { return detail::norm(values); }
+
+// Independent residual certification, with compensated extended accumulation.
+// This checks the original CSR system; it is not an SpMV performance backend.
+ExtendedVector extended_residual(const CSR& a, const Vector& b, const ExtendedVector& x) {
+    if (a.numRows < 0 || a.numCols < 0 || b.size() != static_cast<std::size_t>(a.numRows) ||
+        x.size() != static_cast<std::size_t>(a.numCols))
+        throw std::invalid_argument("Invalid dimensions for extended residual");
+    ExtendedVector r(b.size());
+    for (int row = 0; row < a.numRows; ++row) {
+        long double sum = 0, correction = 0;
+        for (int k = a.rowIdx[row]; k < a.rowIdx[row + 1]; ++k) {
+            const long double term = static_cast<long double>(a.vals[k]) * x[a.colIdx[k]];
+            const long double next = sum + term;
+            correction += std::abs(sum) >= std::abs(term)
+                ? (sum - next) + term : (term - next) + sum;
+            sum = next;
+        }
+        r[static_cast<std::size_t>(row)] = static_cast<long double>(b[row]) - (sum + correction);
+    }
+    return r;
+}
+
+long double true_residual_norm_extended(const CSR& a, const Vector& b, const ExtendedVector& x) {
+    return extended_vector_norm(extended_residual(a, b, x));
+}
 
 double true_residual_norm(const CSR& a, const Vector& b, const Vector& x, const Spmv& multiply) {
     detail::check_vectors(a, b, x);
@@ -94,13 +138,31 @@ double true_residual_norm(const CSR& a, const Vector& b, const Vector& x, const 
     return vector_norm(r);
 }
 
-CgResult conjugate_gradient(const CSR& a, const Vector& b, const Spmv& multiply,
-                            const CgOptions& options = {}, const Spmv& verify_multiply = {},
-                            const Vector& initial_guess = {}) {
+Vector build_jacobi_inverse(const CSR& a) {
+    if (a.numRows != a.numCols || a.numRows < 0)
+        throw std::invalid_argument("Jacobi preconditioning requires a square matrix");
+    Vector inverse_diagonal(static_cast<std::size_t>(a.numRows));
+    for (int row = 0; row < a.numRows; ++row) {
+        long double diagonal = 0;
+        for (int k = a.rowIdx[row]; k < a.rowIdx[row + 1]; ++k)
+            if (a.colIdx[k] == row) diagonal += a.vals[k];
+        if (!std::isfinite(diagonal) || diagonal <= 0)
+            throw std::invalid_argument("Jacobi-PCG requires a finite positive diagonal");
+        inverse_diagonal[static_cast<std::size_t>(row)] = static_cast<double>(1 / diagonal);
+    }
+    return inverse_diagonal;
+}
+
+CgResult jacobi_pcg(const CSR& a, const Vector& b, const Spmv& multiply,
+                    const Vector& inverse_diagonal, const CgOptions& options = {},
+                    const Spmv& verify_multiply = {}, const Vector& initial_guess = {}) {
     if (a.numRows != a.numCols || a.numRows < 0 || !multiply || options.max_iterations < 0 ||
         !std::isfinite(options.rtol) || options.rtol < 0 ||
-        !std::isfinite(options.atol) || options.atol < 0)
-        throw std::invalid_argument("CG needs a square SPD matrix, SpMV callback and valid tolerances");
+        !std::isfinite(options.atol) || options.atol < 0 ||
+        inverse_diagonal.size() != static_cast<std::size_t>(a.numRows) ||
+        !detail::finite_vector(inverse_diagonal) ||
+        std::any_of(inverse_diagonal.begin(), inverse_diagonal.end(), [](double v) { return v <= 0; }))
+        throw std::invalid_argument("Jacobi-PCG needs a square SPD matrix, inverse diagonal, SpMV callback and valid tolerances");
     CgResult result;
     result.x = initial_guess.empty() ? Vector(static_cast<std::size_t>(a.numCols), 0) : initial_guess;
     detail::check_vectors(a, b, result.x);
@@ -124,34 +186,34 @@ CgResult conjugate_gradient(const CSR& a, const Vector& b, const Spmv& multiply,
         return std::move(result);
     };
 
-    // Start with r=b-A*x and p=r; x defaults to zero.
+    // Start with r=b-A*x, z=M^{-1}r and p=z; x defaults to zero.
     Vector r;
     if (!detail::residual(a, b, result.x, verify, r)) return finish("numerical_failure");
     long double r_norm = detail::norm(r);
     if (options.record_history) result.residual_history.push_back(static_cast<double>(r_norm));
     if (!std::isfinite(r_norm)) return finish("numerical_failure");
     if (r_norm <= tolerance) return finish("converged");
-    Vector p = r, ap;
+    Vector z, p, ap;
+    detail::apply_jacobi(inverse_diagonal, r, z);
+    if (!detail::finite_vector(z)) return finish("numerical_failure");
+    long double rho = detail::dot(r, z);
+    if (!std::isfinite(rho) || rho <= 0) return finish("numerical_failure");
+    p = z;
 
     for (int iteration = 0; iteration < options.max_iterations; ++iteration) {
         multiply(a, p, ap);
         if (ap.size() != p.size() || !detail::finite_vector(ap)) return finish("numerical_failure");
-        const long double p_norm = detail::norm(p), ap_norm = detail::norm(ap);
-        if (!std::isfinite(p_norm) || !std::isfinite(ap_norm)) return finish("numerical_failure");
-        const long double curvature = p_norm > 0 && ap_norm > 0
-            ? detail::normalized_dot(p, ap, p_norm, ap_norm) : 0;
-        if (!std::isfinite(curvature)) return finish("numerical_failure");
-        if (curvature <= 0) return finish("nonpositive_curvature");
+        const long double p_ap = detail::dot(p, ap);
+        if (!std::isfinite(p_ap)) return finish("numerical_failure");
+        if (p_ap <= 0) return finish("nonpositive_curvature");
 
-        // Equivalent to alpha=(r dot r)/(p dot A*p), without squaring large norms.
-        const long double alpha = (r_norm / p_norm) * (r_norm / ap_norm) / curvature;
+        const long double alpha = rho / p_ap;
         if (!std::isfinite(alpha)) return finish("numerical_failure");
         for (std::size_t i = 0; i < r.size(); ++i) {
             result.x[i] = static_cast<double>(result.x[i] + alpha * p[i]);
             r[i] = static_cast<double>(r[i] - alpha * ap[i]);
         }
         result.iterations = iteration + 1;
-        const long double previous_norm = r_norm;
         r_norm = detail::norm(r);
         if (options.record_history) result.residual_history.push_back(static_cast<double>(r_norm));
         if (!detail::finite_vector(result.x) || !std::isfinite(r_norm)) return finish("numerical_failure");
@@ -164,19 +226,93 @@ CgResult conjugate_gradient(const CSR& a, const Vector& b, const Spmv& multiply,
             if (actual_norm <= tolerance) return finish("converged");
             // Roundoff drift: restart from the true residual within the same budget.
             r = std::move(actual);
-            p = r;
             r_norm = actual_norm;
+            detail::apply_jacobi(inverse_diagonal, r, z);
+            if (!detail::finite_vector(z)) return finish("numerical_failure");
+            rho = detail::dot(r, z);
+            if (!std::isfinite(rho) || rho <= 0) return finish("numerical_failure");
+            p = z;
             if (options.record_history) result.residual_history.back() = static_cast<double>(r_norm);
             continue;
         }
 
-        // beta=(r_new dot r_new)/(r_old dot r_old); update the search direction.
-        const long double ratio = r_norm / previous_norm, beta = ratio * ratio;
+        detail::apply_jacobi(inverse_diagonal, r, z);
+        if (!detail::finite_vector(z)) return finish("numerical_failure");
+        const long double rho_new = detail::dot(r, z);
+        if (!std::isfinite(rho_new) || rho_new <= 0) return finish("numerical_failure");
+        const long double beta = rho_new / rho;
         if (!std::isfinite(beta)) return finish("numerical_failure");
-        for (std::size_t i = 0; i < p.size(); ++i) p[i] = static_cast<double>(r[i] + beta * p[i]);
+        for (std::size_t i = 0; i < p.size(); ++i) p[i] = static_cast<double>(z[i] + beta * p[i]);
         if (!detail::finite_vector(p)) return finish("numerical_failure");
+        rho = rho_new;
     }
     return finish("max_iterations");
+}
+
+// Identity preconditioning gives standard CG without duplicating the iteration loop.
+CgResult conjugate_gradient(const CSR& a, const Vector& b, const Spmv& multiply,
+                            const CgOptions& options = {}, const Spmv& verify_multiply = {},
+                            const Vector& initial_guess = {}) {
+    if (a.numRows < 0) throw std::invalid_argument("Invalid matrix dimension");
+    return jacobi_pcg(a, b, multiply, Vector(static_cast<std::size_t>(a.numRows), 1.0),
+                      options, verify_multiply, initial_guess);
+}
+
+// Mixed-precision iterative refinement: retain x and form b-A*x in extended
+// precision, while reusing ordinary FP64 Jacobi-PCG for normalized corrections.
+// The outer test always uses the original requested tolerance and matrix.
+CgResult refined_jacobi_pcg(const CSR& a, const Vector& b, const Spmv& multiply,
+                           const Vector& inverse_diagonal, const CgOptions& options = {},
+                           const Spmv& verify_multiply = {}, const Vector& initial_guess = {}) {
+    if (std::numeric_limits<long double>::digits <= std::numeric_limits<double>::digits)
+        throw std::runtime_error("Refined PCG requires long double wider than double");
+    if (a.numRows < 0 || a.numRows != a.numCols || !multiply || options.max_iterations < 0 ||
+        !std::isfinite(options.rtol) || options.rtol < 0 || !std::isfinite(options.atol) || options.atol < 0 ||
+        inverse_diagonal.size() != static_cast<std::size_t>(a.numRows) ||
+        !detail::finite_vector(inverse_diagonal) ||
+        std::any_of(inverse_diagonal.begin(), inverse_diagonal.end(), [](double v) { return v <= 0; }))
+        throw std::invalid_argument("Invalid refined-PCG input or options");
+    CgResult result;
+    result.x = initial_guess.empty() ? Vector(static_cast<std::size_t>(a.numCols), 0) : initial_guess;
+    detail::check_vectors(a, b, result.x);
+    result.x_extended.assign(result.x.begin(), result.x.end());
+    const long double b_norm = detail::norm(b);
+    const long double tolerance = std::max(static_cast<long double>(options.atol), options.rtol * b_norm);
+    auto finish = [&](const char* status) {
+        const long double actual = true_residual_norm_extended(a, b, result.x_extended);
+        result.residual_norm = static_cast<double>(actual);
+        result.relative_residual = static_cast<double>(b_norm > 0 ? actual / b_norm : actual);
+        result.status = std::isfinite(actual) && actual <= tolerance ? "converged" : status;
+        for (std::size_t i = 0; i < result.x.size(); ++i)
+            result.x[i] = static_cast<double>(result.x_extended[i]);
+        return result;
+    };
+    constexpr int max_refinements = 12;
+    for (int outer = 0; outer <= max_refinements; ++outer) {
+        const ExtendedVector r = extended_residual(a, b, result.x_extended);
+        const long double r_norm = detail::norm(r);
+        if (options.record_history) result.residual_history.push_back(static_cast<double>(r_norm));
+        if (!std::isfinite(r_norm)) return finish("numerical_failure");
+        if (r_norm <= tolerance) return finish("converged");
+        if (result.iterations >= options.max_iterations) return finish("max_iterations");
+        if (outer == max_refinements) return finish("precision_limit");
+        Vector normalized_rhs(r.size());
+        for (std::size_t i = 0; i < r.size(); ++i)
+            normalized_rhs[i] = static_cast<double>(r[i] / r_norm);
+        CgOptions inner_options;
+        inner_options.max_iterations = options.max_iterations - result.iterations;
+        inner_options.rtol = 0.0;
+        inner_options.atol = 1e-2;
+        const auto inner = jacobi_pcg(a, normalized_rhs, multiply, inverse_diagonal,
+                                      inner_options, verify_multiply);
+        result.iterations += inner.iterations;
+        if (inner.status != "converged" && inner.status != "max_iterations")
+            return finish(inner.status.c_str());
+        for (std::size_t i = 0; i < result.x_extended.size(); ++i)
+            result.x_extended[i] += r_norm * static_cast<long double>(inner.x[i]);
+        ++result.refinement_steps;
+    }
+    return finish("precision_limit");
 }
 }  // namespace fem
 #endif
