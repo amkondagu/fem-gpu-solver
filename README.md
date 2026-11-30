@@ -45,7 +45,7 @@ Archived A100 metadata has identical hashes for bcsstk11 and bcsstk12. Repair th
 bash scripts/validation/run_cpu_checks.sh
 ```
 
-No CUDA or GPU access is needed. This builds/tests the CPU implementation, runs known-solution and serial/OpenMP comparisons, exercises available Laplacian inputs, and runs ASAN/UBSAN plus a TSAN attempt. Logs and source fingerprints go under `results/validation/cpu-*/`. A known TSAN startup failure is recorded as unavailable, never passed; race reports and other unexpected failures stop the script. Default thread counts are chosen from 1/2/4/8 within the available CPUs; override with `THREADS` if needed.
+The preflight and overnight run use Bash plus standard Unix tools (awk, sha256sum, nproc); Python is not required. No CUDA or GPU access is needed for the CPU preflight. This builds/tests the CPU implementation, runs known-solution and serial/OpenMP comparisons, exercises available Laplacian inputs, and runs ASAN/UBSAN plus a TSAN attempt. Metadata JSON, plain-text methodology/environment logs, CSVs, and source fingerprints go under `results/validation/cpu-*/`. A known TSAN startup failure is recorded as unavailable, never passed; race reports and other unexpected failures stop the script. Default thread counts are chosen from 1/2/4/8 within the available CPUs; override with `THREADS` if needed.
 
 ## CPU build and correctness
 
@@ -53,7 +53,7 @@ No CUDA or GPU access is needed. This builds/tests the CPU implementation, runs 
 make -j4 cpu test
 export OMP_PLACES=cores OMP_PROC_BIND=close
 build/run_cpu_benchmarks INPUT.mtx build/cpu.csv --threads 1,2,4,8,16,32,64 --repeats 5 --warmups 1
-python3 scripts/validation/check_results.py build/cpu.csv
+bash scripts/validation/check_results.sh build/cpu.csv
 ```
 
 `serial` retains the original solver. `openmp_pcg` uses a persistent parallel region with static CSR scheduling, parallel vector updates/Jacobi, long-double dot reductions, and a scaled norm protecting against overflow/underflow. Both certify the true residual and restart on drift. The parallel solver uses CSR directly; the callback provides independent serial certification. `--static-only` is accepted for CLI compatibility.
@@ -67,7 +67,7 @@ module load gcc cuda
 make gpu
 build/gpu_cg INPUT.mtx build/warp.csv --spmv warp
 build/gpu_cg INPUT.mtx build/subgroup4.csv --spmv subgroup --lanes 4
-python3 scripts/validation/check_results.py --reference build/warp.csv build/subgroup4.csv
+bash scripts/validation/check_results.sh --reference build/warp.csv build/subgroup4.csv
 ```
 
 Warp remains the default. Subgroups support lanes 2/4/8/16/32, `--block-threads 128|256|512`, `--broadcast 0|1`, and `--max-blocks N` (0 uncapped). The selected fused SpMV+dot is used in captured and tail iterations. Existing warp SpMV remains the GPU residual-certification operation. Every CSV row records the selected configuration. No unmeasured selection heuristic or full-solver speedup is assumed. Standalone studies: `make -f Makefile.spmv` and `make -f Makefile.optimized`.
@@ -80,10 +80,10 @@ No GitHub Actions. Submit from the integration repository root:
 sbatch -A YOUR_TACC_ALLOCATION scripts/slurm/overnight.slurm
 ```
 
-The wrapper uses the existing gpu-a100-small queue, requests 24 hours, resets modules, loads gcc/cuda/python3, and selects thread counts up to the available allocation. It launches `bash scripts/benchmark/run_overnight.sh`. These module names match the historical job; live site defaults and GPU compilation cannot be confirmed from a CPU-only local machine. Direct runner invocations require modules to be loaded by the caller. Load site GCC/CUDA and compute-sanitizer. Nsight Compute, perf, and a supported OpenMP TSAN toolchain provide additional report evidence when available. No SSH account, scheduler partition or allocation is hard-coded.
+The wrapper uses the existing gpu-a100-small queue, requests 24 hours, resets modules, loads gcc/cuda, and selects thread counts up to the available allocation. It launches `bash scripts/benchmark/run_overnight.sh`. These module names match the historical job; live site defaults and GPU compilation cannot be confirmed from a CPU-only local machine. Direct runner invocations require modules to be loaded by the caller. Load site GCC/CUDA and compute-sanitizer. Nsight Compute, perf, and a supported OpenMP TSAN toolchain provide additional report evidence when available. No SSH account, scheduler partition or allocation is hard-coded.
 
 ```bash
-# Source must be committed and clean.
+# Source must be committed and clean. The SLURM wrapper loads gcc/cuda; no Python module is needed.
 bash scripts/benchmark/run_overnight.sh --dry-run
 bash scripts/benchmark/run_overnight.sh --validate-only
 # Single unattended run: GPU checks happen first, then the performance sweep.
@@ -102,7 +102,7 @@ The runner stops on failed builds, correctness, GPU sanitizers, input checks, A/
 6. Serial/OpenMP scaling and warp/all five subgroup widths on the explicit SPD performance set, original and RCM, 1 warmup/5 measurements.
 7. Final CSV, hash and frozen-source checks.
 
-Each run writes `results/final/<timestamp>-<sha>/`: metadata, hashes, exact commands, stdout/stderr, validation status, profiles, sanitizer output and raw CSV. `status.txt=complete` identifies a completed run. Failed and validation-only runs must not be presented as final data. Report medians and retain all repetitions; label machine/input/run count/units.
+Each run writes `results/final/<timestamp>-<sha>/`: metadata, methodology.txt, hashes, exact commands, stdout/stderr, validation status, profiles, sanitizer output and raw CSV. `status.txt=complete` identifies a completed run. Failed and validation-only runs must not be presented as final data. Report medians and retain all repetitions; label machine/input/run count/units.
 
 Difficult SPD cases (nos7, s3rmq4m1, s3rmt3m1, s3rmt3m3, s3dkq4m2, s3dkt3m2) belong to a separate refinement/robustness study. bcsstm27 is outside the SPD performance set. Failed/inapplicable cases must not enter speedup means.
 

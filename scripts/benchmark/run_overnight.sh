@@ -47,35 +47,20 @@ run() {
   wait || true
   return "$rc"
 }
-for tool in make g++ python3 nvcc compute-sanitizer; do
+for tool in make g++ awk nvcc compute-sanitizer; do
   command -v "$tool" >/dev/null || { echo "Required tool unavailable: $tool" >&2; exit 1; }
 done
-if [[ $mode == full ]]; then
-  python3 - <<'PYCPU'
-import os
-threads = [int(x) for x in os.environ['THREADS'].split(',')]
-if not threads or min(threads) < 1 or max(threads) > len(os.sched_getaffinity(0)):
-    raise SystemExit('Thread sweep exceeds allocated CPUs; request enough CPUs or explicitly set THREADS')
-PYCPU
-fi
+source scripts/validation/common.sh
+validate_threads
 run environment bash -c 'hostname; date -u; uname -a; lscpu; nvidia-smi; g++ --version; nvcc --version; compute-sanitizer --version'
 cp "$OUT/stdout/1-environment.txt" "$OUT/environment.txt"
-python3 - <<'PY'
-import json, os, subprocess
-from pathlib import Path
-out = Path(os.environ['OUT'])
-metadata = dict(commit=(out/'commit.txt').read_text().strip(), mode='Jacobi-PCG',
-    rhs='ones', atol=0, rtol=os.environ['RTOL'], repeats=os.environ['REPEATS'],
-    warmups=os.environ['WARMUPS'], max_iterations=os.environ['MAX_ITERATIONS'],
-    cpu_threads=os.environ['THREADS'], gpu_configs=['warp','subgroup 2/4/8/16/32'],
-    environment={k:v for k,v in os.environ.items() if k.startswith(('OMP_', 'SLURM_', 'CUDA_'))
-                 or k in ('CC','CXX','CXXFLAGS','NVCCFLAGS','TSAN_OPTIONS','OMP_TOOL_LIBRARIES')},
-    aggregation='median; retain all raw measured rows',
-    cpu_solve_ms='solver allocation, iteration and internal serial residual certification; excludes preconditioner setup and extra original-system verification',
-    gpu_solve_ms='reset, GPU iterations, synchronization and GPU residual restarts; excludes allocation/H2D, graph capture, final D2H and host verification',
-    comparison='use verified_solve_ms and accounted_total_ms for matched verified/end-to-end comparisons; setup and RCM reuse must be stated')
-(out/'metadata.json').write_text(json.dumps(metadata, indent=2)+'\n')
-PY
+write_metadata overnight-benchmark
+{
+  printf 'solver=jacobi_pcg\nrhs=ones\natol=0\nrtol=%s\nrepeats=%s\nwarmups=%s\nmax_iterations=%s\n' "$RTOL" "$REPEATS" "$WARMUPS" "$MAX_ITERATIONS"
+  printf 'aggregation=median; retain every measured row\n'
+  printf 'cpu_solve_ms=allocation, iterations, internal serial certification; setup and extra verification separate\n'
+  printf 'gpu_solve_ms=reset, iterations, synchronization, residual restarts; setup, graph capture, final D2H and verification separate\n'
+} > "$OUT/methodology.txt"
 # Explicit SPD performance set. Numerical-limit matrices never enter these plots.
 names=(bcsstk11 bcsstk12 bcsstk13 bcsstk14 bcsstk15 bcsstk16 bcsstk17 bcsstk18
        nos3 s1rmq4m1 s1rmt3m1 s2rmq4m1 s2rmt3m1
@@ -92,15 +77,7 @@ if [[ $mode != validate-only ]]; then
     printf '%s\t%s\n' "$name" "$path" >> "$OUT/inputs.tsv"
     sha256sum "$path" >> "$OUT/input_hashes.txt"
   done
-  python3 - "$OUT/input_hashes.txt" <<'PY'
-import sys
-seen = {}
-for line in open(sys.argv[1]):
-    digest, name = line.rstrip().split(maxsplit=1)
-    if digest in seen:
-        raise SystemExit(f'Duplicate final input: {seen[digest]} and {name}; repair dataset before running')
-    seen[digest] = name
-PY
+  awk 'seen[$1] {print "Duplicate final input hash: " $0 > "/dev/stderr"; failed=1} {seen[$1]=1} END {exit failed}' "$OUT/input_hashes.txt"
 fi
 if [[ $mode == dry-run ]]; then
   run build-plan make -n cpu gpu test
@@ -110,10 +87,10 @@ fi
 run cpu-build make -B -j4 cpu CXX=g++ CXXFLAGS="-O3 -march=native -std=c++20 -fopenmp"
 run cpu-unit-correctness make test CXX=g++ CXXFLAGS="-O3 -march=native -std=c++20 -fopenmp"
 run gpu-build make -B gpu NVCCFLAGS="-O3 -lineinfo -std=c++17 -arch=sm_80 -Iinclude -I. -Xcompiler -fopenmp"
-run fixture python3 scripts/data/generate_validation_matrix.py "$OUT/fixtures/odd17.mtx"
+run fixture bash scripts/data/generate_validation_matrix.sh "$OUT/fixtures/odd17.mtx"
 fixture="$OUT/fixtures/odd17.mtx"
 small=(--solver jacobi_pcg --rhs known --rtol "$RTOL" --max-iterations "$MAX_ITERATIONS" --repeats 1 --warmups 0)
-run cpu-smoke build/run_cpu_benchmarks "$fixture" "$OUT/sanitizers/cpu-smoke.csv" "${small[@]}" --threads 1,2,4
+run cpu-smoke build/run_cpu_benchmarks "$fixture" "$OUT/sanitizers/cpu-smoke.csv" "${small[@]}" --threads "$(choose_threads 1 2 4)"
 run warp-smoke build/gpu_cg "$fixture" "$OUT/sanitizers/warp.csv" "${small[@]}" --spmv warp
 # Exhaustively cover subgroup widths, block sizes, broadcast and grid-stride cap.
 for lanes in 2 4 8 16 32; do
@@ -122,7 +99,7 @@ for lanes in 2 4 8 16 32; do
       csv="$OUT/sanitizers/subgroup-$lanes-$block-$broadcast.csv"
       config=(--spmv subgroup --lanes "$lanes" --block-threads "$block" --broadcast "$broadcast" --max-blocks 1)
       run gpu-smoke build/gpu_cg "$fixture" "$csv" "${small[@]}" "${config[@]}"
-      run gpu-compare python3 scripts/validation/check_results.py --reference "$OUT/sanitizers/warp.csv" "$csv"
+      run gpu-compare bash scripts/validation/check_results.sh --reference "$OUT/sanitizers/warp.csv" "$csv"
       for sanitizer in memcheck racecheck; do
         run "$sanitizer" compute-sanitizer --tool "$sanitizer" --error-exitcode 99 \
           build/gpu_cg "$fixture" "$OUT/sanitizers/$sanitizer-$lanes-$block-$broadcast.csv" "${small[@]}" "${config[@]}"
@@ -140,7 +117,7 @@ if [[ $(cat "$OUT/sanitizers/tsan/status.txt") != passed ]]; then
   validation_gap=1
   echo 'TSAN unavailable; continuing with an explicit validation gap.' >&2
 fi
-python3 scripts/validation/check_results.py "$OUT/sanitizers/"*.csv
+bash scripts/validation/check_results.sh "$OUT/sanitizers/"*.csv
 if [[ $mode == full ]]; then
   for name in bcsstk17 lap2d_256x256; do
     path=$(resolve "$name")
@@ -188,18 +165,18 @@ run cpu-before-build g++ -O3 -march=native -std=c++20 -fopenmp -I"$base/include"
 baseline_cases=(--static-only)
 # The historical driver hard-codes 4/16/32-thread cases. On smaller allocations,
 # use its serial reference rather than oversubscribing or mislabeling old timings.
-if ! python3 -c 'import os; raise SystemExit(0 if len(os.sched_getaffinity(0)) >= 32 and max(map(int, os.environ["THREADS"].split(","))) >= 32 else 1)'; then
+if (( MAX_THREADS < 32 )); then
   baseline_cases=(--serial-only)
 fi
 for name in bcsstk17 bcsstk18 s1rmq4m1 s2rmt3m1 lap2d_256x256 lap2d_512x512 lap2d_768x768; do
   path=$(resolve "$name")
   run cpu-before "$OUT/cpu-before/run_cpu_benchmarks" "$path" "$OUT/cpu-before/$name.csv" "${common[@]}" "${baseline_cases[@]}"
   run cpu-after build/run_cpu_benchmarks "$path" "$OUT/ab/$name-cpu.csv" "${common[@]}" --threads "$THREADS"
-  run cpu-ab python3 scripts/validation/check_results.py --reference "$OUT/cpu-before/$name.csv" "$OUT/ab/$name-cpu.csv"
+  run cpu-ab bash scripts/validation/check_results.sh --reference "$OUT/cpu-before/$name.csv" "$OUT/ab/$name-cpu.csv"
   run gpu-warp build/gpu_cg "$path" "$OUT/ab/$name-warp.csv" "${common[@]}" --spmv warp
   for lanes in 2 4 8 16 32; do
     run gpu-subgroup build/gpu_cg "$path" "$OUT/ab/$name-subgroup-$lanes.csv" "${common[@]}" --spmv subgroup --lanes "$lanes"
-    run gpu-ab python3 scripts/validation/check_results.py --reference "$OUT/ab/$name-warp.csv" "$OUT/ab/$name-subgroup-$lanes.csv"
+    run gpu-ab bash scripts/validation/check_results.sh --reference "$OUT/ab/$name-warp.csv" "$OUT/ab/$name-subgroup-$lanes.csv"
   done
 done
 # Keep warp and all explicit subgroup configurations in raw data. No unmeasured
@@ -211,7 +188,7 @@ while IFS=$'\t' read -r name path; do
     run gpu-sweep build/gpu_cg "$path" "$OUT/gpu/$name-subgroup-$lanes.csv" "${common[@]}" --spmv subgroup --lanes "$lanes"
   done
 done < "$OUT/inputs.tsv"
-run final-csv-check python3 scripts/validation/check_results.py "$OUT/cpu/"*.csv "$OUT/gpu/"*.csv
+run final-csv-check bash scripts/validation/check_results.sh "$OUT/cpu/"*.csv "$OUT/gpu/"*.csv
 run final-input-check sha256sum --check "$OUT/input_hashes.txt"
 [[ $(git rev-parse HEAD) == $(cat "$OUT/commit.txt") && -z $(git status --porcelain) ]] || { echo 'Source changed during frozen run' >&2; exit 1; }
 printf '%s\n' "$profile_failures" > "$OUT/profiling/failure_count.txt"
