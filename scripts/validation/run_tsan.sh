@@ -2,8 +2,10 @@
 # Unavailable runtimes are recorded; actual race reports and unknown failures fail.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
+source scripts/validation/common.sh
 out=${1:?Usage: bash scripts/validation/run_tsan.sh OUTPUT_DIRECTORY}
 mkdir -p "$out"
+printf '%s\n' "${LD_PRELOAD:-}" > "$out/original_ld_preload.txt"
 compiler=${TSAN_CXX:-g++}
 if ! command -v "$compiler" >/dev/null; then
   printf 'unavailable\n' > "$out/status.txt"
@@ -19,7 +21,7 @@ make -B BUILD=build/tsan CXX="$compiler" CXXFLAGS='-O1 -g -std=c++20 -fopenmp -f
   }
 for test in test_rcm test_solver; do
   rc=0
-  TSAN_OPTIONS=halt_on_error=1 "build/tsan/$test" > "$out/$test.txt" 2>&1 || rc=$?
+  TSAN_OPTIONS=halt_on_error=1 without_xalt "build/tsan/$test" > "$out/$test.txt" 2>&1 || rc=$?
   cat "$out/$test.txt"
   if (( rc != 0 )); then
     if grep -q 'FATAL: ThreadSanitizer: unexpected memory mapping' "$out/$test.txt" &&

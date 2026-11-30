@@ -1,5 +1,20 @@
 #!/usr/bin/env bash
 # Shared shell helpers; callers set -euo pipefail and run from the repository root.
+without_xalt() (
+  # Isolate sanitizer processes from XALT's injected library. Preserve other
+  # preloads and leave the caller's environment/benchmark configuration intact.
+  local preload=${LD_PRELOAD:-} library filtered=
+  local -a libraries
+  read -r -a libraries <<< "${preload//:/ }"
+  for library in "${libraries[@]}"; do
+    case "$library" in
+      libxalt_init.so|*/libxalt_init.so) ;;
+      *) filtered+="${filtered:+:}$library";;
+    esac
+  done
+  if [[ -n $filtered ]]; then export LD_PRELOAD=$filtered; else unset LD_PRELOAD; fi
+  "$@"
+)
 available_cpus() {
   local count limit
   count=$(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc)
@@ -35,5 +50,5 @@ write_metadata() {
     "$(git rev-parse HEAD)" "$THREADS" "$1" > "$OUT/metadata.json"
   git status --porcelain > "$OUT/source-status.txt"
   find src include tests -type f -print0 | sort -z | xargs -0 -r sha256sum > "$OUT/source_hashes.txt"
-  env | LC_ALL=C sort | awk '/^(OMP_|SLURM_|CUDA_|CC=|CXX=|CXXFLAGS=|NVCCFLAGS=|TSAN_|OMP_TOOL_LIBRARIES=)/' > "$OUT/relevant_environment.txt"
+  env | LC_ALL=C sort | awk '/^(OMP_|SLURM_|CUDA_|CC=|CXX=|CXXFLAGS=|NVCCFLAGS=|TSAN_|OMP_TOOL_LIBRARIES=|LD_PRELOAD=)/' > "$OUT/relevant_environment.txt"
 }

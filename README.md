@@ -45,6 +45,8 @@ Archived A100 metadata has identical hashes for bcsstk11 and bcsstk12. Repair th
 bash scripts/validation/run_cpu_checks.sh
 ```
 
+CPU sanitizer test processes remove only libxalt_init.so from LD_PRELOAD to avoid the observed TACC XALT/sanitizer loader conflict. Other preloads and the benchmark environment remain unchanged; the original preload value is logged. This does not suppress sanitizer reports.
+
 The preflight and overnight run use Bash plus standard Unix tools (awk, sha256sum, nproc); Python is not required. No CUDA or GPU access is needed for the CPU preflight. This builds/tests the CPU implementation, runs known-solution and serial/OpenMP comparisons, exercises available Laplacian inputs, and runs ASAN/UBSAN plus a TSAN attempt. Metadata JSON, plain-text methodology/environment logs, CSVs, and source fingerprints go under `results/validation/cpu-*/`. A known TSAN startup failure is recorded as unavailable, never passed; race reports and other unexpected failures stop the script. Default thread counts are chosen from 1/2/4/8 within the available CPUs; override with `THREADS` if needed.
 
 ## CPU build and correctness

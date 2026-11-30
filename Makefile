@@ -22,6 +22,4 @@ test: $(BUILD)/test_rcm $(BUILD)/test_solver
 gpu:
 	$(MAKE) -f Makefile.gpu_cg
 tsan:
-	$(MAKE) -B BUILD=build/tsan CXXFLAGS='-O1 -g -std=c++20 -fopenmp -fsanitize=thread' build/tsan/test_solver build/tsan/test_rcm
-	TSAN_OPTIONS=halt_on_error=1 build/tsan/test_rcm
-	TSAN_OPTIONS=halt_on_error=1 build/tsan/test_solver
+	TSAN_CXX=$(CXX) bash scripts/validation/run_tsan.sh $(BUILD)/tsan

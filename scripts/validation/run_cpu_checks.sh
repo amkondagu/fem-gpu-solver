@@ -35,7 +35,8 @@ for name in lap2d_128x128 lap2d_256x256; do
     bash scripts/validation/check_results.sh "$OUT/$name.csv"
   fi
 done
-make -B BUILD=build/asan CXX=g++ \
+printf '%s\n' "${LD_PRELOAD:-}" > "$OUT/sanitizer_original_ld_preload.txt"
+without_xalt make -B BUILD=build/asan CXX=g++ \
   CXXFLAGS='-O1 -g -std=c++20 -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer' test
 bash scripts/validation/run_tsan.sh "$OUT/tsan"
 if [[ $(cat "$OUT/tsan/status.txt") == passed ]]; then
