@@ -151,7 +151,8 @@ if [[ $mode == validate-only ]]; then status=validation-passed; exit 0; fi
 
 common=(--solver jacobi_pcg --rhs ones --rtol "$RTOL" --max-iterations "$MAX_ITERATIONS" --repeats "$REPEATS" --warmups "$WARMUPS")
 profile_matrix=$(resolve lap2d_256x256)
-for threads in 1 4 16 64; do
+IFS=, read -r -a profile_threads <<< "$THREADS"
+for threads in "${profile_threads[@]}"; do
   run cpu-profile perf stat -o "$OUT/profiling/perf-$threads.txt" \
     -e task-clock,cycles,instructions,cache-references,cache-misses,context-switches,cpu-migrations \
     build/run_cpu_benchmarks "$profile_matrix" "$OUT/profiling/cpu-$threads.csv" "${common[@]}" --repeats 10 --threads "$threads" --parallel-only --ordering original
