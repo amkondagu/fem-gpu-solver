@@ -10,7 +10,8 @@
 # Submit from the repository root; supply your allocation with sbatch -A.
 set -e
 module reset
-module load gcc cuda
+module load gcc/11.2.0
+module load cuda/11.4
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit this job from the repository root}"
 [[ -f scripts/benchmark/run_overnight.sh ]] || { echo 'Submit from the integration repository root' >&2; exit 1; }
