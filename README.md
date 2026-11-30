@@ -37,7 +37,7 @@ Never run `git clean -fdx`. Inputs, new results, and build products are ignored.
 python3 scripts/data/generate_symmetric_matrices.py --outdir matrices/generated_symmetric_matrices lap2d 256 256
 ```
 
-Archived A100 metadata has identical hashes for bcsstk11 and bcsstk12. Repair the incorrect input from the team's matrix source before the final sweep. The runner rejects duplicate hashes rather than dropping inputs. NIST inputs are not bundled: retain the team's original download provenance alongside the run's input hashes.
+Archived A100 metadata has identical hashes for bcsstk11 and bcsstk12. Repair the incorrect input from the team's matrix source before the final sweep. The runner records duplicate hashes as a failed dataset check and retains the raw sweeps; repair duplicates before treating them as distinct report inputs. NIST inputs are not bundled: retain the team's original download provenance alongside the run's input hashes.
 
 ## CPU-only preflight now
 
@@ -94,19 +94,21 @@ bash scripts/benchmark/run_overnight.sh
 
 Environment settings: `MATRIX_DIR` (defaults to matrices, recursively searched), `OUT` (must not exist), `THREADS`, `REPEATS`, `WARMUPS`, `RTOL`, `MAX_ITERATIONS`, `CUDA_VISIBLE_DEVICES`, `TSAN_CXX`. Defaults encode the planned final methodology. TSAN defaults to g++; set TSAN_CXX for another installed compiler. A missing compiler or the known unexpected-memory-mapping startup failure is recorded as unavailable and the run continues. Other TSAN failures, including race reports, stop the run. Obtain missing race evidence on a supported environment before claiming full validation. Clang/libomp with Archer annotations may be needed; record `OMP_TOOL_LIBRARIES` if used. Do not blanket-suppress races.
 
-The runner stops on failed builds, correctness, GPU sanitizers, input checks, A/B, or actual TSAN reports. Profiling failures and known TSAN unavailability are recorded without stopping benchmarking; the final status is complete-with-evidence-gaps rather than complete. No manual GPU smoke-test session is required: the unattended script performs those checks before the long sweep. It runs:
+The overnight runner records validation failures (including actual TSAN reports), sanitizer findings, duplicate/missing inputs, A/B differences and individual benchmark failures, then continues with the remaining available cases. It runs perf/Nsight only after the sweeps. Required CPU/GPU build failures, invalid configuration, or inability to create output remain fatal. The CPU-only preflight still stops on a sanitizer report so it cannot falsely claim a pass.
+
+Each attempted command has an exit code in command_status.tsv; failures are listed in failures.tsv and summary.txt. A run with unresolved check/case failures ends as complete-with-failures and returns a nonzero exit code only after all remaining sweeps and profiling have been attempted. Thus Slurm may mark the job FAILED even though it collected the sweep data; inspect summary.txt. Optional profiling failures or unavailable TSAN produce complete-with-evidence-gaps if there are no other failures. Failed or duplicate-input results are retained as diagnostic data, not automatically accepted as valid report measurements. No manual GPU smoke-test session is required. The sequence is:
 
 1. Dataset uniqueness/hash checks and machine/compiler/environment recording.
 2. CPU unit/correctness tests, CPU/GPU known-solution smoke tests, every subgroup width/block size/broadcast setting with a capped grid-stride loop.
 3. GPU memcheck/racecheck and separately built CPU ThreadSanitizer.
-4. CPU perf thread experiments (one parallel case, original ordering, ten measured solves to amortize input/setup) and Nsight Compute fused warp/subgroup profiles. Perf counters still include process setup and verification.
-5. Full-solver A/B on bcsstk17/18, s1rmq4m1, s2rmt3m1, and lap2d 256/512/768. On allocations below 32 requested threads the historical CPU driver uses its serial-only reference to avoid its hard-coded 4/16/32-thread cases. CPU before-code is reviewed Aashrith merge 6434e9f; GPU reference is the retained warp path. Same machine/settings/repetitions.
-6. Serial/OpenMP scaling and warp/all five subgroup widths on the explicit SPD performance set, original and RCM, 1 warmup/5 measurements.
-7. Final CSV, hash and frozen-source checks.
+4. Full-solver A/B on bcsstk17/18, s1rmq4m1, s2rmt3m1, and lap2d 256/512/768. On allocations below 32 requested threads the historical CPU driver uses its serial-only reference to avoid its hard-coded 4/16/32-thread cases. CPU before-code is reviewed Aashrith merge 6434e9f; GPU reference is the retained warp path. Same machine/settings/repetitions.
+5. Serial/OpenMP scaling and warp/all five subgroup widths on the explicit SPD performance set, original and RCM, 1 warmup/5 measurements.
+6. Check each output CSV, then run CPU perf thread experiments and Nsight Compute fused warp/subgroup profiles. Perf uses one parallel case, original ordering and ten measured solves; counters still include process setup and verification.
+7. Final hash and frozen-source checks, plus the combined failure summary.
 
 Each run writes `results/final/<timestamp>-<sha>/`: metadata, methodology.txt, hashes, exact commands, stdout/stderr, validation status, profiles, sanitizer output and raw CSV. `status.txt=complete` identifies a completed run. Failed and validation-only runs must not be presented as final data. Report medians and retain all repetitions; label machine/input/run count/units.
 
-Difficult SPD cases (nos7, s3rmq4m1, s3rmt3m1, s3rmt3m3, s3dkq4m2, s3dkt3m2) belong to a separate refinement/robustness study. bcsstm27 is outside the SPD performance set. Failed/inapplicable cases must not enter speedup means.
+Difficult SPD cases (nos7, s3rmq4m1, s3rmt3m1, s3rmt3m3, s3dkq4m2, s3dkt3m2) belong to a separate refinement/robustness study. bcsstm27 is outside the SPD performance set. Failed/inapplicable and duplicate-input cases must not enter speedup means.
 
 ## Timing definitions and report
 
