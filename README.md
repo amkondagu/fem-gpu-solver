@@ -39,6 +39,14 @@ python3 scripts/data/generate_symmetric_matrices.py --outdir matrices/generated_
 
 Archived A100 metadata has identical hashes for bcsstk11 and bcsstk12. Repair the incorrect input from the team's matrix source before the final sweep. The runner rejects duplicate hashes rather than dropping inputs. NIST inputs are not bundled: retain the team's original download provenance alongside the run's input hashes.
 
+## CPU-only preflight now
+
+```bash
+bash scripts/validation/run_cpu_checks.sh
+```
+
+No CUDA or GPU access is needed. This builds/tests the CPU implementation, runs known-solution and serial/OpenMP comparisons, exercises available Laplacian inputs, and runs ASAN/UBSAN plus a TSAN attempt. Logs and source fingerprints go under `results/validation/cpu-*/`. A known TSAN startup failure is recorded as unavailable, never passed; race reports and other unexpected failures stop the script. Default thread counts are chosen from 1/2/4/8 within the available CPUs; override with `THREADS` if needed.
+
 ## CPU build and correctness
 
 ```bash
@@ -66,19 +74,19 @@ Warp remains the default. Subgroups support lanes 2/4/8/16/32, `--block-threads 
 
 ## Frozen overnight runner
 
-No GitHub Actions. Run inside an allocated A100 compute-node shell with 64 CPU cores available for the default sweep. Load site GCC/CUDA, Nsight Compute, and Clang/libomp. `perf`, `compute-sanitizer`, and working OpenMP TSAN are required. No SSH account, scheduler partition or allocation is hard-coded.
+No GitHub Actions. Run inside an allocated A100 compute-node shell with 64 CPU cores available for the default sweep. Load site GCC/CUDA and compute-sanitizer. Nsight Compute, perf, and a supported OpenMP TSAN toolchain provide additional report evidence when available. No SSH account, scheduler partition or allocation is hard-coded.
 
 ```bash
 # Source must be committed and clean.
 bash scripts/benchmark/run_overnight.sh --dry-run
-TSAN_CXX=clang++ bash scripts/benchmark/run_overnight.sh --validate-only
-# Full run after review; use a persistent allocation/session with sufficient walltime:
-TSAN_CXX=clang++ bash scripts/benchmark/run_overnight.sh
+bash scripts/benchmark/run_overnight.sh --validate-only
+# Single unattended run: GPU checks happen first, then the performance sweep.
+bash scripts/benchmark/run_overnight.sh
 ```
 
-Environment settings: `MATRIX_DIR` (defaults to matrices, recursively searched), `OUT` (must not exist), `THREADS`, `REPEATS`, `WARMUPS`, `RTOL`, `MAX_ITERATIONS`, `CUDA_VISIBLE_DEVICES`, `TSAN_CXX`. Defaults encode the planned final methodology. If TSAN is unsupported, obtain evidence on a supported environment and review the gate explicitly; do not label a runtime failure as a pass. Clang/libomp with Archer annotations may be needed; record `OMP_TOOL_LIBRARIES` if used. Do not blanket-suppress races.
+Environment settings: `MATRIX_DIR` (defaults to matrices, recursively searched), `OUT` (must not exist), `THREADS`, `REPEATS`, `WARMUPS`, `RTOL`, `MAX_ITERATIONS`, `CUDA_VISIBLE_DEVICES`, `TSAN_CXX`. Defaults encode the planned final methodology. TSAN defaults to g++; set TSAN_CXX for another installed compiler. A missing compiler or the known unexpected-memory-mapping startup failure is recorded as unavailable and the run continues. Other TSAN failures, including race reports, stop the run. Obtain missing race evidence on a supported environment before claiming full validation. Clang/libomp with Archer annotations may be needed; record `OMP_TOOL_LIBRARIES` if used. Do not blanket-suppress races.
 
-The runner stops on failed build, correctness, sanitizers, profiling, input checks or A/B. It runs:
+The runner stops on failed builds, correctness, GPU sanitizers, input checks, A/B, or actual TSAN reports. Profiling failures and known TSAN unavailability are recorded without stopping benchmarking; the final status is complete-with-evidence-gaps rather than complete. No manual GPU smoke-test session is required: the unattended script performs those checks before the long sweep. It runs:
 
 1. Dataset uniqueness/hash checks and machine/compiler/environment recording.
 2. CPU unit/correctness tests, CPU/GPU known-solution smoke tests, every subgroup width/block size/broadcast setting with a capped grid-stride loop.
