@@ -1,0 +1,29 @@
+
+NVCC ?= nvcc
+
+NVCCFLAGS ?= -O3 -std=c++17 -arch=sm_80 -lineinfo -Iinclude -I. -Xcompiler -fopenmp
+
+TARGET = benchmark_optimized
+
+SOURCES = \
+	benchmark_optimized.cu \
+	spmv_optimized.cu \
+	spmv_kernels.cu \
+	read_mtx.cpp \
+	src/spmv.cpp
+
+HEADERS = \
+	spmv_optimized.cuh \
+	spmv_kernels.cuh \
+	include/read_mtx.h \
+	include/spmv.h
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCES) $(HEADERS)
+	$(NVCC) $(NVCCFLAGS) $(SOURCES) -lcusparse -o $(TARGET)
+
+clean:
+	rm -f $(TARGET)
