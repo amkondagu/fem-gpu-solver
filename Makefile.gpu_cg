@@ -1,28 +1,32 @@
 NVCC ?= nvcc
 
-NVCCFLAGS = -O3 -std=c++17 -arch=sm_80 -Iinclude -I. -Xcompiler -fopenmp
+NVCCFLAGS ?= -O3 -lineinfo -std=c++17 -arch=sm_80 -Iinclude -I. -Xcompiler -fopenmp
 
-TARGET = gpu_cg
+TARGET = build/gpu_cg
 
 SOURCES = \
-	gpu_cg.cu \
-	spmv_kernels.cu \
-	read_mtx.cpp \
-	src/spmv.cpp \
-	src/rcm.cpp
+	src/gpu/gpu_cg.cu \
+	src/gpu/spmv_kernels.cu \
+	src/gpu/spmv_optimized.cu \
+	src/io/read_mtx.cpp \
+	src/cpu/spmv.cpp \
+	src/reordering/rcm.cpp
 
 HEADERS = \
-	solver.cpp \
+	src/cpu/solver.cpp \
+	src/cpu/solver_openmp.cpp \
 	include/read_mtx.h \
 	include/spmv.h \
 	include/rcm.h \
-	spmv_kernels.cuh
+	include/spmv_kernels.cuh \
+	include/spmv_optimized.cuh
 
 .PHONY: all clean
 
 all: $(TARGET)
 
 $(TARGET): $(SOURCES) $(HEADERS)
+	@mkdir -p build
 	$(NVCC) $(NVCCFLAGS) $(SOURCES) -o $(TARGET)
 
 clean:

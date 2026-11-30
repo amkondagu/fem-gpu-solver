@@ -3,18 +3,18 @@ NVCC ?= nvcc
 
 NVCCFLAGS ?= -O3 -std=c++17 -arch=sm_80 -lineinfo -Iinclude -I. -Xcompiler -fopenmp
 
-TARGET = benchmark_optimized
+TARGET = build/benchmark_optimized
 
 SOURCES = \
-	benchmark_optimized.cu \
-	spmv_optimized.cu \
-	spmv_kernels.cu \
-	read_mtx.cpp \
-	src/spmv.cpp
+	src/gpu/benchmark_optimized.cu \
+	src/gpu/spmv_optimized.cu \
+	src/gpu/spmv_kernels.cu \
+	src/io/read_mtx.cpp \
+	src/cpu/spmv.cpp
 
 HEADERS = \
-	spmv_optimized.cuh \
-	spmv_kernels.cuh \
+	include/spmv_optimized.cuh \
+	include/spmv_kernels.cuh \
 	include/read_mtx.h \
 	include/spmv.h
 
@@ -23,6 +23,7 @@ HEADERS = \
 all: $(TARGET)
 
 $(TARGET): $(SOURCES) $(HEADERS)
+	@mkdir -p build
 	$(NVCC) $(NVCCFLAGS) $(SOURCES) -lcusparse -o $(TARGET)
 
 clean:

@@ -2,28 +2,29 @@ NVCC ?= nvcc
 
 NVCCFLAGS = -O3 -std=c++17 -Iinclude -I. -Xcompiler -fopenmp
 
-TARGET = spmv_gpu
+TARGET = build/spmv_gpu
 
 SOURCES = \
-	spmv_gpu.cu \
-	spmv_kernels.cu \
-	read_mtx.cpp \
-	src/spmv.cpp
+	src/gpu/spmv_gpu.cu \
+	src/gpu/spmv_kernels.cu \
+	src/io/read_mtx.cpp \
+	src/cpu/spmv.cpp
 
 HEADERS = \
 	include/read_mtx.h \
 	include/spmv.h \
-	spmv_kernels.cuh
+	include/spmv_kernels.cuh
 
 .PHONY: all clean run-all
 
 all: $(TARGET)
 
 $(TARGET): $(SOURCES) $(HEADERS)
+	@mkdir -p build
 	$(NVCC) $(NVCCFLAGS) $(SOURCES) -lcusparse -o $(TARGET)
 
 run-all: $(TARGET)
-	./run_gpu_benchmarks.sh
+	./scripts/benchmark/run_gpu_benchmarks.sh
 
 clean:
 	rm -f $(TARGET)

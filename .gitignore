@@ -79,3 +79,5 @@ matrices/
 
 # Benchmark results
 results/
+__pycache__/
+!Makefile

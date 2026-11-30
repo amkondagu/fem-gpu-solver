@@ -1,185 +1,99 @@
-# fem-gpu-solver
-Parallel FEM solver with sparse matrix reordering and GPU acceleration for studying CPU/GPU performance.
+# FEM GPU solver
 
-## Current Status
+Sparse CG/Jacobi-PCG with serial CPU, persistent OpenMP CPU, GPU-resident CUDA Graph execution, and optional Reverse Cuthill-McKee ordering.
 
-A working end-to-end CPU/GPU solver pipeline is implemented. The project currently includes:
+## Integration status
 
-- Matrix Market input and CSR conversion
-- Serial and OpenMP SpMV
-- CPU Conjugate Gradient and Jacobi-PCG
-- Reverse Cuthill-McKee reordering
-- Naive and warp-per-row CUDA SpMV
-- cuSPARSE comparison
-- Full GPU-resident CG and Jacobi-PCG
-- GPU kernel fusion, reduced synchronization, and CUDA Graph optimizations
-- CPU and GPU benchmark drivers
-- NIST and generated sparse-matrix test suites
+`final-integration` combines Aashrith and Nitin's subgroup SpMV. CPU correctness and laptop scaling checks pass. GPU compilation, full-solver GPU A/B, compute-sanitizer, supported OpenMP TSAN, and A100 profiling remain required. Local WSL GCC TSAN exits before tests with `unexpected memory mapping`; this is not a pass.
 
-The current final benchmark pass is comparing CPU and GPU Jacobi-PCG using a relative tolerance of `1e-8` and a maximum of 50,000 iterations.
+## Layout
 
-## Project Goal
+- `src/cpu/`: serial/parallel PCG, SpMV, benchmark driver.
+- `src/gpu/`: GPU PCG, warp/subgroup kernels, standalone SpMV studies.
+- `src/io/`, `src/reordering/`, `include/`: reader/CSR, RCM, shared headers.
+- `tests/correctness/`: solver, reader/CSR, serial/OpenMP, refinement, RCM tests.
+- `scripts/benchmark/`, `scripts/validation/`, `scripts/data/`: active runners, validation, generators, matrix backup.
+- `scripts/archive/`: historical SLURM commands with historical paths/methodology.
+- `results/archive/`, `results/nitin-spmv-study/`: preserved historical evidence.
+- `matrices/`: local inputs, ignored by Git.
 
-The main goal is to determine whether sparse-matrix reordering and GPU acceleration can improve the performance of iterative sparse solves representative of FEM workloads.
+## Preserve matrices before updating an old checkout
 
-The project investigates:
-
-- CPU versus GPU solver performance
-- whether RCM improves sparse-matrix locality and solve time
-- how different GPU SpMV implementations compare
-- how GPU implementation optimizations affect full-solver runtime
-- how Jacobi preconditioning affects convergence and solve time
-
-## CPU Solver
-
-The CPU implementation supports serial and OpenMP SpMV inside CG and PCG.
-
-Several OpenMP thread counts and scheduling policies were benchmarked. The best CPU configuration depends on the matrix, and dynamic scheduling was generally more expensive than static scheduling for these workloads.
-
-## Reverse Cuthill-McKee
-
-RCM was implemented to reduce matrix bandwidth and potentially improve memory locality.
-
-Results so far show that its benefit is matrix-dependent: it can significantly reduce bandwidth on some matrices but increase it on others, and lower bandwidth does not always produce a faster solve.
-
-## GPU SpMV
-
-Three GPU SpMV approaches were evaluated:
-
-1. naive thread-per-row CUDA
-2. custom warp-per-row CUDA
-3. cuSPARSE
-
-The warp-per-row implementation generally outperformed the naive kernel and was selected for the custom full GPU solver.
-
-## Full GPU Solver
-
-The initial GPU CG solver was limited by per-iteration synchronization and kernel-launch overhead.
-
-The implementation was progressively optimized using device-side updates, kernel fusion, fewer CPU/GPU synchronization points, warp-level reductions, reduced memory traffic, and CUDA Graphs.
-
-## Jacobi-PCG
-
-Jacobi preconditioning has been implemented on both CPU and GPU while keeping the same convergence criterion as plain CG.
-
-It has substantially reduced the iteration count on some matrices. For example, `bcsstk17` dropped from roughly 25,000 plain-CG iterations to roughly 3,000 Jacobi-PCG iterations on the GPU.
-
-Jacobi does not solve every difficult convergence case, so the final benchmark sweep is also being used to identify matrices where stronger preconditioning would be required.
-
-## Building and Running
-
-The project is intended to be run on Lonestar6. CPU benchmarks require GCC/OpenMP, while GPU benchmarks require CUDA and an NVIDIA A100.
-
-### CPU Solver
-
-Load GCC:
+Older main revisions still track matrices. Updating to a commit that untracks them can remove those files from disk. Make a verified external copy BEFORE updating the A100 checkout. A stash alone does not protect both tracked and ignored inputs.
 
 ```bash
-module load gcc
+git fetch origin
+git show origin/final-integration:scripts/data/preserve_matrices.sh > /tmp/fem-preserve-matrices.sh
+bash /tmp/fem-preserve-matrices.sh /absolute/path/outside/repo/matrix-backup
+# Only after backup verification succeeds:
+git switch final-integration
+cp -an /absolute/path/outside/repo/matrix-backup/matrices/. matrices/
 ```
 
-Build the CPU benchmark driver:
+Never run `git clean -fdx`. Inputs, new results, and build products are ignored. Generators remain tracked:
 
 ```bash
-mkdir -p build
-
-g++ -O3 -std=c++20 -fopenmp -Iinclude \
-    run_cpu_benchmarks.cpp \
-    read_mtx.cpp \
-    src/spmv.cpp \
-    src/rcm.cpp \
-    -o build/run_cpu_benchmarks
+# NumPy/SciPy required for the original generators.
+python3 scripts/data/generate_symmetric_matrices.py --outdir matrices/generated_symmetric_matrices lap2d 256 256
 ```
 
-Run the CPU solver on one Matrix Market file:
+Archived A100 metadata has identical hashes for bcsstk11 and bcsstk12. Repair the incorrect input from the team's matrix source before the final sweep. The runner rejects duplicate hashes rather than dropping inputs. NIST inputs are not bundled: retain the team's original download provenance alongside the run's input hashes.
+
+## CPU build and correctness
 
 ```bash
-./build/run_cpu_benchmarks INPUT.mtx OUTPUT.csv
+make -j4 cpu test
+export OMP_PLACES=cores OMP_PROC_BIND=close
+build/run_cpu_benchmarks INPUT.mtx build/cpu.csv --threads 1,2,4,8,16,32,64 --repeats 5 --warmups 1
+python3 scripts/validation/check_results.py build/cpu.csv
 ```
 
-For example:
+`serial` retains the original solver. `openmp_pcg` uses a persistent parallel region with static CSR scheduling, parallel vector updates/Jacobi, long-double dot reductions, and a scaled norm protecting against overflow/underflow. Both certify the true residual and restart on drift. The parallel solver uses CSR directly; the callback provides independent serial certification. `--static-only` is accepted for CLI compatibility.
 
-```bash
-./build/run_cpu_benchmarks \
-    matrices/NIST_matrices/bcsstk17.mtx \
-    results/bcsstk17_cpu.csv
-```
+Defaults: Jacobi-PCG, RHS ones, rtol=1e-8, atol=0, max iterations=50000, 1 warmup/5 measurements. Options include `--solver cg|jacobi_pcg|jacobi_pcg_refined`, `--rhs ones|known`, `--threads`, `--serial-only`, `--parallel-only`, `--ordering both|original`, `--repeats`, `--warmups`, and `--rtol`. Refinement retains an authoritative extended-precision solution and is a separate robustness method.
 
-The CPU benchmark compares the serial solver with several OpenMP configurations and tests both the original and RCM-reordered matrix.
-
-### GPU Solver
-
-Load GCC and CUDA:
+## A100 build and kernel selection
 
 ```bash
 module load gcc cuda
+make gpu
+build/gpu_cg INPUT.mtx build/warp.csv --spmv warp
+build/gpu_cg INPUT.mtx build/subgroup4.csv --spmv subgroup --lanes 4
+python3 scripts/validation/check_results.py --reference build/warp.csv build/subgroup4.csv
 ```
 
-Build the full GPU CG/PCG solver:
+Warp remains the default. Subgroups support lanes 2/4/8/16/32, `--block-threads 128|256|512`, `--broadcast 0|1`, and `--max-blocks N` (0 uncapped). The selected fused SpMV+dot is used in captured and tail iterations. Existing warp SpMV remains the GPU residual-certification operation. Every CSV row records the selected configuration. No unmeasured selection heuristic or full-solver speedup is assumed. Standalone studies: `make -f Makefile.spmv` and `make -f Makefile.optimized`.
+
+## Frozen overnight runner
+
+No GitHub Actions. Run inside an allocated A100 compute-node shell with 64 CPU cores available for the default sweep. Load site GCC/CUDA, Nsight Compute, and Clang/libomp. `perf`, `compute-sanitizer`, and working OpenMP TSAN are required. No SSH account, scheduler partition or allocation is hard-coded.
 
 ```bash
-make -f Makefile.gpu_cg clean
-make -f Makefile.gpu_cg
+# Source must be committed and clean.
+bash scripts/benchmark/run_overnight.sh --dry-run
+TSAN_CXX=clang++ bash scripts/benchmark/run_overnight.sh --validate-only
+# Full run after review; use a persistent allocation/session with sufficient walltime:
+TSAN_CXX=clang++ bash scripts/benchmark/run_overnight.sh
 ```
 
-Run it on one matrix:
+Environment settings: `MATRIX_DIR` (defaults to matrices, recursively searched), `OUT` (must not exist), `THREADS`, `REPEATS`, `WARMUPS`, `RTOL`, `MAX_ITERATIONS`, `CUDA_VISIBLE_DEVICES`, `TSAN_CXX`. Defaults encode the planned final methodology. If TSAN is unsupported, obtain evidence on a supported environment and review the gate explicitly; do not label a runtime failure as a pass. Clang/libomp with Archer annotations may be needed; record `OMP_TOOL_LIBRARIES` if used. Do not blanket-suppress races.
 
-```bash
-./gpu_cg INPUT.mtx OUTPUT.csv
-```
+The runner stops on failed build, correctness, sanitizers, profiling, input checks or A/B. It runs:
 
-For example:
+1. Dataset uniqueness/hash checks and machine/compiler/environment recording.
+2. CPU unit/correctness tests, CPU/GPU known-solution smoke tests, every subgroup width/block size/broadcast setting with a capped grid-stride loop.
+3. GPU memcheck/racecheck and separately built CPU ThreadSanitizer.
+4. CPU perf thread experiments (one parallel case, original ordering, ten measured solves to amortize input/setup) and Nsight Compute fused warp/subgroup profiles. Perf counters still include process setup and verification.
+5. Full-solver A/B on bcsstk17/18, s1rmq4m1, s2rmt3m1, and lap2d 256/512/768. CPU before-code is reviewed Aashrith merge 6434e9f; GPU reference is the retained warp path. Same machine/settings/repetitions.
+6. Serial/OpenMP scaling and warp/all five subgroup widths on the explicit SPD performance set, original and RCM, 1 warmup/5 measurements.
+7. Final CSV, hash and frozen-source checks.
 
-```bash
-./gpu_cg \
-    matrices/NIST_matrices/bcsstk17.mtx \
-    results/bcsstk17_gpu.csv
-```
+Each run writes `results/final/<timestamp>-<sha>/`: metadata, hashes, exact commands, stdout/stderr, validation status, profiles, sanitizer output and raw CSV. `status.txt=complete` identifies a completed run. Failed and validation-only runs must not be presented as final data. Report medians and retain all repetitions; label machine/input/run count/units.
 
-The GPU solver runs the custom warp-based sparse solver on both the original and RCM-reordered matrix.
+Difficult SPD cases (nos7, s3rmq4m1, s3rmt3m1, s3rmt3m3, s3dkq4m2, s3dkt3m2) belong to a separate refinement/robustness study. bcsstm27 is outside the SPD performance set. Failed/inapplicable cases must not enter speedup means.
 
-### Standalone GPU SpMV
+## Timing definitions and report
 
-The standalone SpMV benchmark is separate from the full solver and is used to compare the CUDA SpMV implementations.
+CPU solve_ms includes solver allocation, iterations and internal serial certification; preconditioner setup and extra benchmark original-system verification are separate. GPU solve_ms includes reset, GPU iterations, synchronization and GPU residual restarts; allocation/H2D, graph capture, final D2H and host verification are separate. Use verified_solve_ms and accounted_total_ms for verified/end-to-end comparisons, stating setup/RCM reuse assumptions. Existing timing boundaries are retained.
 
-Build it with:
-
-```bash
-make -f Makefile.spmv
-```
-
-The available implementations include the naive CUDA kernel, the custom warp-per-row kernel, and cuSPARSE.
-
-### Batch Benchmarking
-
-The repository also contains benchmark scripts for running multiple matrices:
-
-```bash
-./run_benchmarks.sh
-./run_gpu_cg_benchmarks.sh
-```
-
-SLURM scripts under `scripts/slurm/` can be used for longer CPU and GPU benchmark sweeps on Lonestar6.
-
-## Final Benchmark Plan
-
-The final benchmark pass uses:
-
-- 20 NIST matrices
-- 4 generated Laplacian scaling matrices
-- CPU Jacobi-PCG
-- GPU Jacobi-PCG
-- original and RCM-reordered cases where applicable
-
-Final PCG results will be added after the current benchmark jobs complete.
-
-## Remaining Work
-
-Remaining work includes:
-
-- reviewing and validating the existing implementation
-- checking for additional useful GPU optimizations
-- analyzing the final CPU/GPU benchmark results
-- comparing plain CG against Jacobi-PCG
-- producing final plots and tables
-- completing the report and presentation
+GPU setup still aggregates several phases: do not label it H2D-only or claim measured waiting/overlap without additional profiling. The report's phase breakdown, architecture diagram, proposal success criterion, four-role team evidence, and fresh-clone reproduction remain required. Historical walkthrough/proposal and archived scripts describe earlier versions; use this README and the active runner for integration.
