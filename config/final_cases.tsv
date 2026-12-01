@@ -18,8 +18,8 @@ s1rmt3m1	NIST_matrices/s1rmt3m1.mtx	serial	8	subgroup	16
 s2rmq4m1	NIST_matrices/s2rmq4m1.mtx	serial	8	subgroup	8
 s2rmt3m1	NIST_matrices/s2rmt3m1.mtx	serial	8	subgroup	16
 # Replace these five paths/IDs with the node filenames. auto tunes ONLY these new cases (3 repetitions).
-NEW_MATRIX_1	REPLACE_WITH_NODE_PATH_1.mtx	auto	auto	auto	auto
-NEW_MATRIX_2	REPLACE_WITH_NODE_PATH_2.mtx	auto	auto	auto	auto
-NEW_MATRIX_3	REPLACE_WITH_NODE_PATH_3.mtx	auto	auto	auto	auto
-NEW_MATRIX_4	REPLACE_WITH_NODE_PATH_4.mtx	auto	auto	auto	auto
-NEW_MATRIX_5	REPLACE_WITH_NODE_PATH_5.mtx	auto	auto	auto	auto
+Bump_2911	SuiteSparse/Bump_2911.mtx	auto	auto	auto	auto
+Flan_1565	SuiteSparse/Flan_1565.mtx	auto	auto	auto	auto
+Hook_1498	SuiteSparse/Hook_1498.mtx	auto	auto	auto	auto
+PFlow_742	SuiteSparse/PFlow_742.mtx	auto	auto	auto	auto
+Queen_4147	SuiteSparse/Queen_4147.mtx	auto	auto	auto	auto
