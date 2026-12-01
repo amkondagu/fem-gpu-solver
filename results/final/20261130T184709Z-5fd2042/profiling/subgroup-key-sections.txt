@@ -1,0 +1,627 @@
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.45
+    Warp Cycles Per Executed Instruction                                             cycle                          35.75
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.8 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.4% of the total average of      
+          34.4 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.35
+    Issued Instructions                                                               inst                      1,215,798
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          70.79
+    Achieved Active Warps Per SM                                                      warp                          45.30
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (70.8%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:50:49, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.14
+    SM Frequency                                                             cycle/usecond                         720.61
+    Elapsed Cycles                                                                   cycle                         12,618
+    Memory [%]                                                                           %                          25.61
+    DRAM Throughput                                                                      %                          18.41
+    Duration                                                                       usecond                          17.50
+    L1/TEX Cache Throughput                                                              %                          38.35
+    L2 Cache Throughput                                                                  %                          26.86
+    SM Active Cycles                                                                 cycle                       8,424.06
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.60
+    Warp Cycles Per Executed Instruction                                             cycle                          35.91
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.8 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.3% of the total average of      
+          34.6 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.50
+    Issued Instructions                                                               inst                      1,215,865
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          72.49
+    Achieved Active Warps Per SM                                                      warp                          46.39
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (72.5%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:50:52, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.15
+    SM Frequency                                                             cycle/usecond                         724.92
+    Elapsed Cycles                                                                   cycle                         12,672
+    Memory [%]                                                                           %                          25.51
+    DRAM Throughput                                                                      %                          18.34
+    Duration                                                                       usecond                          17.47
+    L1/TEX Cache Throughput                                                              %                          38.23
+    L2 Cache Throughput                                                                  %                          27.16
+    SM Active Cycles                                                                 cycle                       8,452.45
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.27
+    Warp Cycles Per Executed Instruction                                             cycle                          35.64
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.8 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.7% of the total average of      
+          34.3 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,819.53
+    Issued Instructions                                                               inst                      1,218,037
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          72.05
+    Achieved Active Warps Per SM                                                      warp                          46.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (72.1%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:50:56, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.14
+    SM Frequency                                                             cycle/usecond                         718.81
+    Elapsed Cycles                                                                   cycle                         12,658
+    Memory [%]                                                                           %                          25.54
+    DRAM Throughput                                                                      %                          18.36
+    Duration                                                                       usecond                          17.60
+    L1/TEX Cache Throughput                                                              %                          38.41
+    L2 Cache Throughput                                                                  %                          26.85
+    SM Active Cycles                                                                 cycle                       8,413.09
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.52
+    Warp Cycles Per Executed Instruction                                             cycle                          35.83
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.7 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.2% of the total average of      
+          34.5 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.41
+    Issued Instructions                                                               inst                      1,215,824
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          72.31
+    Achieved Active Warps Per SM                                                      warp                          46.28
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (72.3%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:50:59, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.15
+    SM Frequency                                                             cycle/usecond                         727.11
+    Elapsed Cycles                                                                   cycle                         12,709
+    Memory [%]                                                                           %                          25.44
+    DRAM Throughput                                                                      %                          18.27
+    Duration                                                                       usecond                          17.47
+    L1/TEX Cache Throughput                                                              %                          36.74
+    L2 Cache Throughput                                                                  %                          26.64
+    SM Active Cycles                                                                 cycle                       8,797.05
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.46
+    Warp Cycles Per Executed Instruction                                             cycle                          35.76
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.6 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.0% of the total average of      
+          34.5 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.46
+    Issued Instructions                                                               inst                      1,215,847
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          70.57
+    Achieved Active Warps Per SM                                                      warp                          45.16
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (70.6%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:51:02, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.14
+    SM Frequency                                                             cycle/usecond                         721.28
+    Elapsed Cycles                                                                   cycle                         12,608
+    Memory [%]                                                                           %                          25.64
+    DRAM Throughput                                                                      %                          18.41
+    Duration                                                                       usecond                          17.47
+    L1/TEX Cache Throughput                                                              %                          38.04
+    L2 Cache Throughput                                                                  %                          27.22
+    SM Active Cycles                                                                 cycle                       8,494.05
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.39
+    Warp Cycles Per Executed Instruction                                             cycle                          35.69
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.6 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.0% of the total average of      
+          34.4 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.48
+    Issued Instructions                                                               inst                      1,215,857
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          71.77
+    Achieved Active Warps Per SM                                                      warp                          45.93
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (71.8%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:51:05, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.17
+    SM Frequency                                                             cycle/usecond                         738.49
+    Elapsed Cycles                                                                   cycle                         12,860
+    Memory [%]                                                                           %                          25.14
+    DRAM Throughput                                                                      %                          18.06
+    Duration                                                                       usecond                          17.41
+    L1/TEX Cache Throughput                                                              %                          38.32
+    L2 Cache Throughput                                                                  %                          26.75
+    SM Active Cycles                                                                 cycle                       8,433.44
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.36
+    Warp Cycles Per Executed Instruction                                             cycle                          35.67
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.7 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.4% of the total average of      
+          34.4 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.57
+    Issued Instructions                                                               inst                      1,215,894
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          72.08
+    Achieved Active Warps Per SM                                                      warp                          46.13
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (72.1%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+
+  void kernel<(int)4, (bool)1, (bool)0>(int, const int *, const int *, const double *, const double *, double *, double *), 2026-Nov-30 15:51:08, Context 1, Stream 13
+    Section: GPU Speed Of Light Throughput
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    DRAM Frequency                                                           cycle/nsecond                           1.16
+    SM Frequency                                                             cycle/usecond                         728.36
+    Elapsed Cycles                                                                   cycle                         12,661
+    Memory [%]                                                                           %                          25.53
+    DRAM Throughput                                                                      %                          18.31
+    Duration                                                                       usecond                          17.38
+    L1/TEX Cache Throughput                                                              %                          38.50
+    L2 Cache Throughput                                                                  %                          26.97
+    SM Active Cycles                                                                 cycle                       8,391.61
+--
+    Section: Warp State Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Warp Cycles Per Issued Instruction                                               cycle                          34.25
+    Warp Cycles Per Executed Instruction                                             cycle                          35.54
+    Avg. Active Threads Per Warp                                                                                    29.00
+    Avg. Not Predicated Off Threads Per Warp                                                                        26.11
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   On average, each warp of this kernel spends 19.7 cycles being stalled waiting for a scoreboard dependency on  
+          a L1TEX (local, global, surface, texture) operation. This represents about 57.4% of the total average of      
+          34.2 cycles between issuing two instructions. To reduce the number of cycles waiting on L1TEX data accesses   
+          verify the memory access patterns are optimal for the target architecture, attempt to increase cache hit      
+          rates by increasing data locality or by changing the cache configuration, and consider moving frequently      
+          used data to shared memory.                                                                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    INF   Check the Source Counters section for the top stall locations in your source based on sampling data.          
+
+    Section: Instruction Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Avg. Executed Instructions Per Scheduler                                          inst                       2,711.56
+    Executed Instructions                                                             inst                      1,171,396
+    Avg. Issued Instructions Per Scheduler                                            inst                       2,814.40
+    Issued Instructions                                                               inst                      1,215,822
+    ---------------------------------------------------------------------- --------------- ------------------------------
+
+    Section: Launch Statistics
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Size                                                                                                        256
+    Function Cache Configuration                                                                  cudaFuncCachePreferNone
+    Grid Size                                                                                                       1,024
+    Registers Per Thread                                                   register/thread                             32
+    Shared Memory Configuration Size                                                 Kbyte                          32.77
+--
+    Section: Occupancy
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Block Limit SM                                                                   block                             32
+    Block Limit Registers                                                            block                              8
+    Block Limit Shared Mem                                                           block                            131
+    Block Limit Warps                                                                block                              8
+    Theoretical Active Warps per SM                                                   warp                             64
+    Theoretical Occupancy                                                                %                            100
+    Achieved Occupancy                                                                   %                          72.09
+    Achieved Active Warps Per SM                                                      warp                          46.14
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   This kernel's theoretical occupancy is not impacted by any block limit. The difference between calculated     
+          theoretical (100.0%) and measured achieved occupancy (72.1%) can be the result of warp scheduling overheads   
+          or workload imbalances during the kernel execution. Load imbalances can occur between warps within a block    
+          as well as across blocks of the same kernel.                                                                  
+
+    Section: Source Counters
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    Branch Instructions Ratio                                                            %                           0.07
+    Branch Instructions                                                               inst                         83,908
+    Branch Efficiency                                                                    %                          83.46
+    Avg. Divergent Branches                                                                                         18.82
+    ---------------------------------------------------------------------- --------------- ------------------------------
+    WRN   Uncoalesced global access, expected 16256 sectors, got 64516 (3.97x) at PC 0x14cd73280420 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 8128 sectors, got 44323 (5.45x) at PC 0x14cd73280400 at                   
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 65536 sectors, got 85791 (1.31x) at PC 0x14cd73280360 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+    ----- --------------------------------------------------------------------------------------------------------------
+    WRN   Uncoalesced global access, expected 32768 sectors, got 47007 (1.43x) at PC 0x14cd73280320 at                  
+          /home1/11811/emmawang5807/final/fem-gpu-solver/src/gpu/spmv_optimized.cu:65                                   
+

@@ -1,0 +1,17 @@
+ee4f06dcfd4efd6319225a142e15f557365077f7cf68e8306053ec2cf6ad9338  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk11.mtx
+ee4f06dcfd4efd6319225a142e15f557365077f7cf68e8306053ec2cf6ad9338  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk12.mtx
+24a7134c71be2fe88d8ea8026d4990ba79b31d6f3f2d14e709ee58a1f9eb8ad6  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk13.mtx
+68e263d540c7be28aa9345387118e47201a6b935d3443fb98d0a8cac7731efaa  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk14.mtx
+8c74572f6e4bd9c2362a3d4cce360a0cebf9fd01c55c462e189efec727ddd9fb  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk15.mtx
+380aef6ba9ce95ef7934a0c3dfb080337f9d9234ec621b9f39af6d49ea86d3c0  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk16.mtx
+bf393b1dbcacca53a9f38ff6d9c33d2c20dcc0614774a2b548d18f29f610000f  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk17.mtx
+87bb52efd8390708d15237269b2a914e751d1e8a4fb4b8906f1158165a823311  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk18.mtx
+8b600cd3486f823a2a82aaf552792701d74e89d5eda55c1af199645d29dc17e5  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/nos3.mtx
+1d44bb5bb5bec3d02fd527257947ab2a88cffc7800aa6abc4d877238c493b5ab  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s1rmq4m1.mtx
+e647caa37b0ae5e40bc54a8d05700e4067a9578be4d68d1cd5a56d045569910b  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s1rmt3m1.mtx
+a73218aa6307ff859c570b500352338062cb0ef1cceef5a9c863cb7738659491  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s2rmq4m1.mtx
+9eb39401a665a2c0a04cd9139679ad93377a87a2e6bc1eb8c5168948978aeb32  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s2rmt3m1.mtx
+90c42abe97540661d1c45b556bf7ce884bfc42cca96819d83b2e5e515d27dbca  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_128x128.mtx
+bdea2b38b7d6abc571a942744ceb43c1bfbf7a64ec9ab880a9cbc1bde12719f2  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_256x256.mtx
+df15726a7b7cec7a7d2816485e232c785f79dbdf82606246a2bd858b5926c8bf  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_512x512.mtx
+91d2b22d16b31b49fa2a3cf3460d17a9ac1aae46695c0e0156b47b7ed7eccdcc  /home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_768x768.mtx

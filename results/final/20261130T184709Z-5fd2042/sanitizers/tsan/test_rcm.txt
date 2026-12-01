@@ -1,0 +1,8 @@
+Tridiagonal test passed
+Disconnected graph test passed
+Isolated vertex test passed
+Nonsymmetric test passed
+Vector permutation test passed
+Invalid permutation test passed
+
+All RCM tests passed!
