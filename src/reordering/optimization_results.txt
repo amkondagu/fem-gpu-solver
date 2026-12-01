@@ -1,0 +1,319 @@
+ORIGINAL RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 6.507000 ms
+Apply RCM: 4.098700 ms
+Total RCM: 10.626500 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+OPTIMIZED RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 2.965800 ms
+Apply RCM: 1.098900 ms
+Total RCM: 4.126600 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+ORIGINAL RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 29.721100 ms
+Apply RCM: 17.259000 ms
+Total RCM: 48.964200 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+OPTIMIZED RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 12.118000 ms
+Apply RCM: 3.994900 ms
+Total RCM: 16.344600 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+ORIGINAL RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 117.217000 ms
+Apply RCM: 65.597600 ms
+Total RCM: 182.045800 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+OPTIMIZED RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 50.552000 ms
+Apply RCM: 20.198400 ms
+Total RCM: 70.720500 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+ORIGINAL RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 268.064600 ms
+Apply RCM: 151.511000 ms
+Total RCM: 425.897200 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+OPTIMIZED RCM - 1 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 122.579700 ms
+Apply RCM: 47.679700 ms
+Total RCM: 170.655100 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+ORIGINAL RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 5.973600 ms
+Apply RCM: 3.851900 ms
+Total RCM: 9.890200 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+OPTIMIZED RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 2.944200 ms
+Apply RCM: 0.872600 ms
+Total RCM: 3.844700 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+ORIGINAL RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 34.126700 ms
+Apply RCM: 20.263500 ms
+Total RCM: 54.287000 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+OPTIMIZED RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 12.613400 ms
+Apply RCM: 5.608100 ms
+Total RCM: 18.148000 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+ORIGINAL RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 117.816600 ms
+Apply RCM: 66.896200 ms
+Total RCM: 186.296800 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+OPTIMIZED RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 49.474800 ms
+Apply RCM: 12.867700 ms
+Total RCM: 62.358600 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+ORIGINAL RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 285.431200 ms
+Apply RCM: 155.250300 ms
+Total RCM: 454.328300 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+OPTIMIZED RCM - 4 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 117.685000 ms
+Apply RCM: 27.445400 ms
+Total RCM: 144.463100 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+ORIGINAL RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 6.168700 ms
+Apply RCM: 4.082900 ms
+Total RCM: 10.251600 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+OPTIMIZED RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 2.856200 ms
+Apply RCM: 0.820200 ms
+Total RCM: 3.762900 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+ORIGINAL RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 24.480600 ms
+Apply RCM: 15.968000 ms
+Total RCM: 40.534500 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+OPTIMIZED RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 12.276700 ms
+Apply RCM: 3.937600 ms
+Total RCM: 16.545100 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+ORIGINAL RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 118.528100 ms
+Apply RCM: 64.706900 ms
+Total RCM: 188.951000 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+OPTIMIZED RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 50.854100 ms
+Apply RCM: 9.954600 ms
+Total RCM: 59.624000 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+ORIGINAL RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 262.557800 ms
+Apply RCM: 149.442000 ms
+Total RCM: 416.655300 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+OPTIMIZED RCM - 8 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 115.326300 ms
+Apply RCM: 21.923500 ms
+Total RCM: 138.154700 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+ORIGINAL RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 6.107900 ms
+Apply RCM: 3.890700 ms
+Total RCM: 10.079700 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+OPTIMIZED RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_128x128.mtx
+Rows: 16384
+NNZ: 81408
+Compute RCM: 2.869800 ms
+Apply RCM: 0.831500 ms
+Total RCM: 3.712400 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+ORIGINAL RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 24.388400 ms
+Apply RCM: 15.993400 ms
+Total RCM: 41.060200 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+OPTIMIZED RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_256x256.mtx
+Rows: 65536
+NNZ: 326656
+Compute RCM: 12.144300 ms
+Apply RCM: 3.641900 ms
+Total RCM: 15.810300 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+ORIGINAL RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 115.951000 ms
+Apply RCM: 68.933000 ms
+Total RCM: 184.884000 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+OPTIMIZED RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_512x512.mtx
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 49.238500 ms
+Apply RCM: 10.146100 ms
+Total RCM: 60.199300 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+ORIGINAL RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 261.318900 ms
+Apply RCM: 148.071000 ms
+Total RCM: 414.723400 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+OPTIMIZED RCM - 16 THREADS
+Matrix: C:\Users\nitin\fem-gpu-solver\matrices\lap2d_768x768.mtx
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 113.123700 ms
+Apply RCM: 19.915700 ms
+Total RCM: 131.907700 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
