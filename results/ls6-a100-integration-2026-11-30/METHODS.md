@@ -77,7 +77,8 @@ We integrated Nitin's configurable SpMV and fused SpMV-dot kernels into Aashrith
 | smoke | 59/59 | complete |
 
 The phase JSON files contain exact commands, inputs and hashes, compiler versions, hardware, environment, exit codes and checked solver rows.
-The sanitizer logs and NCU/NSys reports are preserved separately. A clean sanitizer run is evidence for the tested inputs, not a proof for all possible executions.
+For the saved November 30 campaign, raw-evidence.zip contains those phase JSON files, sanitizer logs and NCU/NSys reports. This summary command reads the archive automatically; newly generated campaigns can also use loose phase files.
+A clean sanitizer run is evidence for the tested inputs, not a proof for all possible executions.
 
 ## Reproduce on an allocated LS6 A100 node
 ```bash
@@ -117,6 +118,6 @@ The full-solver result is the performance outcome. A single profiled microkernel
 - data/cpu.csv and gpu.csv: repeated performance rows; performance_summary.csv: matched medians, ranges, iterations and RCM overhead.
 - data/gpu_blocks.csv: each five-run confirmation block, so backend-order sensitivity remains visible.
 - data/kernel_parameters.csv: full core-case tuning sweeps; cpu_phases.csv and amdahl.csv: CPU scaling evidence.
-- data/ncu_metrics.csv and gpu_phases.csv: profiler summaries; work/profile*/: raw NCU/NSys reports.
+- data/ncu_metrics.csv and gpu_phases.csv: profiler summaries; raw-evidence.zip: raw phase records and sanitizer/profiler evidence (work/profile*/ inside the archive).
 - figures/01, 02 and 03: required CPU scaling, size scaling and GPU timeline figures. Figures 04-06 support optimization and bottleneck analysis.
 - Interpret correctness coverage separately from the smaller subset with repeated timings. This is one node/session, not evidence of universal speedups.

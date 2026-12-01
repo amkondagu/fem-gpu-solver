@@ -1,15 +1,32 @@
 #!/usr/bin/env python3
 """Create report tables and scientific plots from preserved validation manifests."""
-import argparse,csv,json,math,pathlib,shlex,sqlite3,statistics
+import argparse,csv,json,math,pathlib,shlex,sqlite3,statistics,tempfile,zipfile
 P=argparse.ArgumentParser();P.add_argument('results');A=P.parse_args()
 ROOT=pathlib.Path(A.results).resolve();DATA=ROOT/'data';FIG=ROOT/'figures'
 DATA.mkdir(exist_ok=True);FIG.mkdir(exist_ok=True)
-manifests=[json.loads(p.read_text()) for p in sorted(ROOT.glob('*-20*.json'))]
+INPUT=ROOT
+manifest_paths=sorted(INPUT.glob('*-20*.json'))
+archive_temp=None
+if not manifest_paths and (ROOT/'raw-evidence.zip').is_file():
+    archive_temp=tempfile.TemporaryDirectory(prefix='fem-evidence-')
+    INPUT=pathlib.Path(archive_temp.name)
+    with zipfile.ZipFile(ROOT/'raw-evidence.zip') as archive:
+        for name in archive.namelist():
+            path=pathlib.PurePosixPath(name)
+            if path.is_absolute() or '..' in path.parts:
+                raise ValueError('Unsafe evidence archive path: '+name)
+        archive.extractall(INPUT)
+    manifest_paths=sorted(INPUT.glob('*-20*.json'))
+if not manifest_paths:
+    raise SystemExit('Expected phase JSON files or raw-evidence.zip in '+str(ROOT))
+manifests=[json.loads(p.read_text()) for p in manifest_paths]
 latest={m['phase']:m for m in manifests}
 def artifact(path):
     p=pathlib.Path(path)
+    local=INPUT/'work'/p.parent.name/p.name
+    if local.exists():return local
     if p.exists():return p
-    return ROOT/'work'/p.parent.name/p.name
+    raise FileNotFoundError(local)
 def write(path,rows):
     if not rows:return
     fields=list(dict.fromkeys(k for r in rows for k in r))
@@ -339,7 +356,8 @@ methods=['# Validation and measurement method','',machine,'',
     '| Phase | Passed / recorded | State |','| --- | ---: | --- |']
 for phase,m in latest.items():methods.append(f"| {phase} | {sum(r['passed'] for r in m['records'])}/{len(m['records'])} | {m['state']} |")
 methods += ['', 'The phase JSON files contain exact commands, inputs and hashes, compiler versions, hardware, environment, exit codes and checked solver rows.',
-            'The sanitizer logs and NCU/NSys reports are preserved separately. A clean sanitizer run is evidence for the tested inputs, not a proof for all possible executions.',
+            'For the saved November 30 campaign, raw-evidence.zip contains those phase JSON files, sanitizer logs and NCU/NSys reports. This summary command reads the archive automatically; newly generated campaigns can also use loose phase files.',
+            'A clean sanitizer run is evidence for the tested inputs, not a proof for all possible executions.',
             '', '## Reproduce on an allocated LS6 A100 node',
             '```bash','module load gcc/11.2.0 cuda/12.2 python3/3.9.7 llvm/18.1.7',
             'python3 scripts/fetch_inputs.py --generated',
@@ -369,8 +387,9 @@ methods += ['', '## Evidence map',
             '- data/cpu.csv and gpu.csv: repeated performance rows; performance_summary.csv: matched medians, ranges, iterations and RCM overhead.',
             '- data/gpu_blocks.csv: each five-run confirmation block, so backend-order sensitivity remains visible.',
             '- data/kernel_parameters.csv: full core-case tuning sweeps; cpu_phases.csv and amdahl.csv: CPU scaling evidence.',
-            '- data/ncu_metrics.csv and gpu_phases.csv: profiler summaries; work/profile*/: raw NCU/NSys reports.',
+            '- data/ncu_metrics.csv and gpu_phases.csv: profiler summaries; raw-evidence.zip: raw phase records and sanitizer/profiler evidence (work/profile*/ inside the archive).',
             '- figures/01, 02 and 03: required CPU scaling, size scaling and GPU timeline figures. Figures 04-06 support optimization and bottleneck analysis.',
             '- Interpret correctness coverage separately from the smaller subset with repeated timings. This is one node/session, not evidence of universal speedups.']
 (ROOT/'METHODS.md').write_text('\n'.join(methods)+'\n')
 print('Wrote checks, matched repeated data, performance summary, methods and report figures:',ROOT)
+if archive_temp is not None:archive_temp.cleanup()

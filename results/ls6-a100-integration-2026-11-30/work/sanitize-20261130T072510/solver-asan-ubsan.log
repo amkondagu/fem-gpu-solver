@@ -1,2 +1,0 @@
-PASS: independent analytic residual, retained precision, budget/zero RHS, invalid preconditioner/backend, curvature rejection and native regression
-refined residual=0 rounded residual=7.85419e-08

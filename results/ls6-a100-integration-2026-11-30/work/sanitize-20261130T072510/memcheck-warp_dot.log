@@ -1,6 +1,0 @@
-========= COMPUTE-SANITIZER
-NVIDIA A100-PCIE-40GB rows=257 nnz=769 avg=2.99222
-kernel,lanes,threads,broadcast,max_blocks,median_ms,gflops
-warp_dot,32,256,0,0,,
-PASS single checked launch: warp_dot
-========= ERROR SUMMARY: 0 errors

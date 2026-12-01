@@ -1,5 +1,0 @@
-Compiler: Clang 18.1.7; OpenMP: 202011; available processors: Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
-128
-grid7 / jacobi_pcg_refined / rhs=known (49 rows, 217 nonzeros)
-RCM bandwidth: 7 -> 7; preprocessing: 0.179268 ms
-All checks passed; wrote /scratch/11807/aattelli27/fem-integration-20261130/report/work/sanitize-20261130T072510/tsan-refined.csv
