@@ -370,3 +370,75 @@ their timings are not a performance study. The metadata records builds, source
 and input hashes, precision, settings, and the same-budget FP64 control.
 The earlier performance CSVs and plots remain unchanged in
 `results/ls6-a100-2026-11-28/`.
+
+## 12. Nitin's optimized kernels and the November 30 tests
+
+The new integration connects Nitin's `spmv_optimized.cu/.cuh` to the existing
+GPU solver. His kernel implementation is unchanged. `--spmv warp` selects the
+original baseline; `--spmv optimized` selects his configurable implementation.
+The choice applies to graph-captured iterations, short final iteration batches,
+and device residual recomputation. Both paths still use the same convergence
+rules and certify the answer against the original system.
+
+The data flow is:
+
+1. Read the matrix and create CSR; construct the RHS and RCM permutation.
+2. Choose CPU serial/OpenMP or GPU baseline/optimized SpMV inside CG/PCG.
+3. Solve the original and reordered systems, restore the answer's ordering,
+   and check the original-system residual.
+4. Save times, iterations, residuals, status and kernel configuration to CSV.
+5. Aggregate repeated timings and create plots. Correctness-only runs and
+   profiler timings are kept separate from repeated performance measurements.
+
+For example, on an allocated A100 node, compare the same matrix and solver:
+
+```bash
+make -f Makefile.gpu_cg
+mkdir -p results/my-check
+./gpu_cg matrices/NIST_matrices/bcsstk13.mtx results/my-check/warp.csv --spmv warp --rhs ones --repeats 5 --warmups 20
+./gpu_cg matrices/NIST_matrices/bcsstk13.mtx results/my-check/optimized.csv --spmv optimized --lanes 16 --block-threads 512 --broadcast 0 --max-blocks 0 --rhs ones --repeats 5 --warmups 20
+```
+
+Those optimized parameters came from a separate kernel sweep for this input;
+they are not a universal best configuration. `benchmark_optimized` tests the
+kernel alone; `gpu_cg` measures the complete solver. `benchmark.cpp` produces
+the CPU solver CSV through `run_cpu_benchmarks.cpp`.
+
+The new evidence is in `results/ls6-a100-integration-2026-11-30/`:
+
+- Start with `METHODS.md`: what changed, exactly what was tested, results,
+  limitations, and reproduction commands.
+- `data/performance_summary.csv`: matched native-PCG solve comparisons,
+  iterations, repeat ranges and RCM costs. `cpu.csv` and `gpu.csv` retain all
+  repeated measurements, including separately labelled refined examples.
+- `figures/01-required-cpu-scaling.png`, `02-required-runtime-vs-size.png`, and
+  `03-required-gpu-timeline.png`: CPU scaling, problem-size scaling, and traced
+  GPU/host phases. Figures 04-06 explain optimization and bottlenecks.
+- The phase JSON files record individual commands and outcomes. Raw sanitizer
+  and profiler evidence is preserved for the report appendix.
+
+Use the final confirmed comparisons in `METHODS.md`: the initial GPU baseline
+showed timing drift, so the final native comparisons use longer warmups and
+two blocks with reversed backend order. The tiny real matrices show GPU
+overhead. In the confirmed November 30 measurements, bcsstk17, bcsstk18 and
+s1rmq4m1 improve by about 3-16%; bcsstk13 is approximately neutral/slightly
+slower. The four generated Laplacians improve by 1.26-3.36x. CPU
+SpMV accelerates with threads, but other solver operations limit overall
+scaling. Reordering benefits depend on the matrix and its one-time cost.
+
+To reproduce the complete campaign after allocating an LS6 A100 node:
+
+```bash
+module load gcc/11.2.0 cuda/12.2 python3/3.9.7 llvm/18.1.7
+python3 scripts/fetch_inputs.py --generated
+bash scripts/validate_ls6.sh all results/validation
+python3 scripts/summarize_validation.py results/validation
+```
+
+The runner also checks the supplied nonsymmetric collection as standalone
+SpMV tests; those inputs are excluded from the SPD solver experiments.
+The runner checks clean builds, correctness and failure cases, CPU/GPU
+sanitizers, repeated timings, and CPU/NCU/NSys profiling. It can also run one
+named phase; see `tests/run_validation.py --help`. Use an allocated compute
+node, not an LS6 login node. A final committed/tagged fresh-clone check still
+belongs in the submission workflow after these changes are committed.

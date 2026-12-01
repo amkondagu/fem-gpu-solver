@@ -39,6 +39,7 @@
 *.app
 gpu_cg
 spmv_gpu
+benchmark_optimized
 
 # Build directories
 build/

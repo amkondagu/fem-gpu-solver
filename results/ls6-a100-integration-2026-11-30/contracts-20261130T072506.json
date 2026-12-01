@@ -1,0 +1,94 @@
+{
+  "phase": "contracts",
+  "started_utc": "20261130T072506",
+  "hostname": "c301-001.ls6.tacc.utexas.edu",
+  "source_sha256": {
+    "gpu_cg.cu": "3a121d7276b1fe75d62c5ca4d764dc328a1f6d05d1c79a62507865426af2f36c",
+    "solver.cpp": "375acf573b818250f51ffab28a79bd38b114966a556f5786427c8280eae98f91",
+    "benchmark.cpp": "dbbb6b2071c20a5504f6e9adcf1a88cb061f264fbf15777fc3eaddc183ccd0f2",
+    "spmv_optimized.cu": "2e854ec7ccc93d4b211c2eaf29c25e139b156e0ea9ba6fc8ca883fe9ee1997a2",
+    "spmv_optimized.cuh": "1e259e77e5bbf93abd845cb1e73a66f142cf396ddf2e244fe335025bf30d2b2d",
+    "benchmark_optimized.cu": "3c886996b341ddc01835fb043a9200c57a1f0e10486404b0038b8534411c7e02",
+    "tests/run_validation.py": "79562cd1db873771f08803dd36d1914c51165cabc58c74a1aa729de76512c337"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "close",
+    "LD_LIBRARY_PATH": "/scratch/tacc/apps/llvm/18.1.7/lib:/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64:/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64:/opt/apps/gcc11_2/python3/3.9.7/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/opt/apps/cuda/12.2/lib64:/opt/apps/gcc/11.2.0/lib64:/opt/apps/gcc/11.2.0/lib:/opt/apps/pmix/3.2.3/lib:/usr/lib64"
+  },
+  "records": [
+    {
+      "tag": "gpu-wrapper-propagates-failure",
+      "command": [
+        "bash",
+        "/scratch/11807/aattelli27/fem-integration-20261130/report/work/contracts-20261130T072506/wrapper-failure/run_gpu_cg_benchmarks.sh"
+      ],
+      "extra_env": {},
+      "exit_code": 11,
+      "passed": true,
+      "output": "===== bcsstk11 =====\nFAILED: bcsstk11\n\n===== bcsstk12 =====\nFAILED: bcsstk12\n\n===== bcsstk14 =====\nFAILED: bcsstk14\n\n===== bcsstk15 =====\nFAILED: bcsstk15\n\n===== bcsstk16 =====\nFAILED: bcsstk16\n\n===== bcsstk17 =====\nFAILED: bcsstk17\n\n===== nos3 =====\nFAILED: nos3\n\n===== s1rmq4m1 =====\nFAILED: s1rmq4m1\n\n===== s1rmt3m1 =====\nFAILED: s1rmt3m1\n\n===== s2rmq4m1 =====\nFAILED: s2rmq4m1\n\n===== s2rmt3m1 =====\nFAILED: s2rmt3m1\n\nCompleted GPU CG sweep with 11 failed matrix runs.\n",
+      "log": "/scratch/11807/aattelli27/fem-integration-20261130/report/work/contracts-20261130T072506/gpu-wrapper-propagates-failure.log",
+      "seconds": 0.30402069515548646
+    },
+    {
+      "tag": "cpu-wrapper-propagates-failure",
+      "command": [
+        "bash",
+        "/scratch/11807/aattelli27/fem-integration-20261130/report/work/contracts-20261130T072506/wrapper-failure/run_benchmarks.sh"
+      ],
+      "extra_env": {
+        "PLOT_RESULTS": "0"
+      },
+      "exit_code": 1,
+      "passed": true,
+      "output": "\nBenchmarking test\nFAILED OR DID NOT CONVERGE: test\n\nAll benchmarks complete. Results are in results/cpu/nist/\n",
+      "log": "/scratch/11807/aattelli27/fem-integration-20261130/report/work/contracts-20261130T072506/cpu-wrapper-propagates-failure.log",
+      "seconds": 0.05986017896793783
+    },
+    {
+      "tag": "warp-fixed-launch-label",
+      "command": [
+        "/work/11807/aattelli27/ls6/fem-gpu-solver/benchmark_optimized",
+        "/scratch/11807/aattelli27/fem-integration-20261130/report/fixtures/star257.mtx",
+        "--kernel",
+        "warp_dot",
+        "--lanes",
+        "8",
+        "--threads",
+        "128",
+        "--once"
+      ],
+      "extra_env": {},
+      "exit_code": 0,
+      "passed": true,
+      "output": "NVIDIA A100-PCIE-40GB rows=257 nnz=769 avg=2.99222\nkernel,lanes,threads,broadcast,max_blocks,median_ms,gflops\nwarp_dot,32,256,0,0,,\nPASS single checked launch: warp_dot\n",
+      "log": "/scratch/11807/aattelli27/fem-integration-20261130/report/work/contracts-20261130T072506/warp-fixed-launch-label.log",
+      "seconds": 0.5491350090596825
+    }
+  ],
+  "state": "complete",
+  "inputs": {
+    "/scratch/11807/aattelli27/fem-integration-20261130/report/fixtures/star257.mtx": {
+      "sha256": "a31d7e66154359639b6c9942b89cff37754b5405a5151d54b4e89f27c3bde347",
+      "dimensions_and_stored_entries": "257 257 513"
+    }
+  },
+  "repository_base": "f951070c268cb7047a6a164c25f0cf1f7a2b671e",
+  "hardware": {
+    "cpu": "Architecture:        x86_64\nCPU op-mode(s):      32-bit, 64-bit\nByte Order:          Little Endian\nCPU(s):              128\nOn-line CPU(s) list: 0-127\nThread(s) per core:  1\nCore(s) per socket:  64\nSocket(s):           2\nNUMA node(s):        2\nVendor ID:           AuthenticAMD\nCPU family:          25\nModel:               1\nModel name:          AMD EPYC 7763 64-Core Processor\nStepping:            1\nCPU MHz:             2450.000\nCPU max MHz:         3529.0520\nCPU min MHz:         1500.0000\nBogoMIPS:            4890.71\nVirtualization:      AMD-V\nL1d cache:           32K\nL1i cache:           32K\nL2 cache:            512K\nL3 cache:            32768K\nNUMA node0 CPU(s):   0-63\nNUMA node1 CPU(s):   64-127\nFlags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd amd_ppin brs arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca",
+    "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB, 570.195.03\nNVIDIA A100-PCIE-40GB, 40960 MiB, 570.195.03\nNVIDIA A100-PCIE-40GB, 40960 MiB, 570.195.03"
+  },
+  "compiler_versions": {
+    "g++": "g++ (GCC) 11.2.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Tue_Jul_11_02:20:44_PDT_2023\nCuda compilation tools, release 12.2, V12.2.128\nBuild cuda_12.2.r12.2/compiler.33053471_0",
+    "clang++": "clang version 18.1.7\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /scratch/tacc/apps/llvm/18.1.7/bin"
+  },
+  "notes": [
+    "Only CUDA_VISIBLE_DEVICES=0 is used in this campaign.",
+    "Sanitizer/profiler timing is diagnostic and is excluded from ordinary benchmark comparisons.",
+    "Optimized full-solver configuration is fixed explicitly; kernel sweep tuning cost is separate.",
+    "Original/reordered solutions are certified against the original system and requested tolerance."
+  ],
+  "finished_utc": "2026-11-30T07:25:09.394082+00:00"
+}

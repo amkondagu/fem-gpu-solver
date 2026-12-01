@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 12020; solver: jacobi_pcg; rhs: known
+grid7: bandwidth 7 -> 7; RCM 0.022 ms
+grid7 / original: n=49 nnz=217 setup=0.499 ms
+  repeat 0: 1277.610 ms, 19 iterations, rel=8.996e-09, converged [OK]
+grid7 / reordered: n=49 nnz=217 setup=0.237 ms
+  repeat 0: 1253.194 ms, 19 iterations, rel=8.996e-09, converged [OK]
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

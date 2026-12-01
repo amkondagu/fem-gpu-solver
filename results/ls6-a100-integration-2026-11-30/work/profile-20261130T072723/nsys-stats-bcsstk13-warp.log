@@ -1,0 +1,154 @@
+Generating SQLite file /scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/timeline-bcsstk13-warp.sqlite from /scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/timeline-bcsstk13-warp.nsys-rep
+
+Exporting 24547 events: [1%                                                    ]
+Exporting 24547 events: [2%                                                    ]
+Exporting 24547 events: [3%                                                    ]
+Exporting 24547 events: [4%                                                    ]
+Exporting 24547 events: [5%                                                    ]
+Exporting 24547 events: [=6%                                                   ]
+Exporting 24547 events: [=7%                                                   ]
+Exporting 24547 events: [==8%                                                  ]
+Exporting 24547 events: [==9%                                                  ]
+Exporting 24547 events: [==10%                                                 ]
+Exporting 24547 events: [==11%                                                 ]
+Exporting 24547 events: [===12%                                                ]
+Exporting 24547 events: [====13%                                               ]
+Exporting 24547 events: [====14%                                               ]
+Exporting 24547 events: [=====15%                                              ]
+Exporting 24547 events: [=====16%                                              ]
+Exporting 24547 events: [======17%                                             ]
+Exporting 24547 events: [======18%                                             ]
+Exporting 24547 events: [=======19%                                            ]
+Exporting 24547 events: [=======20%                                            ]
+Exporting 24547 events: [========21%                                           ]
+Exporting 24547 events: [========22%                                           ]
+Exporting 24547 events: [=========23%                                          ]
+Exporting 24547 events: [=========24%                                          ]
+Exporting 24547 events: [==========25%                                         ]
+Exporting 24547 events: [===========26%                                        ]
+Exporting 24547 events: [===========27%                                        ]
+Exporting 24547 events: [============28%                                       ]
+Exporting 24547 events: [============29%                                       ]
+Exporting 24547 events: [=============30%                                      ]
+Exporting 24547 events: [=============31%                                      ]
+Exporting 24547 events: [==============32%                                     ]
+Exporting 24547 events: [==============33%                                     ]
+Exporting 24547 events: [===============34%                                    ]
+Exporting 24547 events: [===============35%                                    ]
+Exporting 24547 events: [================36%                                   ]
+Exporting 24547 events: [================37%                                   ]
+Exporting 24547 events: [=================38%                                  ]
+Exporting 24547 events: [==================39%                                 ]
+Exporting 24547 events: [==================40%                                 ]
+Exporting 24547 events: [===================41%                                ]
+Exporting 24547 events: [===================42%                                ]
+Exporting 24547 events: [====================43%                               ]
+Exporting 24547 events: [====================44%                               ]
+Exporting 24547 events: [=====================45%                              ]
+Exporting 24547 events: [=====================46%                              ]
+Exporting 24547 events: [======================47%                             ]
+Exporting 24547 events: [======================48%                             ]
+Exporting 24547 events: [=======================49%                            ]
+Exporting 24547 events: [========================50%                           ]
+Exporting 24547 events: [========================51%                           ]
+Exporting 24547 events: [=========================52%                          ]
+Exporting 24547 events: [=========================53%                          ]
+Exporting 24547 events: [==========================54%                         ]
+Exporting 24547 events: [==========================55%                         ]
+Exporting 24547 events: [===========================56%                        ]
+Exporting 24547 events: [===========================57%                        ]
+Exporting 24547 events: [============================58%                       ]
+Exporting 24547 events: [============================59%                       ]
+Exporting 24547 events: [=============================60%                      ]
+Exporting 24547 events: [=============================61%                      ]
+Exporting 24547 events: [==============================62%                     ]
+Exporting 24547 events: [===============================63%                    ]
+Exporting 24547 events: [===============================64%                    ]
+Exporting 24547 events: [================================65%                   ]
+Exporting 24547 events: [================================66%                   ]
+Exporting 24547 events: [=================================67%                  ]
+Exporting 24547 events: [=================================68%                  ]
+Exporting 24547 events: [==================================69%                 ]
+Exporting 24547 events: [==================================70%                 ]
+Exporting 24547 events: [===================================71%                ]
+Exporting 24547 events: [===================================72%                ]
+Exporting 24547 events: [====================================73%               ]
+Exporting 24547 events: [====================================74%               ]
+Exporting 24547 events: [=====================================75%              ]
+Exporting 24547 events: [======================================76%             ]
+Exporting 24547 events: [======================================77%             ]
+Exporting 24547 events: [=======================================78%            ]
+Exporting 24547 events: [=======================================79%            ]
+Exporting 24547 events: [========================================80%           ]
+Exporting 24547 events: [========================================81%           ]
+Exporting 24547 events: [=========================================82%          ]
+Exporting 24547 events: [=========================================83%          ]
+Exporting 24547 events: [==========================================84%         ]
+Exporting 24547 events: [==========================================85%         ]
+Exporting 24547 events: [===========================================86%        ]
+Exporting 24547 events: [===========================================87%        ]
+Exporting 24547 events: [============================================88%       ]
+Exporting 24547 events: [=============================================89%      ]
+Exporting 24547 events: [=============================================90%      ]
+Exporting 24547 events: [==============================================91%     ]
+Exporting 24547 events: [==============================================92%     ]
+Exporting 24547 events: [===============================================93%    ]
+Exporting 24547 events: [===============================================94%    ]
+Exporting 24547 events: [================================================95%   ]
+Exporting 24547 events: [================================================96%   ]
+Exporting 24547 events: [=================================================97%  ]
+Exporting 24547 events: [=================================================98%  ]
+Exporting 24547 events: [==================================================99% ]
+Exporting 24547 events: [==================================================100%]
+Processing [/scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/timeline-bcsstk13-warp.sqlite] with [/opt/apps/cuda/12.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+40.6,20573361,3100,6636.6,6625.0,6432,8160,107.6,"spmv_warp_dot_kernel(int, const int *, const int *, const double *, const double *, double *, double *)"
+33.5,16961407,3100,5471.4,5472.0,2784,6881,419.5,"<unnamed>::update_x_r_z_kernel(int, double *, double *, double *, const double *, const double *, const double *, const double *, const double *, double *, double *, int *)"
+25.8,13077451,3100,4218.5,4225.0,2431,4448,281.6,"<unnamed>::update_p_kernel(int, const double *, double *, const double *, const double *, const double *, double, int *, int)"
+0.0,24768,6,4128.0,4112.0,4096,4192,40.5,"<unnamed>::dot_kernel(const double *, const double *, int, double *)"
+0.0,13088,2,6544.0,6544.0,6464,6624,113.1,"spmv_warp_kernel(int, const int *, const int *, const double *, const double *, double *)"
+0.0,7711,2,3855.5,3855.5,3839,3872,23.3,"<unnamed>::initialize_pcg_kernel(int, const double *, const double *, double *, double *)"
+0.0,7489,2,3744.5,3744.5,3712,3777,46.0,"<unnamed>::residual_kernel(int, const double *, const double *, double *)"
+
+Processing [/scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/timeline-bcsstk13-warp.sqlite] with [/opt/apps/cuda/12.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+98.5,21374938,9310,2295.9,2368.0,1855,4128,203.8,[CUDA memset]
+0.8,171301,70,2447.2,2368.0,2016,3904,326.3,[CUDA memcpy DtoH]
+0.7,141376,10,14137.6,3743.5,3040,39104,14912.1,[CUDA memcpy HtoD]
+0.0,8576,2,4288.0,4288.0,3936,4640,497.8,[CUDA memcpy DtoD]
+
+Processing [/scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/timeline-bcsstk13-warp.sqlite] with [/opt/apps/cuda/12.2/nsight-systems-2023.2.3/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+68.3,291076632,31,9389568.8,2855.0,1944,287759575,51664873.5,cudaFree
+23.1,98288859,70,1404126.6,1582103.5,12814,1914684,503324.8,cudaMemcpyAsync
+5.7,24251156,62,391147.7,381864.0,368023,596434,30875.4,cudaGraphLaunch_v10000
+1.5,6320110,1,6320110.0,6320110.0,6320110,6320110,0.0,cudaGetDeviceProperties_v2_v12000
+0.6,2506458,30,83548.6,2109.0,1874,2280203,415850.4,cudaMalloc
+0.4,1507588,2,753794.0,753794.0,524477,983111,324303.2,cudaGraphInstantiate_v12000
+0.2,892981,312,2862.1,1393.0,1172,112151,10240.1,cudaLaunchKernel
+0.1,469430,310,1514.3,1112.0,902,45756,2953.7,cudaMemsetAsync
+0.1,405735,12,33811.3,26164.5,13475,63690,18719.2,cudaMemcpy
+0.1,281900,2,140950.0,140950.0,108594,173306,45758.3,cudaGraphExecDestroy_v10000
+0.0,143481,66,2174.0,2013.5,1693,5460,588.8,cudaStreamSynchronize
+0.0,119314,2,59657.0,59657.0,39654,79660,28288.5,cudaGraphDestroy_v10000
+0.0,35677,2,17838.5,17838.5,12233,23444,7927.4,cudaStreamCreate
+0.0,20039,4,5009.8,4559.0,3487,7434,1748.0,cudaDeviceSynchronize
+0.0,16521,2,8260.5,8260.5,3165,13356,7206.1,cudaStreamBeginCapture_v10000
+0.0,12543,2,6271.5,6271.5,6041,6502,326.0,cudaStreamEndCapture_v10000
+0.0,10580,2,5290.0,5290.0,4288,6292,1417.0,cudaStreamDestroy
+0.0,1433,1,1433.0,1433.0,1433,1433,0.0,cuModuleGetLoadingMode
+
+Processing [/scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/timeline-bcsstk13-warp.sqlite] with [/opt/apps/cuda/12.2/nsight-systems-2023.2.3/host-linux-x64/reports/nvtx_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+47.2,693397818,1,693397818.0,693397818.0,693397818,693397818,0.0,PushPop,application
+33.2,487290656,1,487290656.0,487290656.0,487290656,487290656,0.0,PushPop,cuda_context_initialization
+8.4,123016442,2,61508221.0,61508221.0,61397828,61618614,156119.3,PushPop,gpu_iterations_and_host_waits
+4.6,66846246,1,66846246.0,66846246.0,66846246,66846246,0.0,PushPop,reordered
+4.5,66439530,1,66439530.0,66439530.0,66439530,66439530,0.0,PushPop,original
+1.2,18097363,1,18097363.0,18097363.0,18097363,18097363,0.0,PushPop,cpu_matrix_read_and_csr
+0.4,6255878,1,6255878.0,6255878.0,6255878,6255878,0.0,PushPop,cpu_rcm_and_rhs_permutation
+0.2,3228158,2,1614079.0,1614079.0,511793,2716365,1558867.8,PushPop,gpu_setup_alloc_and_h2d
+0.2,2798468,2,1399234.0,1399234.0,1000363,1798105,564088.8,PushPop,cuda_graph_setup
+0.0,208111,2,104055.5,104055.5,98064,110047,8473.3,PushPop,host_original_system_verification
+0.0,45766,2,22883.0,22883.0,20619,25147,3201.8,PushPop,solution_d2h
+

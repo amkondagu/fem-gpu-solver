@@ -1,5 +1,5 @@
 #!/bin/bash
-set -u
+set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
@@ -32,7 +32,7 @@ for m in "${matrices[@]}"; do
 
     echo "===== ${m} =====" | tee -a "$summary"
 
-    if ./gpu_cg "$matrix" "$csv" 2>&1 | tee "$log"; then
+    if ./gpu_cg "$matrix" "$csv" "$@" 2>&1 | tee "$log"; then
         cat "$csv" >> "$summary"
         echo "PASS: ${m}" | tee -a "$summary"
     else

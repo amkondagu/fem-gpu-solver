@@ -234,8 +234,8 @@ def create_plots(groups, summaries, output, metric, title):
         if key[1] != "cg" or key[3] != "original" or not result["certified"]:
             continue
         other = (key[0], "jacobi_pcg", *key[2:])
-        if key[4] == "gpu_warp_cg":
-            other = (*other[:4], "gpu_warp_jacobi_pcg", *other[5:])
+        if key[4].startswith("gpu") and key[4].endswith("_cg"):
+            other = (*other[:4], key[4][:-3] + "_jacobi_pcg", *other[5:])
         pcg = summaries.get(other)
         if pcg and pcg["certified"] and pcg["median_ms"] > 0:
             a, b = groups[key][0], groups[other][0]

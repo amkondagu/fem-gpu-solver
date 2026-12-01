@@ -1,12 +1,13 @@
 NVCC ?= nvcc
 
-NVCCFLAGS = -O3 -std=c++17 -arch=sm_80 -Iinclude -I. -Xcompiler -fopenmp
+NVCCFLAGS = -O3 -std=c++17 -arch=sm_80 -lineinfo -Iinclude -I. -Xcompiler -fopenmp
 
 TARGET = gpu_cg
 
 SOURCES = \
 	gpu_cg.cu \
 	spmv_kernels.cu \
+	spmv_optimized.cu \
 	read_mtx.cpp \
 	src/spmv.cpp \
 	src/rcm.cpp
@@ -16,7 +17,8 @@ HEADERS = \
 	include/read_mtx.h \
 	include/spmv.h \
 	include/rcm.h \
-	spmv_kernels.cuh
+	spmv_kernels.cuh \
+	spmv_optimized.cuh
 
 .PHONY: all clean
 

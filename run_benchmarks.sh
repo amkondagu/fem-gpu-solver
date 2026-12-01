@@ -13,6 +13,7 @@ matrix_dir="matrices/NIST_matrices"
 result_dir="${1:-results/cpu/nist}"
 
 mkdir -p "$result_dir"
+failures=0
 
 for matrix_path in "$matrix_dir"/*.mtx; do
     matrix="$(basename "$matrix_path" .mtx)"
@@ -23,6 +24,7 @@ for matrix_path in "$matrix_dir"/*.mtx; do
 	printf 'PASS: %s\n' "$matrix"
     else
 	printf 'FAILED OR DID NOT CONVERGE: %s\n' "$matrix"
+        failures=$((failures + 1))
     fi
 
     if [[ "${PLOT_RESULTS:-1}" == 1 ]]; then
@@ -32,3 +34,4 @@ for matrix_path in "$matrix_dir"/*.mtx; do
 done
 
 printf '\nAll benchmarks complete. Results are in %s/\n' "$result_dir"
+if (( failures > 0 )); then exit 1; fi

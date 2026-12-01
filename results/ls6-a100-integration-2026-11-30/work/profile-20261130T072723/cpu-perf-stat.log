@@ -1,0 +1,8 @@
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk17 / jacobi_pcg / rhs=ones (10974 rows, 428650 nonzeros)
+RCM bandwidth: 521 -> 763; preprocessing: 37.3774 ms
+All checks passed; wrote /scratch/11807/aattelli27/fem-integration-20261130/report/work/profile-20261130T072723/perf-cpu.csv
+33530057787,,cycles,2412086768,25.00,,
+101390749815,,instructions,2412436126,25.01,3.02,insn per cycle
+5316082455,,cache-references,2412717287,25.01,,
+80871971,,cache-misses,2409382522,24.98,1.521,of all cache refs

@@ -28,6 +28,8 @@
 #include "rcm.h"
 #include "spmv.h"
 #include "spmv_kernels.cuh"
+#include "spmv_optimized.cuh"
+#include <nvtx3/nvToolsExt.h>
 #include "solver.cpp"  // Shared host-side extended residual/refinement utilities.
 
 #define CUDA_CHECK(x)                                                      \
@@ -51,7 +53,37 @@ int kWarmups = 1;
 int kRepeats = 5;
 std::string solver_method = "jacobi_pcg";
 std::string rhs_kind = "ones";
+std::string spmv_kind = "warp";
+SpmvConfig spmv_config;
 constexpr int kCheckInterval = 50;
+
+struct TraceRange {
+    explicit TraceRange(const char* label) { nvtxRangePushA(label); }
+    ~TraceRange() { nvtxRangePop(); }
+};
+
+void solver_spmv(int n, const int* row, const int* col, const double* vals,
+                 const double* x, double* y) {
+    if (spmv_kind == "optimized")
+        spmv_optimized(n, row, col, vals, x, y, spmv_config);
+    else spmv_warp(n, row, col, vals, x, y);
+}
+
+void solver_spmv_dot(int n, const int* row, const int* col, const double* vals,
+                     const double* x, double* y, double* dot, cudaStream_t stream = 0) {
+    if (spmv_kind == "optimized")
+        spmv_optimized_dot(n, row, col, vals, x, y, dot, spmv_config, stream);
+    else spmv_warp_dot(n, row, col, vals, x, y, dot, stream);
+}
+
+std::string backend_label() {
+    const std::string prefix = solver_method == "jacobi_pcg_refined" ? "gpu_host_refined_" : "gpu_";
+    const std::string kernel = spmv_kind == "warp" ? "warp" :
+        "optimized_l" + std::to_string(spmv_config.lanes) + "_t" +
+        std::to_string(spmv_config.threads) + "_b" + std::to_string(spmv_config.broadcast) +
+        "_c" + std::to_string(spmv_config.max_blocks);
+    return prefix + kernel + "_" + solver_method;
+}
 
 constexpr int kRunning = 0;
 constexpr int kNumericalFailure = -1;
@@ -489,6 +521,7 @@ struct DeviceProblem {
         nnz = static_cast<int>(A.vals.size());
 
         const auto start = std::chrono::steady_clock::now();
+        TraceRange trace("gpu_setup_alloc_and_h2d");
 
         const std::vector<double> h_inverse_diagonal = solver_method == "cg"
             ? std::vector<double>(static_cast<std::size_t>(n), 1.0) : build_jacobi_inverse(A);
@@ -643,6 +676,7 @@ struct DeviceProblem {
         }
 
         const auto graph_start = std::chrono::steady_clock::now();
+        TraceRange trace("cuda_graph_setup");
 
         CUDA_CHECK(cudaStreamBeginCapture(
             graph_stream,
@@ -655,7 +689,7 @@ struct DeviceProblem {
                 sizeof(double),
                 graph_stream));
 
-            spmv_warp_dot(
+            solver_spmv_dot(
                 n, rowIdx, colIdx, vals, p, Ap, pAp, graph_stream);
 
             CUDA_CHECK(cudaMemsetAsync(
@@ -720,6 +754,9 @@ GpuCgResult solve_gpu(
 
     const auto start = std::chrono::steady_clock::now();
 
+    {
+    TraceRange trace("gpu_iterations_and_host_waits");
+
     d.reset(blocks);
 
     device_dot(d.r, d.r, n, d.rr_new);
@@ -764,7 +801,7 @@ GpuCgResult solve_gpu(
                 // exceeding the user's iteration budget. Reuse the same kernels.
                 for (int step = 0; step < steps; ++step) {
                     CUDA_CHECK(cudaMemsetAsync(d.pAp, 0, sizeof(double), d.graph_stream));
-                    spmv_warp_dot(n, d.rowIdx, d.colIdx, d.vals, d.p, d.Ap,
+                    solver_spmv_dot(n, d.rowIdx, d.colIdx, d.vals, d.p, d.Ap,
                                   d.pAp, d.graph_stream);
                     CUDA_CHECK(cudaMemsetAsync(d.rho_new, 0, sizeof(double), d.graph_stream));
                     CUDA_CHECK(cudaMemsetAsync(d.rr_new, 0, sizeof(double), d.graph_stream));
@@ -807,7 +844,7 @@ GpuCgResult solve_gpu(
             if (h_status > 0) {
                 result.iterations = completed + h_status;
 
-                spmv_warp(
+                solver_spmv(
                     n,
                     d.rowIdx,
                     d.colIdx,
@@ -882,15 +919,19 @@ GpuCgResult solve_gpu(
     // A short odd interval swaps host pointer roles; the cached graph retains
     // its original addresses for the next solve.
     if (d.rho != starting_rho) std::swap(d.rho, d.rho_new);
+    }
 
     const auto download_start = std::chrono::steady_clock::now();
     result.x.resize(static_cast<std::size_t>(n));
 
+    {
+    TraceRange trace("solution_d2h");
     CUDA_CHECK(cudaMemcpy(
         result.x.data(),
         d.x,
         static_cast<std::size_t>(n) * sizeof(double),
         cudaMemcpyDeviceToHost));
+    }
 
     result.download_ms = std::chrono::duration<double, std::milli>(
         std::chrono::steady_clock::now() - download_start).count();
@@ -964,7 +1005,7 @@ void write_header(std::ofstream& out)
            "gpu_setup_ms,solve_plus_setup_ms,"
            "accounted_total_ms,rtol,atol,"
            "max_iterations,solver,rhs,graph_setup_ms,solution_download_ms,verification_ms,verified_solve_ms,"
-           "solution_precision,refinement_steps,residual_precision\n";
+           "solution_precision,refinement_steps,residual_precision,spmv_kernel,lanes,block_threads,broadcast,max_blocks\n";
 }
 
 bool run_ordering(
@@ -979,12 +1020,14 @@ bool run_ordering(
     const std::vector<int>& new_to_old,
     std::ofstream& out)
 {
+    TraceRange ordering_trace(ordering);
     DeviceProblem device(A, rhs);
     bool all_correct = true;
     auto solve = [&] {
         return solver_method == "jacobi_pcg_refined" ? solve_gpu_refined(device, A, rhs) : solve_gpu(device, A, rhs);
     };
     auto verify = [&](GpuCgResult& result) {
+        TraceRange trace("host_original_system_verification");
         if (!result.x_extended.empty()) {
             auto restored = result.x_extended;
             if (!new_to_old.empty()) {
@@ -1061,7 +1104,7 @@ bool run_ordering(
             << ',' << A.numRows
             << ',' << A.vals.size()
             << ',' << ordering
-            << ',' << (solver_method == "jacobi_pcg_refined" ? "gpu_host_refined_jacobi_pcg" : "gpu_warp_" + solver_method)
+            << ',' << backend_label()
             << ',' << repeat
             << ',' << result.solve_ms
             << ',' << result.iterations
@@ -1085,6 +1128,11 @@ bool run_ordering(
             << ',' << (result.x_extended.empty() ? "fp64" : "host_extended")
             << ',' << result.refinement_steps
             << ',' << (result.x_extended.empty() ? "fp64_spmv" : "compensated_long_double")
+            << ',' << spmv_kind
+            << ',' << (spmv_kind == "warp" ? 32 : spmv_config.lanes)
+            << ',' << (spmv_kind == "warp" ? 256 : spmv_config.threads)
+            << ',' << (spmv_kind == "optimized" && spmv_config.broadcast)
+            << ',' << (spmv_kind == "warp" ? 0 : spmv_config.max_blocks)
             << '\n';
 
         out.flush();
@@ -1112,7 +1160,8 @@ int main(int argc, char** argv)
             stderr,
             "Usage: %s INPUT.mtx OUTPUT.csv [--solver cg|jacobi_pcg|jacobi_pcg_refined] "
             "[--max-iterations N] [--repeats N] [--warmups N] "
-            "[--rtol R] [--rhs ones|known]\n",
+            "[--rtol R] [--rhs ones|known] [--spmv warp|optimized] "
+            "[--lanes 2|4|8|16|32] [--block-threads 128|256|512] [--broadcast 0|1] [--max-blocks N]\n",
             argv[0]);
 
         return 1;
@@ -1131,6 +1180,15 @@ int main(int argc, char** argv)
             };
             if (flag == "--solver") solver_method = value;
             else if (flag == "--rhs") rhs_kind = value;
+            else if (flag == "--spmv") spmv_kind = value;
+            else if (flag == "--lanes") spmv_config.lanes = integer();
+            else if (flag == "--block-threads") spmv_config.threads = integer();
+            else if (flag == "--max-blocks") spmv_config.max_blocks = integer();
+            else if (flag == "--broadcast") {
+                const int v = integer();
+                if (v != 0 && v != 1) throw std::invalid_argument("Broadcast must be 0 or 1");
+                spmv_config.broadcast = v;
+            }
             else if (flag == "--max-iterations") kMaxIterations = integer();
             else if (flag == "--repeats") kRepeats = integer();
             else if (flag == "--warmups") kWarmups = integer();
@@ -1144,7 +1202,17 @@ int main(int argc, char** argv)
             kRepeats < 1 || kWarmups < 0 ||
             !std::isfinite(kRtol) || kRtol < 0)
             throw std::invalid_argument("Invalid solver or run settings");
-        CUDA_CHECK(cudaFree(0));
+        if ((spmv_kind != "warp" && spmv_kind != "optimized") ||
+            (spmv_config.lanes != 2 && spmv_config.lanes != 4 && spmv_config.lanes != 8 &&
+             spmv_config.lanes != 16 && spmv_config.lanes != 32) ||
+            (spmv_config.threads != 128 && spmv_config.threads != 256 && spmv_config.threads != 512) ||
+            spmv_config.max_blocks < 0)
+            throw std::invalid_argument("Invalid SpMV configuration");
+        TraceRange application_trace("application");
+        {
+            TraceRange trace("cuda_context_initialization");
+            CUDA_CHECK(cudaFree(0));
+        }
 
         int device_id = 0;
         cudaDeviceProp properties{};
@@ -1160,8 +1228,10 @@ int main(int argc, char** argv)
         const std::string matrix_name =
             std::filesystem::path(input).stem().string();
 
-        const CSR original =
-            convert_COO_CSR(read_mtx(input));
+        const CSR original = [&] {
+            TraceRange trace("cpu_matrix_read_and_csr");
+            return convert_COO_CSR(read_mtx(input));
+        }();
 
         if (original.numRows <= 0 ||
             original.numRows != original.numCols) {
@@ -1179,6 +1249,7 @@ int main(int argc, char** argv)
             spmv_serial(original, known_solution, rhs);
         }
 
+        nvtxRangePushA("cpu_rcm_and_rhs_permutation");
         const auto rcm_start =
             std::chrono::steady_clock::now();
 
@@ -1201,6 +1272,7 @@ int main(int argc, char** argv)
         const double rhs_permutation_ms =
             std::chrono::duration<double, std::milli>(
                 std::chrono::steady_clock::now() - rhs_start).count();
+        nvtxRangePop();
 
         std::ofstream out(output);
 
