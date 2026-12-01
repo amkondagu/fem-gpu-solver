@@ -2,12 +2,24 @@
 # Validate measured rows; optional A/B settings and iteration comparison.
 set -euo pipefail
 reference=
-if [[ ${1:-} == --reference ]]; then reference=${2:?Missing reference CSV}; shift 2; fi
+expected=0
+bounded=0
+both=0
+while (( $# )); do
+  case $1 in
+    --reference) reference=${2:?Missing reference CSV}; shift 2;;
+    --repeats) expected=${2:?Missing repeat count}; shift 2;;
+    --allow-max-iterations) bounded=1; shift;;
+    --both-orderings) both=1; shift;;
+    *) break;;
+  esac
+done
+[[ $expected =~ ^[0-9]+$ ]] || { echo 'Invalid repeat count' >&2; exit 1; }
 (( $# > 0 )) || { echo 'Supply CSV files' >&2; exit 1; }
 files=("$@")
 [[ -z $reference ]] || files=("$reference" "${files[@]}")
 for file in "${files[@]}"; do [[ -s $file ]] || { echo "Missing/empty CSV: $file" >&2; exit 1; }; done
-awk -v reference="$reference" '
+awk -v reference="$reference" -v expected="$expected" -v bounded="$bounded" -v both="$both" '
 function fail(message) { print "FAIL: " message > "/dev/stderr"; failed=1; exit 1 }
 function splitcsv(line, fields, i,c,quoted,n,value) {
   sub(/\r$/, "", line); n=1; value=""; quoted=0;
@@ -37,12 +49,24 @@ FNR==1 {
   delete row;
   if (splitcsv($0,row)!=columns) fail(FILENAME ": mismatched column count");
   residual=row[header["relative_residual"]]; tolerance=row[header["rtol"]]; time=row[header["solve_ms"]];
-  if (row[header["status"]]!="converged" || row[header["correct"]]!="1" ||
-      !numeric(residual) || !numeric(tolerance) || residual+0<0 || tolerance+0<0 || residual+0>tolerance+0 ||
+  status=row[header["status"]];
+  stopped=bounded && status=="max_iterations" && row[header["iterations"]]==row[header["max_iterations"]];
+  if ((!stopped && (status!="converged" || row[header["correct"]]!="1" || residual+0>tolerance+0)) ||
+      !numeric(residual) || !numeric(tolerance) || residual+0<0 || tolerance+0<0 ||
       !numeric(time) || time+0<0) fail(FILENAME ": failed residual/status/timing at row " FNR);
   iteration=row[header["iterations"]];
   if (iteration !~ /^[0-9]+$/) fail(FILENAME ": invalid iterations");
+  if (expected>0) {
+    config=FILENAME;
+    nk=split("matrix ordering backend schedule threads solver rhs spmv lanes block_threads broadcast max_blocks", ck," ");
+    for(i=1;i<=nk;i++) config=config SUBSEP ((ck[i] in header) ? row[header[ck[i]]] : "");
+    repeat=("repeat" in header) ? row[header["repeat"]] : "";
+    if(repeat !~ /^[0-9]+$/ || repeat+0>=expected || ((config SUBSEP repeat) in seen_repeats)) fail(FILENAME ": invalid/duplicate repetition");
+    seen_repeats[config,repeat]=1;
+    config_count[config]++;
+  }
   rows[FILENAME]++;
+  orderings[FILENAME,row[header["ordering"]]]=1;
   key="";
   nkeys=split("matrix n nnz ordering solver rhs rtol atol max_iterations", keys, " ");
   for(i=1;i<=nkeys;i++) {
@@ -61,6 +85,8 @@ FNR==1 {
 END {
   if(failed) exit 1;
   for(file in files) if(!rows[file]) fail(file ": no measured rows");
+  if(both) for(file in files) if(!orderings[file,"original"] || !orderings[file,"reordered"]) fail(file ": missing an ordering");
+  for(config in config_count) if(config_count[config]!=expected) fail("Incomplete configuration: expected " expected " repetitions");
   if(reference!="") {
     for(key in reference_count) {
       count=reference_count[key];
@@ -83,5 +109,5 @@ END {
       if(!(key in reference_count)) fail(file ": extra A/B settings or input");
     }
   }
-  for(file in files) print "PASS " file ": " rows[file] " certified rows";
+  for(file in files) print "PASS " file ": " rows[file] (bounded ? " checked rows (bounded stops allowed)" : " certified rows");
 }' "${files[@]}"

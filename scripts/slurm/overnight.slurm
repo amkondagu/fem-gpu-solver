@@ -14,7 +14,7 @@ module load gcc/11.2.0
 module load cuda/11.4
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit this job from the repository root}"
-[[ -f scripts/benchmark/run_overnight.sh ]] || { echo 'Submit from the integration repository root' >&2; exit 1; }
+[[ -f scripts/benchmark/run_final.sh ]] || { echo 'Submit from the integration repository root' >&2; exit 1; }
 module list
 
 # Some CUDA modules expose nvcc but omit toolkit subdirectories from PATH.
@@ -28,4 +28,4 @@ export OMP_PLACES=cores OMP_PROC_BIND=close OMP_DYNAMIC=FALSE
 source scripts/validation/common.sh
 export THREADS=${THREADS:-$(choose_threads 1 2 4 8 16 32 64)}
 echo "Job ${SLURM_JOB_ID:-unknown} on $(hostname); THREADS=$THREADS"
-exec bash scripts/benchmark/run_overnight.sh
+exec bash scripts/benchmark/run_final.sh "${RUN_CONFIG:-config/final.env}"

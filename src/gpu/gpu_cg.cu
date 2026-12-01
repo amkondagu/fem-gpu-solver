@@ -23,6 +23,9 @@
 #include <vector>
 
 #include <cuda_runtime.h>
+#ifdef FEM_ENABLE_NVTX
+#include <nvToolsExt.h>
+#endif
 
 #include "read_mtx.h"
 #include "rcm.h"
@@ -42,6 +45,18 @@
     } while (0)
 
 namespace {
+
+struct TraceRange {
+#ifdef FEM_ENABLE_NVTX
+    bool active = true;
+    explicit TraceRange(const char* label) { nvtxRangePushA(label); }
+    void end() { if (active) { nvtxRangePop(); active = false; } }
+    ~TraceRange() { end(); }
+#else
+    explicit TraceRange(const char*) {}
+    void end() {}
+#endif
+};
 
 constexpr int kThreads = 256;
 constexpr int kMaxDotBlocks = 1024;
@@ -500,6 +515,7 @@ struct DeviceProblem {
         n = A.numRows;
         nnz = static_cast<int>(A.vals.size());
 
+        TraceRange setup_trace("setup_alloc_preconditioner_h2d");
         const auto start = std::chrono::steady_clock::now();
 
         const std::vector<double> h_inverse_diagonal = solver_method == "cg"
@@ -654,6 +670,7 @@ struct DeviceProblem {
             return;
         }
 
+        TraceRange graph_trace("graph_capture");
         const auto graph_start = std::chrono::steady_clock::now();
 
         CUDA_CHECK(cudaStreamBeginCapture(
@@ -732,6 +749,8 @@ GpuCgResult solve_gpu(
 
     const auto start = std::chrono::steady_clock::now();
 
+    {
+    TraceRange iteration_trace("iterations_and_host_waits");
     d.reset(blocks);
 
     device_dot(d.r, d.r, n, d.rr_new);
@@ -895,14 +914,18 @@ GpuCgResult solve_gpu(
     // its original addresses for the next solve.
     if (d.rho != starting_rho) std::swap(d.rho, d.rho_new);
 
+    } // iterations_and_host_waits
     const auto download_start = std::chrono::steady_clock::now();
     result.x.resize(static_cast<std::size_t>(n));
 
+    {
+    TraceRange download_trace("solution_d2h");
     CUDA_CHECK(cudaMemcpy(
         result.x.data(),
         d.x,
         static_cast<std::size_t>(n) * sizeof(double),
         cudaMemcpyDeviceToHost));
+    }
 
     result.download_ms = std::chrono::duration<double, std::milli>(
         std::chrono::steady_clock::now() - download_start).count();
@@ -991,12 +1014,14 @@ bool run_ordering(
     const std::vector<int>& new_to_old,
     std::ofstream& out)
 {
+    TraceRange ordering_trace(ordering);
     DeviceProblem device(A, rhs);
     bool all_correct = true;
     auto solve = [&] {
         return solver_method == "jacobi_pcg_refined" ? solve_gpu_refined(device, A, rhs) : solve_gpu(device, A, rhs);
     };
     auto verify = [&](GpuCgResult& result) {
+        TraceRange verification_trace("host_original_system_verification");
         if (!result.x_extended.empty()) {
             auto restored = result.x_extended;
             if (!new_to_old.empty()) {
@@ -1173,7 +1198,8 @@ int main(int argc, char** argv)
             (spmv_config.threads != 128 && spmv_config.threads != 256 && spmv_config.threads != 512) ||
             spmv_config.max_blocks < 0)
             throw std::invalid_argument("Invalid SpMV configuration");
-        CUDA_CHECK(cudaFree(0));
+        TraceRange application_trace("application");
+        { TraceRange context_trace("cuda_context_initialization"); CUDA_CHECK(cudaFree(0)); }
 
         int device_id = 0;
         cudaDeviceProp properties{};
@@ -1189,8 +1215,10 @@ int main(int argc, char** argv)
         const std::string matrix_name =
             std::filesystem::path(input).stem().string();
 
-        const CSR original =
-            convert_COO_CSR(read_mtx(input));
+        const CSR original = [&] {
+            TraceRange input_trace("cpu_read_and_csr");
+            return convert_COO_CSR(read_mtx(input));
+        }();
 
         if (original.numRows <= 0 ||
             original.numRows != original.numCols) {
@@ -1208,6 +1236,7 @@ int main(int argc, char** argv)
             spmv_serial(original, known_solution, rhs);
         }
 
+        TraceRange rcm_trace("cpu_rcm_and_rhs_mapping");
         const auto rcm_start =
             std::chrono::steady_clock::now();
 
@@ -1230,6 +1259,8 @@ int main(int argc, char** argv)
         const double rhs_permutation_ms =
             std::chrono::duration<double, std::milli>(
                 std::chrono::steady_clock::now() - rhs_start).count();
+
+        rcm_trace.end();
 
         std::ofstream out(output);
 

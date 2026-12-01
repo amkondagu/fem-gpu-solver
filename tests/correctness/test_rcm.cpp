@@ -202,7 +202,42 @@ void test_invalid_permutation() {
     std::cout << "Invalid permutation test passed\n";
 }
 
+// Exercise optimized RCMs OpenMP path (enabled at 100000 rows) in O(nnz).
+// Do not use the tiny tests dense O(n^2) matrix comparison on this case.
+void test_large_parallel_path() {
+    const int n = 100003;
+    CSR a{n, n, {0}, {}, {}};
+    for (int row = 0; row < n; ++row) {
+        if (row) { a.colIdx.push_back(row - 1); a.vals.push_back(-1); }
+        a.colIdx.push_back(row); a.vals.push_back(3);
+        if (row + 1 < n) { a.colIdx.push_back(row + 1); a.vals.push_back(-1); }
+        a.rowIdx.push_back(static_cast<int>(a.vals.size()));
+    }
+    const auto permutation = compute_rcm(a);
+    check_permutation(permutation, n);
+    const auto b = apply_rcm(a, permutation);
+    assert(a.rowIdx == b.rowIdx && a.colIdx == b.colIdx && a.vals == b.vals);
+    std::vector<double> x(n);
+    for (int i = 0; i < n; ++i) x[i] = i % 17;
+    assert(unpermute_vector(permute_vector(x, permutation), permutation) == x);
+    assert(matrix_bandwidth(b) == 1);
+    std::cout << "Large RCM parallel-path test passed\n";
+}
+
+void test_empty_and_stored_zero() {
+    CSR empty{0, 0, {0}, {}, {}};
+    assert(compute_rcm(empty).empty());
+    assert(apply_rcm(empty, {}).rowIdx == std::vector<int>{0});
+    CSR diagonal{3, 3, {0, 1, 2, 3}, {0, 1, 2}, {2, 2, 2}};
+    CSR with_zero{3, 3, {0, 2, 3, 4}, {0, 2, 1, 2}, {2, 0, 2, 2}};
+    assert(compute_rcm(diagonal) == compute_rcm(with_zero));
+    check_reordered_matrix(with_zero, apply_rcm(with_zero, compute_rcm(with_zero)), compute_rcm(with_zero));
+    std::cout << "Empty/stored-zero RCM tests passed\n";
+}
+
 int main() {
+    test_large_parallel_path();
+    test_empty_and_stored_zero();
     test_tridiagonal();
     test_disconnected();
     test_isolated_vertex();

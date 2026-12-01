@@ -19,6 +19,8 @@ make -B BUILD=build/tsan CXX="$compiler" CXXFLAGS='-O1 -g -std=c++20 -fopenmp -f
     printf 'failed\n' > "$out/status.txt"
     exit 1
   }
+failed=0
+unavailable=0
 for test in test_rcm test_solver; do
   rc=0
   TSAN_OPTIONS=halt_on_error=1 without_xalt "build/tsan/$test" > "$out/$test.txt" 2>&1 || rc=$?
@@ -28,10 +30,12 @@ for test in test_rcm test_solver; do
        ! grep -q 'WARNING: ThreadSanitizer:' "$out/$test.txt"; then
       printf 'unavailable\n' > "$out/status.txt"
       printf 'TSAN runtime could not start; no race result. See %s\n' "$out/$test.txt" | tee "$out/reason.txt"
-      exit 0
+      unavailable=1
+      continue
     fi
-    printf 'failed\n' > "$out/status.txt"
-    exit "$rc"
+    failed=1
   fi
 done
+if (( failed )); then printf 'failed\n' > "$out/status.txt"; exit 1; fi
+if (( unavailable )); then printf 'unavailable\n' > "$out/status.txt"; exit 0; fi
 printf 'passed\n' > "$out/status.txt"
