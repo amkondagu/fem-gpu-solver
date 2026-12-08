@@ -1,0 +1,229 @@
+matrix,solver,rhs,ordering,backend,schedule,threads,metric,runs,valid_runs,certified,statuses,median_ms,min_ms,max_ms,median_iterations,max_relative_residual,rcm_reduction_percent,rcm_break_even_solves,break_even_scope
+bcsstk11,cg,ones,original,gpu_warp_cg,none,1,verified_solve_ms,5,5,True,converged:5,399.512718,398.850785,400.256767,27023.0,9.873350529916976e-09,,,unavailable
+bcsstk11,cg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,609.2856559999999,609.134009,614.9680520000001,26876.0,8.811263366376438e-09,,,unavailable
+bcsstk11,cg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,700.1961729999999,697.390142,702.880012,26876.0,8.811263366376438e-09,,,unavailable
+bcsstk11,cg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,768.598294,767.281411,785.372454,26876.0,8.811263366376438e-09,,,unavailable
+bcsstk11,cg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,939.745132,938.870245,945.586627,26876.0,8.811263366376438e-09,,,unavailable
+bcsstk11,cg,ones,reordered,gpu_warp_cg,none,1,verified_solve_ms,5,5,True,converged:5,391.084054,390.38448,391.150441,27019.0,9.854147671924234e-09,2.1097360910548097,1,RCM + RHS preprocessing only
+bcsstk11,cg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,612.304722,611.924571,612.9418270000001,26925.0,8.45680066543242e-09,-0.4955091212585623,,never: reordered solve is not faster
+bcsstk11,cg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,699.8390860000001,696.709563,705.2463309999999,26925.0,8.45680066543242e-09,0.050998136489367095,5,RCM + RHS preprocessing only
+bcsstk11,cg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,768.8409839999999,759.146553,797.726909,26925.0,8.45680066543242e-09,-0.03157566207139213,,never: reordered solve is not faster
+bcsstk11,cg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,951.698796,951.5641420000001,952.518588,26925.0,8.45680066543242e-09,-1.272011271243276,,never: reordered solve is not faster
+bcsstk11,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,80.348585,80.33030999999998,80.373461,5460.0,9.572019471436745e-09,,,unavailable
+bcsstk11,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,123.569589,123.54153699999999,124.698343,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk11,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,143.336724,142.55007799999998,143.563934,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk11,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,157.061336,152.967688,240.35862400000002,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk11,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,191.755375,191.147747,193.07026,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk11,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,78.46402300000001,78.401094,79.125202,5465.0,9.743706322353722e-09,2.3454824997851405,1,RCM + RHS preprocessing only
+bcsstk11,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,123.69111000000001,123.60292299999999,124.116835,5442.0,9.670031346059408e-09,-0.09834215763234071,,never: reordered solve is not faster
+bcsstk11,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,140.40674600000003,140.291999,140.52660200000003,5442.0,9.670031346059408e-09,2.044122342296575,1,RCM + RHS preprocessing only
+bcsstk11,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,172.05699,153.33275799999998,202.832763,5442.0,9.670031346059408e-09,-9.547641947983939,,never: reordered solve is not faster
+bcsstk11,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,201.892065,195.70081199999998,205.07080299999998,5442.0,9.670031346059408e-09,-5.286261206498131,,never: reordered solve is not faster
+bcsstk12,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,81.45448400000001,81.371367,82.14812599999999,5462.0,9.884985354863218e-09,,,unavailable
+bcsstk12,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,125.07270199999999,125.041122,126.185775,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk12,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,146.589992,146.567282,146.809178,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk12,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,153.61963,146.837421,155.01361500000002,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk12,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,191.256501,191.228258,192.436431,5449.0,8.91858433494845e-09,,,unavailable
+bcsstk12,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,78.99915399999999,78.89437600000001,79.01995099999999,5464.0,9.361704296468152e-09,3.014358301011418,1,RCM + RHS preprocessing only
+bcsstk12,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,125.172961,125.15184099999999,125.19562499999999,5442.0,9.670031346059408e-09,-0.08016057732566481,,never: reordered solve is not faster
+bcsstk12,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,139.628845,139.547341,139.78527,5442.0,9.670031346059408e-09,4.748719134932474,1,RCM + RHS preprocessing only
+bcsstk12,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,154.972487,153.85486500000002,156.241236,5442.0,9.670031346059408e-09,-0.8806537289537804,,never: reordered solve is not faster
+bcsstk12,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,193.503499,193.417755,195.774059,5442.0,9.670031346059408e-09,-1.1748609789740005,,never: reordered solve is not faster
+bcsstk13,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,40.948962,40.902724,41.081032,1510.0,9.87926618091051e-09,,,unavailable
+bcsstk13,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,62.596189,62.587732,63.103238,1508.0,8.256225010137358e-09,,,unavailable
+bcsstk13,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,56.654137,56.621977,56.693321000000005,1508.0,8.256225010137358e-09,,,unavailable
+bcsstk13,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,57.566051,57.470741,58.150306,1508.0,8.256225010137358e-09,,,unavailable
+bcsstk13,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,115.285091,115.245075,115.780157,1508.0,8.256225010137358e-09,,,unavailable
+bcsstk13,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,23.239286999999997,23.211274,23.275044,1513.0,9.910718024524484e-09,43.24816585094392,1,RCM + RHS preprocessing only
+bcsstk13,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,60.357426999999994,60.30075,60.642475,1511.0,9.641239562715187e-09,3.5765148577975063,3,RCM + RHS preprocessing only
+bcsstk13,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,54.894281,54.545742,55.274911,1511.0,9.641239562715187e-09,3.106315078102768,4,RCM + RHS preprocessing only
+bcsstk13,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,56.511588,56.459188000000005,56.569548,1511.0,9.641239562715187e-09,1.8317445467989428,7,RCM + RHS preprocessing only
+bcsstk13,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,115.619002,115.546825,124.48382699999999,1511.0,9.641239562715187e-09,-0.2896393602187472,,never: reordered solve is not faster
+bcsstk14,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,12.67094,12.664589,12.9351,507.0,9.942936383667284e-09,,,unavailable
+bcsstk14,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,16.497474,16.478578,16.802119,511.0,9.570499398693841e-09,,,unavailable
+bcsstk14,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,16.054886999999997,16.028017,16.076618000000003,511.0,9.570499398693841e-09,,,unavailable
+bcsstk14,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,17.283298,17.173122,17.314598,511.0,9.570499398693841e-09,,,unavailable
+bcsstk14,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,30.683097,30.66915,30.817261000000002,511.0,9.570499398693841e-09,,,unavailable
+bcsstk14,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,12.633479999999999,12.597010000000001,12.660411,510.0,9.937315218558736e-09,0.29563710348246586,129,RCM + RHS preprocessing only
+bcsstk14,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,16.762683,16.748278,17.994603,510.0,9.861448121476569e-09,-1.6075733775970715,,never: reordered solve is not faster
+bcsstk14,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,16.513975,16.480601,16.530175,510.0,9.861448121476569e-09,-2.85949069588594,,never: reordered solve is not faster
+bcsstk14,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,16.869967000000003,16.831916,17.711648999999998,510.0,9.861448121476569e-09,2.3915053712549303,13,RCM + RHS preprocessing only
+bcsstk14,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,33.017109,33.004453999999996,33.048759,510.0,9.861448121476569e-09,-7.606833169415714,,never: reordered solve is not faster
+bcsstk15,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,15.000154,14.994853999999998,15.026371999999999,640.0,9.836024741217694e-09,,,unavailable
+bcsstk15,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,40.52017,40.481649000000004,40.982094000000004,638.0,9.690288542024652e-09,,,unavailable
+bcsstk15,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,39.798577,39.786093,39.821431,638.0,9.690288542024652e-09,,,unavailable
+bcsstk15,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,40.889338,40.729106,40.982907000000004,638.0,9.690288542024652e-09,,,unavailable
+bcsstk15,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,72.05112,72.013659,72.513064,638.0,9.690288542024652e-09,,,unavailable
+bcsstk15,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,14.878684,10.395138999999999,14.883252999999998,640.0,9.96568219694879e-09,0.8097916861386917,70,RCM + RHS preprocessing only
+bcsstk15,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,40.967186,40.956465,40.980451,638.0,9.511563584399828e-09,-1.103193792128705,,never: reordered solve is not faster
+bcsstk15,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,40.632281,40.585114000000004,40.952937999999996,638.0,9.511563584399828e-09,-2.0948085656429307,,never: reordered solve is not faster
+bcsstk15,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,41.688930000000006,41.529339,41.808325,638.0,9.511563584399828e-09,-1.9555024343999017,,never: reordered solve is not faster
+bcsstk15,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,74.944188,74.899714,81.32512,638.0,9.511563584399828e-09,-4.015299137612295,,never: reordered solve is not faster
+bcsstk16,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,7.313383,7.309194,7.322240000000001,213.0,8.899717372899266e-09,,,unavailable
+bcsstk16,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,22.706398,22.684849,23.160778,213.0,8.250020953781081e-09,,,unavailable
+bcsstk16,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,18.147954,18.129668,18.176247,213.0,8.250020953781081e-09,,,unavailable
+bcsstk16,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,17.95599,17.885076,17.966720000000002,213.0,8.250020953781081e-09,,,unavailable
+bcsstk16,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,50.483494,50.468626,50.67226,213.0,8.250020953781081e-09,,,unavailable
+bcsstk16,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,7.318133,7.316911000000001,7.331479,213.0,8.929145909985682e-09,-0.06494942217576292,,never: reordered solve is not faster
+bcsstk16,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,22.724743999999998,22.712531,23.622892,213.0,9.066631695934872e-09,-0.08079661071737372,,never: reordered solve is not faster
+bcsstk16,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,18.419937,18.371796999999997,18.433984,213.0,9.066631695934872e-09,-1.498697869743346,,never: reordered solve is not faster
+bcsstk16,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,18.194582,18.143244,18.216013,213.0,9.066631695934872e-09,-1.3287599291378565,,never: reordered solve is not faster
+bcsstk16,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,54.711976,50.431525,54.759896,213.0,9.066631695934872e-09,-8.37596938120012,,never: reordered solve is not faster
+bcsstk17,cg,ones,original,gpu_warp_cg,none,1,verified_solve_ms,5,5,True,converged:5,483.49912800000004,480.916271,490.065236,25480.0,9.626490920396473e-09,,,unavailable
+bcsstk17,cg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,5075.4952889999995,5073.546079000001,5129.638978,25342.0,9.28098364927077e-09,,,unavailable
+bcsstk17,cg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,4355.135936000001,4320.739085,4373.035721,25342.0,9.28098364927077e-09,,,unavailable
+bcsstk17,cg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,4262.588315999999,4261.8022599999995,4266.291035,25342.0,9.28098364927077e-09,,,unavailable
+bcsstk17,cg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,9657.469271,9656.137888,9693.351117999999,25342.0,9.28098364927077e-09,,,unavailable
+bcsstk17,cg,ones,reordered,gpu_warp_cg,none,1,verified_solve_ms,5,5,True,converged:5,488.101319,486.19456899999994,494.85650599999997,25643.0,9.923520843754267e-09,-0.9518509410837961,,never: reordered solve is not faster
+bcsstk17,cg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,5106.471554,5103.52812,5290.216482999999,25336.0,9.380603375804516e-09,-0.6103101911479332,,never: reordered solve is not faster
+bcsstk17,cg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,4344.154144,4343.654178,4344.926383999999,25336.0,9.380603375804516e-09,0.2521572727322671,4,RCM + RHS preprocessing only
+bcsstk17,cg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,4271.798145,4267.268346,4303.013408,25336.0,9.380603375804516e-09,-0.21606189285112176,,never: reordered solve is not faster
+bcsstk17,cg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,9717.009573000001,9715.992614,9723.923923,25336.0,9.380603375804516e-09,-0.6165207502010104,,never: reordered solve is not faster
+bcsstk17,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,71.79235,57.904681000000004,72.43119000000002,3053.0,9.797817193064063e-09,,,unavailable
+bcsstk17,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,615.0265489999999,614.8923540000001,622.653946,3056.0,9.822261718957639e-09,,,unavailable
+bcsstk17,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,525.27499,524.196623,525.6980299999999,3056.0,9.822261718957639e-09,,,unavailable
+bcsstk17,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,515.634539,515.512749,517.724478,3056.0,9.822261718957639e-09,,,unavailable
+bcsstk17,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,1166.9245620000002,1166.545996,1172.1357919999998,3056.0,9.822261718957639e-09,,,unavailable
+bcsstk17,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,59.392132000000004,59.335755999999996,59.419975,3058.0,9.823562959137308e-09,17.272338905189752,3,RCM + RHS preprocessing only
+bcsstk17,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,670.036558,667.046106,670.3251730000001,3061.0,8.614837277757955e-09,-8.944330791807833,,never: reordered solve is not faster
+bcsstk17,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,524.3280910000001,524.140086,524.528189,3061.0,8.614837277757955e-09,0.1802672919949828,38,RCM + RHS preprocessing only
+bcsstk17,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,517.659916,517.282784,519.751982,3061.0,8.614837277757955e-09,-0.39279312125364335,,never: reordered solve is not faster
+bcsstk17,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,1170.557329,1169.990057,1179.7698819999998,3061.0,8.614837277757955e-09,-0.3113112122495396,,never: reordered solve is not faster
+bcsstk18,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,42.061735,39.590273999999994,42.096340000000005,1991.0,9.93573646703186e-09,,,unavailable
+bcsstk18,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,323.61349199999995,323.398024,327.564039,1987.0,9.140166042297629e-09,,,unavailable
+bcsstk18,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,340.365997,340.222656,340.76374,1987.0,9.140166042297629e-09,,,unavailable
+bcsstk18,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,352.416645,351.943611,353.040354,1987.0,9.140166042297629e-09,,,unavailable
+bcsstk18,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,504.356741,504.210735,508.375728,1987.0,9.140166042297629e-09,,,unavailable
+bcsstk18,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,38.106018,38.090789,38.123661,1992.0,9.912291484189783e-09,9.40455024025994,8,RCM + RHS preprocessing only
+bcsstk18,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,333.56764699999997,333.489119,334.872113,1992.0,9.747439623841976e-09,-3.075939429620572,,never: reordered solve is not faster
+bcsstk18,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,345.772146,344.148076,345.90340399999997,1992.0,9.747439623841976e-09,-1.5883340426629127,,never: reordered solve is not faster
+bcsstk18,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,354.80895699999996,354.781485,355.81051,1992.0,9.747439623841976e-09,-0.6788305926923364,,never: reordered solve is not faster
+bcsstk18,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,524.683553,524.56047,525.4994240000001,1992.0,9.747439623841976e-09,-4.0302449333179355,,never: reordered solve is not faster
+bcsstm27,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,nonpositive_curvature:1,,,,,,,,unavailable
+bcsstm27,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,nonpositive_curvature:1,,,,,,,,unavailable
+bcsstm27,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,nonpositive_curvature:1,,,,,,,,failed solve
+bcsstm27,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,nonpositive_curvature:1,,,,,,,,failed solve
+lap2d_128x128,cg,ones,original,gpu_warp_cg,none,1,verified_solve_ms,5,5,True,converged:5,9.219788000000001,9.197768,9.23136,239.0,9.239079893811531e-09,,,unavailable
+lap2d_128x128,cg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,48.758947,48.720152999999996,49.520998000000006,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,cg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,55.457837000000005,55.442938,55.495408000000005,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,cg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,57.978996,57.941044,58.051924,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,cg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,57.825565999999995,57.762046,58.601614000000005,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,cg,ones,reordered,gpu_warp_cg,none,1,verified_solve_ms,5,5,True,converged:5,8.990355000000001,8.975728,8.993451,239.0,9.239050725780216e-09,2.4884845508378306,17,RCM + RHS preprocessing only
+lap2d_128x128,cg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,48.737545999999995,48.731735,48.933668,239.0,9.238970409067585e-09,0.04389143186378583,187,RCM + RHS preprocessing only
+lap2d_128x128,cg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,55.447228,55.43258,56.080736,239.0,9.238970409067585e-09,0.019129848140312992,376,RCM + RHS preprocessing only
+lap2d_128x128,cg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,57.880089000000005,57.831206,57.914674,239.0,9.238970409067585e-09,0.17059108784842872,41,RCM + RHS preprocessing only
+lap2d_128x128,cg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,61.692730999999995,57.752517999999995,62.686149,239.0,9.238970409067585e-09,-6.687638820517555,,never: reordered solve is not faster
+lap2d_128x128,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,7.622703,7.608004,7.625739,239.0,9.239078321608832e-09,,,unavailable
+lap2d_128x128,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,48.937568000000006,48.862576,49.804307,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,56.269321,56.232601,56.323873000000006,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,58.132583,58.090073,58.173159999999996,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,57.929128999999996,57.871689999999994,58.764137,239.0,9.238973883032986e-09,,,unavailable
+lap2d_128x128,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,7.623133999999999,7.611331,7.624506,239.0,9.23905031866816e-09,-0.005654162309614427,,never: reordered solve is not faster
+lap2d_128x128,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,49.003111999999994,48.981683,49.147595,239.0,9.238970409067585e-09,-0.13393391351198428,,never: reordered solve is not faster
+lap2d_128x128,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,56.291763,56.222502,56.33835,239.0,9.238970409067585e-09,-0.03988318963366411,,never: reordered solve is not faster
+lap2d_128x128,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,58.050559,56.783392,58.245608,239.0,9.238970409067585e-09,0.1410981514445986,49,RCM + RHS preprocessing only
+lap2d_128x128,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,61.78504,57.947533,62.94659600000001,239.0,9.238970409067585e-09,-6.656255784546676,,never: reordered solve is not faster
+lap2d_256x256,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,26.515043,23.81513,26.533830000000002,470.0,9.647825902637158e-09,,,unavailable
+lap2d_256x256,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,382.53290899999996,381.44635500000004,386.136401,470.0,9.647693724497973e-09,,,unavailable
+lap2d_256x256,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,429.844052,429.559044,430.769703,470.0,9.647693724497973e-09,,,unavailable
+lap2d_256x256,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,447.610644,446.785193,448.117571,470.0,9.647693724497973e-09,,,unavailable
+lap2d_256x256,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,454.944881,454.83447299999995,458.783028,470.0,9.647693724497973e-09,,,unavailable
+lap2d_256x256,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,18.299679,18.263643000000002,18.335287,470.0,9.64759609812399e-09,30.983785317640244,2,RCM + RHS preprocessing only
+lap2d_256x256,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,381.419154,380.797798,383.95602,470.0,9.64765891913269e-09,0.2911527279865925,15,RCM + RHS preprocessing only
+lap2d_256x256,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,430.101499,429.92018700000006,431.64645,470.0,9.64765891913269e-09,-0.05989311677157122,,never: reordered solve is not faster
+lap2d_256x256,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,446.196941,446.088767,446.728746,470.0,9.64765891913269e-09,0.315833195423297,12,RCM + RHS preprocessing only
+lap2d_256x256,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,454.226723,454.12429000000003,454.348564,470.0,9.64765891913269e-09,0.15785604586240343,23,RCM + RHS preprocessing only
+lap2d_512x512,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,106.454337,106.44594099999999,106.490124,941.0,9.84886626121836e-09,,,unavailable
+lap2d_512x512,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,3096.7025599999997,3091.411286,3144.818945,941.0,9.848416272818392e-09,,,unavailable
+lap2d_512x512,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,3406.2057379999997,3404.205197,3406.3792169999997,941.0,9.848416272818392e-09,,,unavailable
+lap2d_512x512,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,3460.668233,3457.314112,3477.434825,941.0,9.848416272818392e-09,,,unavailable
+lap2d_512x512,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,3675.481779,3674.721693,3718.350413,941.0,9.848416272818392e-09,,,unavailable
+lap2d_512x512,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,106.292751,106.23559300000001,109.26472000000001,941.0,9.84870220319542e-09,0.151789024809764,426,RCM + RHS preprocessing only
+lap2d_512x512,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,3087.6793700000003,3087.387227,3095.0946,941.0,9.84832622611374e-09,0.29138058386852084,8,RCM + RHS preprocessing only
+lap2d_512x512,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,3419.8753349999997,3410.449794,3425.0554100000004,941.0,9.84832622611374e-09,-0.4013144845450926,,never: reordered solve is not faster
+lap2d_512x512,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,3461.588644,3458.670677,3462.5296820000003,941.0,9.84832622611374e-09,-0.026596337413198612,,never: reordered solve is not faster
+lap2d_512x512,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,3671.896771,3670.862968,3671.95984,941.0,9.84832622611374e-09,0.09753845116259563,19,RCM + RHS preprocessing only
+lap2d_768x768,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,367.728326,367.571331,371.640123,1419.0,9.70532737511582e-09,,,unavailable
+lap2d_768x768,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,11321.886108,11317.161727,11615.479293999999,1419.0,9.706073035932765e-09,,,unavailable
+lap2d_768x768,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,12170.240248,12129.845041,12194.766910999999,1419.0,9.706073035932765e-09,,,unavailable
+lap2d_768x768,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,12094.703349,12071.774062,12106.687832000001,1419.0,9.706073035932765e-09,,,unavailable
+lap2d_768x768,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,13082.728445,13069.902574,13105.15375,1419.0,9.706073035932765e-09,,,unavailable
+lap2d_768x768,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,367.507911,367.48313399999995,372.07593700000007,1419.0,9.706005812654429e-09,0.05993963054127158,728,RCM + RHS preprocessing only
+lap2d_768x768,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,11324.015933,11314.943356,11340.744142,1419.0,9.70616076158151e-09,-0.018811574146599626,,never: reordered solve is not faster
+lap2d_768x768,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,12109.275786,12071.240774,12135.023129,1419.0,9.70616076158151e-09,0.5009306370103789,3,RCM + RHS preprocessing only
+lap2d_768x768,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,12070.967566000001,12063.708625000001,12084.307057,1419.0,9.70616076158151e-09,0.196249402032343,7,RCM + RHS preprocessing only
+lap2d_768x768,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,12995.040679,12983.753058,13048.680303000001,1419.0,9.70616076158151e-09,0.6702559513379927,2,RCM + RHS preprocessing only
+nos3,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,4.525133,4.513832000000001,4.527077,227.0,9.224584316522984e-09,,,unavailable
+nos3,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,3.329423,3.321028,3.352717,227.0,8.825563976962149e-09,,,unavailable
+nos3,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,4.226339,4.219936,4.245004000000001,227.0,8.825563976962149e-09,,,unavailable
+nos3,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,4.959224,4.949055,4.9728200000000005,227.0,8.825563976962149e-09,,,unavailable
+nos3,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,4.476712,4.475178,4.544842,227.0,8.825563976962149e-09,,,unavailable
+nos3,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,4.5551509999999995,4.551514,4.5623439999999995,227.0,9.909634150674833e-09,-0.6633617177660681,,never: reordered solve is not faster
+nos3,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,3.6533960000000003,3.639088,3.6616709999999997,227.0,9.824707361957874e-09,-9.730604972693483,,never: reordered solve is not faster
+nos3,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,4.347137,4.330124,4.379156,227.0,9.824707361957874e-09,-2.8582184249772613,,never: reordered solve is not faster
+nos3,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,5.079281,5.059674,5.093788,227.0,9.824707361957874e-09,-2.420882783274159,,never: reordered solve is not faster
+nos3,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,4.825982,4.821644,4.831411999999999,227.0,9.824707361957874e-09,-7.801931417522498,,never: reordered solve is not faster
+nos7,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+nos7,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+nos7,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+nos7,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s1rmq4m1,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,20.268561,20.247381999999998,20.293809000000003,816.0,8.994122521254878e-09,,,unavailable
+s1rmq4m1,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,86.79551099999999,86.708505,87.388279,816.0,8.920607069858963e-09,,,unavailable
+s1rmq4m1,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,73.441709,73.41574,73.50406699999999,816.0,8.920607069858963e-09,,,unavailable
+s1rmq4m1,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,71.629123,71.47965099999999,71.715174,816.0,8.920607069858963e-09,,,unavailable
+s1rmq4m1,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,182.826558,182.739843,183.37789,816.0,8.920607069858963e-09,,,unavailable
+s1rmq4m1,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,13.999331000000002,13.988040000000002,14.013940000000002,816.0,9.700963018545889e-09,30.930809542917217,2,RCM + RHS preprocessing only
+s1rmq4m1,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,87.324861,87.299914,87.90701,816.0,8.331074698298287e-09,-0.6098817714201925,,never: reordered solve is not faster
+s1rmq4m1,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,73.683126,73.658839,74.980959,816.0,8.331074698298287e-09,-0.32871920232683915,,never: reordered solve is not faster
+s1rmq4m1,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,72.215111,72.038977,72.345957,816.0,8.331074698298287e-09,-0.8180862412624906,,never: reordered solve is not faster
+s1rmq4m1,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,184.400352,184.345028,187.442792,816.0,8.331074698298287e-09,-0.8608125740681463,,never: reordered solve is not faster
+s1rmt3m1,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,22.455534999999998,22.443493000000004,22.465755,926.0,9.945216831601223e-09,,,unavailable
+s1rmt3m1,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,88.68358900000001,88.60995,89.312156,924.0,9.937847453625747e-09,,,unavailable
+s1rmt3m1,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,79.679039,79.65307,80.237224,924.0,9.937847453625747e-09,,,unavailable
+s1rmt3m1,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,79.563239,79.310973,79.874168,924.0,9.937847453625747e-09,,,unavailable
+s1rmt3m1,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,171.517672,171.436618,172.22158199999998,924.0,9.937847453625747e-09,,,unavailable
+s1rmt3m1,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,22.451046,16.50168,22.467729,925.0,9.865696855714393e-09,0.019990617012669566,1753,RCM + RHS preprocessing only
+s1rmt3m1,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,88.581696,88.532844,88.616201,925.0,9.775543547074241e-09,0.11489498919582315,89,RCM + RHS preprocessing only
+s1rmt3m1,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,82.601162,82.501434,83.548783,925.0,9.775543547074241e-09,-3.667367273342741,,never: reordered solve is not faster
+s1rmt3m1,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,82.05003,81.85652499999999,82.439887,925.0,9.775543547074241e-09,-3.1255527442768023,,never: reordered solve is not faster
+s1rmt3m1,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,171.73162599999998,171.719333,175.79241,925.0,9.775543547074241e-09,-0.12474166510374084,,never: reordered solve is not faster
+s2rmq4m1,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,40.722994,30.431241,40.781514,1754.0,7.282312490747224e-09,,,unavailable
+s2rmq4m1,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,186.633723,185.879358,205.92672100000001,1754.0,6.92750505805682e-09,,,unavailable
+s2rmq4m1,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,156.167147,156.09741400000001,156.236016,1754.0,6.92750505805682e-09,,,unavailable
+s2rmq4m1,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,153.688811,153.509453,154.335073,1754.0,6.92750505805682e-09,,,unavailable
+s2rmq4m1,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,408.959111,396.67396,412.534109,1754.0,6.92750505805682e-09,,,unavailable
+s2rmq4m1,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,30.432764,30.427033,30.455777,1754.0,7.325067542120756e-09,25.26884442730316,1,RCM + RHS preprocessing only
+s2rmq4m1,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,187.60031,187.39475199999998,188.580934,1754.0,6.794632187960745e-09,-0.5179058663476397,,never: reordered solve is not faster
+s2rmq4m1,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,157.560611,157.534961,157.627657,1754.0,6.794632187960745e-09,-0.8922901050372615,,never: reordered solve is not faster
+s2rmq4m1,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,155.982838,155.05328,156.98148700000002,1754.0,6.794632187960745e-09,-1.4926441196815556,,never: reordered solve is not faster
+s2rmq4m1,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,395.687055,395.636357,395.727411,1754.0,6.794632187960745e-09,3.245325912301296,1,RCM + RHS preprocessing only
+s2rmt3m1,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,41.181982000000005,41.145942,41.203862,2481.0,9.845232743528247e-09,,,unavailable
+s2rmt3m1,jacobi_pcg,ones,original,openmp,static,4,verified_solve_ms,5,5,True,converged:5,237.43820399999998,237.23534099999998,239.069487,2480.0,9.625359598892919e-09,,,unavailable
+s2rmt3m1,jacobi_pcg,ones,original,openmp,static,16,verified_solve_ms,5,5,True,converged:5,213.67262300000002,213.591789,213.766469,2480.0,9.625359598892919e-09,,,unavailable
+s2rmt3m1,jacobi_pcg,ones,original,openmp,static,32,verified_solve_ms,5,5,True,converged:5,216.293837,213.922305,218.78950400000002,2480.0,9.625359598892919e-09,,,unavailable
+s2rmt3m1,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,5,5,True,converged:5,459.213983,459.077315,461.038702,2480.0,9.625359598892919e-09,,,unavailable
+s2rmt3m1,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,5,5,True,converged:5,41.310696,41.266279999999995,42.004365,2481.0,9.84939787195889e-09,-0.3125493085786767,,never: reordered solve is not faster
+s2rmt3m1,jacobi_pcg,ones,reordered,openmp,static,4,verified_solve_ms,5,5,True,converged:5,237.524637,237.289423,238.469623,2481.0,7.244867429490239e-09,-0.03640231375740526,,never: reordered solve is not faster
+s2rmt3m1,jacobi_pcg,ones,reordered,openmp,static,16,verified_solve_ms,5,5,True,converged:5,214.168228,214.081945,214.34580499999998,2481.0,7.244867429490239e-09,-0.2319459521962172,,never: reordered solve is not faster
+s2rmt3m1,jacobi_pcg,ones,reordered,openmp,static,32,verified_solve_ms,5,5,True,converged:5,217.177487,214.756371,217.25593500000002,2481.0,7.244867429490239e-09,-0.4085414601988947,,never: reordered solve is not faster
+s2rmt3m1,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,5,5,True,converged:5,459.58292,459.53297699999996,460.72761299999996,2481.0,7.244867429490239e-09,-0.08034097689921971,,never: reordered solve is not faster
+s3dkq4m2,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3dkq4m2,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3dkq4m2,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3dkq4m2,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3dkt3m2,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3dkt3m2,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3dkt3m2,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3dkt3m2,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3rmq4m1,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3rmq4m1,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3rmq4m1,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3rmq4m1,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3rmt3m1,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3rmt3m1,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3rmt3m1,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3rmt3m1,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3rmt3m3,jacobi_pcg,ones,original,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3rmt3m3,jacobi_pcg,ones,original,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,unavailable
+s3rmt3m3,jacobi_pcg,ones,reordered,gpu_warp_jacobi_pcg,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve
+s3rmt3m3,jacobi_pcg,ones,reordered,serial,none,1,verified_solve_ms,1,0,False,max_iterations:1,,,,,,,,failed solve

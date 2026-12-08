@@ -1,0 +1,14 @@
+mode=confirm
+solver=jacobi_pcg
+rhs=ones
+rtol=1e-8
+atol=0
+max_iterations=50000
+warmups=1
+repeats=5
+rcm=optimized
+rcm_threads=8
+headline=verified_solve_ms; setup and RCM preprocessing excluded and reported separately
+first_use=accounted_total_ms (includes recorded setup/RCM); file I/O excluded
+order=each driver runs original then RCM; no counterbalancing claim
+GPU block_threads=256 broadcast=0 max_blocks=0

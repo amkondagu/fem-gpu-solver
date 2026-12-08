@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: known
+bcsstk17: bandwidth 521 -> 763; RCM 36.186 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.793 ms
+  repeat 0: 88.634 ms, 5 iterations, rel=7.790e-02, max_iterations [FAIL]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.366 ms
+  repeat 0: 81.359 ms, 5 iterations, rel=7.790e-02, max_iterations [FAIL]
+========= Target application returned an error
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

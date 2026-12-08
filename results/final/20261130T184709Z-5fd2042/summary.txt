@@ -1,0 +1,4 @@
+status=failed
+failed_checks_or_cases=2
+profiling_failures=0
+validation_gap=1

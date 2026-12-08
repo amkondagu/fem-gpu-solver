@@ -1,0 +1,5 @@
+matrix,threads,elapsed_s,ipc,cache_miss_rate_percent,speedup_vs_1t
+bcsstk18,1,2.002677,2.50,2.085,1.00
+bcsstk18,8,0.355105,2.08,6.347,5.64
+lap2d_768,1,43.234430,2.71,1.046,1.00
+lap2d_768,32,3.359386,2.09,1.589,12.87

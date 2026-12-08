@@ -1,0 +1,1 @@
+/opt/apps/xalt/xalt/lib64/libxalt_init.so

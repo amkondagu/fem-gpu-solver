@@ -1,0 +1,27 @@
+{
+  "purpose": "Local CPU validation only; not the A100 final dataset",
+  "source_base": "ea92a1305fd02ffbbce556d2ab2195b1f127c1c7",
+  "source_sha256": {
+    "src/cpu/solver_openmp.cpp": "785d8ddc97a97c4ada7a768990cc10472fd1e623498f1b9b859b289a63bb8744",
+    "src/cpu/run_cpu_benchmarks.cpp": "12c1f7ad4d496ef7e216f0b36ca9f0c116f0976c94d48d578377201e47acba8f",
+    "src/cpu/solver.cpp": "587bd05c4880402de061cf069778b1333c1a3e20b2888c95388f9f6615d890d0",
+    "src/cpu/benchmark.cpp": "990ac2adec17500300054c39a85eaf0bc4070faa350096553fa85ca6423e94c0",
+    "src/cpu/spmv.cpp": "dfd1253aeab1fd0dfbf4e11e4a1be8198008b417361d214bdf7dfccb34c17c15",
+    "src/io/read_mtx.cpp": "43b0795a2b812ea2a56478fcb507734ee20bb84740683a7249614497db8aadb9"
+  },
+  "machine": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 9 8945HS w/ Radeon 780M Graphics\nCPU family:                              25\nModel:                                   117\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                2\nBogoMIPS:                                7984.54\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                8 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "build_flags": "-O3 -march=native -std=c++20 -fopenmp -Iinclude",
+  "scaling_command": "build/run_cpu_benchmarks matrices/generated_symmetric_matrices/lap2d_256x256.mtx build/cpu-scaling.csv --threads 1,2,4,8 --repeats 3 --warmups 1",
+  "scaling_input_sha256": "bdea2b38b7d6abc571a942744ceb43c1bfbf7a64ec9ab880a9cbc1bde12719f2",
+  "tests": {
+    "release": "passed",
+    "address_undefined_sanitizers": "passed",
+    "thread_sanitizer": "runtime unavailable: FATAL unexpected memory mapping; no race result",
+    "GPU": "not built or run locally"
+  },
+  "notes": [
+    "Scaling recorded before profiling-only CLI flags; source math unchanged. Source hashes identify final CPU implementation.",
+    "35 original local .mtx files verified byte-identical after integration."
+  ]
+}

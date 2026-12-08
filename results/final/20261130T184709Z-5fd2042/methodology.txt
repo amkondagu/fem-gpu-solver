@@ -1,0 +1,10 @@
+solver=jacobi_pcg
+rhs=ones
+atol=0
+rtol=1e-8
+repeats=5
+warmups=1
+max_iterations=50000
+aggregation=median; retain every measured row
+cpu_solve_ms=allocation, iterations, internal serial certification; setup and extra verification separate
+gpu_solve_ms=reset, iterations, synchronization, residual restarts; setup, graph capture, final D2H and verification separate

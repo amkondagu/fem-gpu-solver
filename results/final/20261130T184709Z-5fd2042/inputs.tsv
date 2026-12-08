@@ -1,0 +1,17 @@
+bcsstk11	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk11.mtx
+bcsstk12	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk12.mtx
+bcsstk13	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk13.mtx
+bcsstk14	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk14.mtx
+bcsstk15	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk15.mtx
+bcsstk16	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk16.mtx
+bcsstk17	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk17.mtx
+bcsstk18	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/bcsstk18.mtx
+nos3	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/nos3.mtx
+s1rmq4m1	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s1rmq4m1.mtx
+s1rmt3m1	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s1rmt3m1.mtx
+s2rmq4m1	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s2rmq4m1.mtx
+s2rmt3m1	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/NIST_matrices/s2rmt3m1.mtx
+lap2d_128x128	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_128x128.mtx
+lap2d_256x256	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_256x256.mtx
+lap2d_512x512	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_512x512.mtx
+lap2d_768x768	/home1/11811/emmawang5807/final/fem-gpu-solver/matrices/generated_symmetric_matrices/lap2d_768x768.mtx

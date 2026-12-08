@@ -1,0 +1,15 @@
+Node: c302-006.ls6.tacc.utexas.edu
+Started: Wed Dec  2 07:40:21 CST 2026
+-rw-r--r-- 1 emmawang5807 G-828326 1.8G Jun  4  2015 /scratch/11811/emmawang5807/final/fem-gpu-solver/matrices/SuiteSparse/Bump_2911.mtx
+-rwxr-xr-x 1 emmawang5807 G-828326  79K Dec  2 06:42 /scratch/11811/emmawang5807/final/rcm_dev_compare/rcm_old
+Rows: 2911419
+NNZ: 127729899
+Compute RCM: 395730.139325 ms
+Apply RCM: 2045.578778 ms
+Total RCM: 397775.718103 ms
+Original bandwidth: 31343
+Reordered bandwidth: 40295
+real 2428.61
+user 2412.59
+sys 5.11
+Finished: Wed Dec  2 08:20:50 CST 2026

@@ -1,0 +1,2060 @@
+
+========================================
+FINAL SWEEP: lap2d_128x128
+========================================
+Mon Nov 30 13:17:01 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+lap2d_128x128 / jacobi_pcg / rhs=ones (16384 rows, 81408 nonzeros)
+RCM bandwidth: 128 -> 128; preprocessing: 4.23197 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_128x128.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_128x128.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_128x128: bandwidth 128 -> 128; RCM 3.838 ms
+lap2d_128x128 / original: n=16384 nnz=81408 setup=0.499 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 8.907 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 8.894 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 8.876 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 8.871 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 8.883 ms, 239 iterations, rel=9.239e-09, converged [OK]
+lap2d_128x128 / reordered: n=16384 nnz=81408 setup=0.415 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 8.869 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 8.867 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 8.849 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 8.865 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 8.850 ms, 239 iterations, rel=9.239e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_128x128-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_128x128: bandwidth 128 -> 128; RCM 3.835 ms
+lap2d_128x128 / original: n=16384 nnz=81408 setup=0.475 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 5.212 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 5.212 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 5.229 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 5.212 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 5.210 ms, 239 iterations, rel=9.239e-09, converged [OK]
+lap2d_128x128 / reordered: n=16384 nnz=81408 setup=0.388 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 5.183 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 5.170 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 5.172 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 5.170 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 5.168 ms, 239 iterations, rel=9.239e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_128x128-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_128x128: bandwidth 128 -> 128; RCM 3.795 ms
+lap2d_128x128 / original: n=16384 nnz=81408 setup=0.473 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 5.179 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 5.189 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 5.181 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 5.182 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 5.209 ms, 239 iterations, rel=9.239e-09, converged [OK]
+lap2d_128x128 / reordered: n=16384 nnz=81408 setup=0.391 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 5.171 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 5.156 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 5.163 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 5.159 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 5.159 ms, 239 iterations, rel=9.239e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_128x128-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_128x128: bandwidth 128 -> 128; RCM 3.912 ms
+lap2d_128x128 / original: n=16384 nnz=81408 setup=0.464 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 5.347 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 5.366 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 5.361 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 5.360 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 5.345 ms, 239 iterations, rel=9.239e-09, converged [OK]
+lap2d_128x128 / reordered: n=16384 nnz=81408 setup=0.386 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 5.325 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 5.319 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 5.310 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 5.326 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 5.300 ms, 239 iterations, rel=9.239e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_128x128-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_128x128: bandwidth 128 -> 128; RCM 3.875 ms
+lap2d_128x128 / original: n=16384 nnz=81408 setup=0.464 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 6.123 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 6.123 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 6.131 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 6.127 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 6.128 ms, 239 iterations, rel=9.239e-09, converged [OK]
+lap2d_128x128 / reordered: n=16384 nnz=81408 setup=0.388 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 6.115 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 6.108 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 6.105 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 6.108 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 6.105 ms, 239 iterations, rel=9.239e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_128x128-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_128x128: bandwidth 128 -> 128; RCM 3.867 ms
+lap2d_128x128 / original: n=16384 nnz=81408 setup=0.488 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 7.203 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 7.205 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 7.265 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 7.420 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 7.431 ms, 239 iterations, rel=9.239e-09, converged [OK]
+lap2d_128x128 / reordered: n=16384 nnz=81408 setup=0.407 ms
+  warmup: converged, 239 iterations, rel=9.239e-09
+  repeat 0: 7.412 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 1: 7.404 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 2: 7.414 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 3: 7.428 ms, 239 iterations, rel=9.239e-09, converged [OK]
+  repeat 4: 7.419 ms, 239 iterations, rel=9.239e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_128x128-subgroup-32.csv: 10 certified rows
+===== COMPLETE: lap2d_128x128 =====
+Mon Nov 30 13:17:06 CST 2026
+
+========================================
+FINAL SWEEP: lap2d_256x256
+========================================
+Mon Nov 30 13:17:06 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+lap2d_256x256 / jacobi_pcg / rhs=ones (65536 rows, 326656 nonzeros)
+RCM bandwidth: 256 -> 256; preprocessing: 17.2902 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_256x256.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_256x256.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_256x256: bandwidth 256 -> 256; RCM 15.657 ms
+lap2d_256x256 / original: n=65536 nnz=326656 setup=1.376 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 30.312 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 30.461 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 30.536 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 30.527 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 30.555 ms, 470 iterations, rel=9.648e-09, converged [OK]
+lap2d_256x256 / reordered: n=65536 nnz=326656 setup=1.265 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 30.510 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 25.335 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 2: 17.608 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 3: 17.587 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 17.602 ms, 470 iterations, rel=9.647e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_256x256-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_256x256: bandwidth 256 -> 256; RCM 15.819 ms
+lap2d_256x256 / original: n=65536 nnz=326656 setup=1.436 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 8.812 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 8.821 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 8.818 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 3: 8.793 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 8.804 ms, 470 iterations, rel=9.648e-09, converged [OK]
+lap2d_256x256 / reordered: n=65536 nnz=326656 setup=1.177 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 8.839 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 8.835 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 8.823 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 8.816 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 8.806 ms, 470 iterations, rel=9.648e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_256x256-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_256x256: bandwidth 256 -> 256; RCM 15.546 ms
+lap2d_256x256 / original: n=65536 nnz=326656 setup=1.423 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 9.885 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 9.872 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 2: 9.863 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 9.866 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 9.850 ms, 470 iterations, rel=9.648e-09, converged [OK]
+lap2d_256x256 / reordered: n=65536 nnz=326656 setup=1.174 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 9.839 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 9.852 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 9.860 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 9.846 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 9.847 ms, 470 iterations, rel=9.648e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_256x256-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_256x256: bandwidth 256 -> 256; RCM 15.529 ms
+lap2d_256x256 / original: n=65536 nnz=326656 setup=1.353 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 10.631 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 10.643 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 10.657 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 10.843 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 10.666 ms, 470 iterations, rel=9.648e-09, converged [OK]
+lap2d_256x256 / reordered: n=65536 nnz=326656 setup=1.185 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 10.579 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 10.567 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 10.581 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 10.552 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 10.545 ms, 470 iterations, rel=9.648e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_256x256-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_256x256: bandwidth 256 -> 256; RCM 15.826 ms
+lap2d_256x256 / original: n=65536 nnz=326656 setup=1.458 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 13.053 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 13.055 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 13.050 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 13.055 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 13.052 ms, 470 iterations, rel=9.648e-09, converged [OK]
+lap2d_256x256 / reordered: n=65536 nnz=326656 setup=1.196 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 12.890 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 12.868 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 12.883 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 12.885 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 12.893 ms, 470 iterations, rel=9.648e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_256x256-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_256x256: bandwidth 256 -> 256; RCM 15.473 ms
+lap2d_256x256 / original: n=65536 nnz=326656 setup=1.429 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 17.692 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 17.701 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 17.697 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 3: 17.705 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 4: 17.699 ms, 470 iterations, rel=9.648e-09, converged [OK]
+lap2d_256x256 / reordered: n=65536 nnz=326656 setup=1.197 ms
+  warmup: converged, 470 iterations, rel=9.648e-09
+  repeat 0: 17.617 ms, 470 iterations, rel=9.648e-09, converged [OK]
+  repeat 1: 17.609 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 2: 17.628 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 3: 17.610 ms, 470 iterations, rel=9.647e-09, converged [OK]
+  repeat 4: 17.618 ms, 470 iterations, rel=9.648e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_256x256-subgroup-32.csv: 10 certified rows
+===== COMPLETE: lap2d_256x256 =====
+Mon Nov 30 13:17:26 CST 2026
+
+========================================
+FINAL SWEEP: lap2d_512x512
+========================================
+Mon Nov 30 13:17:26 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+lap2d_512x512 / jacobi_pcg / rhs=ones (262144 rows, 1308672 nonzeros)
+RCM bandwidth: 512 -> 512; preprocessing: 70.0232 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_512x512.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_512x512.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_512x512: bandwidth 512 -> 512; RCM 69.472 ms
+lap2d_512x512 / original: n=262144 nnz=1308672 setup=7.411 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 118.861 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 112.278 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 108.456 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 108.526 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 108.550 ms, 941 iterations, rel=9.848e-09, converged [OK]
+lap2d_512x512 / reordered: n=262144 nnz=1308672 setup=8.091 ms
+  warmup: converged, 941 iterations, rel=9.849e-09
+  repeat 0: 108.264 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 108.248 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 108.239 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 108.254 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 108.245 ms, 941 iterations, rel=9.848e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_512x512-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_512x512: bandwidth 512 -> 512; RCM 69.342 ms
+lap2d_512x512 / original: n=262144 nnz=1308672 setup=4.823 ms
+  warmup: converged, 941 iterations, rel=9.849e-09
+  repeat 0: 33.295 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 1: 33.284 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 33.266 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 33.282 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 33.283 ms, 941 iterations, rel=9.848e-09, converged [OK]
+lap2d_512x512 / reordered: n=262144 nnz=1308672 setup=4.032 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 33.289 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 33.284 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 33.283 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 33.279 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 33.321 ms, 941 iterations, rel=9.848e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_512x512-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_512x512: bandwidth 512 -> 512; RCM 69.003 ms
+lap2d_512x512 / original: n=262144 nnz=1308672 setup=4.855 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 38.096 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 38.067 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 38.106 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 38.114 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 38.089 ms, 941 iterations, rel=9.849e-09, converged [OK]
+lap2d_512x512 / reordered: n=262144 nnz=1308672 setup=4.041 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 37.303 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 37.302 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 37.298 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 37.300 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 37.295 ms, 941 iterations, rel=9.848e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_512x512-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_512x512: bandwidth 512 -> 512; RCM 68.435 ms
+lap2d_512x512 / original: n=262144 nnz=1308672 setup=4.793 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 47.389 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 47.358 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 47.366 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 47.366 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 47.364 ms, 941 iterations, rel=9.848e-09, converged [OK]
+lap2d_512x512 / reordered: n=262144 nnz=1308672 setup=4.038 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 46.934 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 46.949 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 46.919 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 46.921 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 46.945 ms, 941 iterations, rel=9.848e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_512x512-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_512x512: bandwidth 512 -> 512; RCM 69.115 ms
+lap2d_512x512 / original: n=262144 nnz=1308672 setup=4.824 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 72.111 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 1: 72.094 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 72.080 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 72.065 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 72.106 ms, 941 iterations, rel=9.848e-09, converged [OK]
+lap2d_512x512 / reordered: n=262144 nnz=1308672 setup=4.119 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 70.875 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 1: 71.108 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 2: 71.115 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 3: 71.099 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 4: 71.059 ms, 941 iterations, rel=9.848e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_512x512-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_512x512: bandwidth 512 -> 512; RCM 69.039 ms
+lap2d_512x512 / original: n=262144 nnz=1308672 setup=4.798 ms
+  warmup: converged, 941 iterations, rel=9.848e-09
+  repeat 0: 117.483 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 117.498 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 2: 117.591 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 3: 117.507 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 118.244 ms, 941 iterations, rel=9.849e-09, converged [OK]
+lap2d_512x512 / reordered: n=262144 nnz=1308672 setup=4.399 ms
+  warmup: converged, 941 iterations, rel=9.849e-09
+  repeat 0: 116.909 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 1: 117.195 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 2: 116.875 ms, 941 iterations, rel=9.849e-09, converged [OK]
+  repeat 3: 116.851 ms, 941 iterations, rel=9.848e-09, converged [OK]
+  repeat 4: 116.891 ms, 941 iterations, rel=9.848e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_512x512-subgroup-32.csv: 10 certified rows
+===== COMPLETE: lap2d_512x512 =====
+Mon Nov 30 13:19:37 CST 2026
+
+========================================
+FINAL SWEEP: lap2d_768x768
+========================================
+Mon Nov 30 13:19:37 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+lap2d_768x768 / jacobi_pcg / rhs=ones (589824 rows, 2946048 nonzeros)
+RCM bandwidth: 768 -> 768; preprocessing: 162.966 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_768x768.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/lap2d_768x768.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_768x768: bandwidth 768 -> 768; RCM 161.190 ms
+lap2d_768x768 / original: n=589824 nnz=2946048 setup=8.192 ms
+  warmup: converged, 1419 iterations, rel=9.705e-09
+  repeat 0: 376.015 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 1: 376.362 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 2: 376.387 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 3: 376.328 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 4: 376.345 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+lap2d_768x768 / reordered: n=589824 nnz=2946048 setup=14.954 ms
+  warmup: converged, 1419 iterations, rel=9.706e-09
+  repeat 0: 375.760 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 1: 375.742 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 375.809 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 3: 375.872 ms, 1419 iterations, rel=9.704e-09, converged [OK]
+  repeat 4: 375.799 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_768x768-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_768x768: bandwidth 768 -> 768; RCM 159.979 ms
+lap2d_768x768 / original: n=589824 nnz=2946048 setup=8.836 ms
+  warmup: converged, 1419 iterations, rel=9.705e-09
+  repeat 0: 148.680 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 1: 123.760 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 123.741 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 3: 123.839 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 4: 123.677 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+lap2d_768x768 / reordered: n=589824 nnz=2946048 setup=14.396 ms
+  warmup: converged, 1419 iterations, rel=9.706e-09
+  repeat 0: 123.871 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 1: 123.792 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 123.820 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 3: 123.813 ms, 1419 iterations, rel=9.704e-09, converged [OK]
+  repeat 4: 123.853 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_768x768-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_768x768: bandwidth 768 -> 768; RCM 159.532 ms
+lap2d_768x768 / original: n=589824 nnz=2946048 setup=9.073 ms
+  warmup: converged, 1419 iterations, rel=9.706e-09
+  repeat 0: 141.323 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 1: 133.889 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 133.825 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 3: 133.738 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 4: 133.769 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+lap2d_768x768 / reordered: n=589824 nnz=2946048 setup=15.829 ms
+  warmup: converged, 1419 iterations, rel=9.706e-09
+  repeat 0: 128.071 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 1: 128.060 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 128.108 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 3: 128.001 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 128.021 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_768x768-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_768x768: bandwidth 768 -> 768; RCM 159.201 ms
+lap2d_768x768 / original: n=589824 nnz=2946048 setup=8.172 ms
+  warmup: converged, 1419 iterations, rel=9.704e-09
+  repeat 0: 169.737 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 1: 156.776 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 2: 156.776 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 3: 156.946 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 156.742 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+lap2d_768x768 / reordered: n=589824 nnz=2946048 setup=14.958 ms
+  warmup: converged, 1419 iterations, rel=9.705e-09
+  repeat 0: 155.437 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 1: 155.395 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 2: 155.444 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 3: 155.427 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 155.432 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_768x768-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_768x768: bandwidth 768 -> 768; RCM 160.956 ms
+lap2d_768x768 / original: n=589824 nnz=2946048 setup=8.392 ms
+  warmup: converged, 1419 iterations, rel=9.705e-09
+  repeat 0: 241.553 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 1: 241.705 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 2: 241.607 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 3: 241.489 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 4: 241.498 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+lap2d_768x768 / reordered: n=589824 nnz=2946048 setup=15.804 ms
+  warmup: converged, 1419 iterations, rel=9.705e-09
+  repeat 0: 238.317 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 1: 238.211 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 238.188 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 3: 238.228 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 238.282 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_768x768-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+lap2d_768x768: bandwidth 768 -> 768; RCM 160.444 ms
+lap2d_768x768 / original: n=589824 nnz=2946048 setup=8.169 ms
+  warmup: converged, 1419 iterations, rel=9.705e-09
+  repeat 0: 401.418 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 1: 401.367 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 401.367 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 3: 401.330 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 401.331 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+lap2d_768x768 / reordered: n=589824 nnz=2946048 setup=15.130 ms
+  warmup: converged, 1419 iterations, rel=9.706e-09
+  repeat 0: 399.877 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 1: 399.903 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+  repeat 2: 399.924 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 3: 400.035 ms, 1419 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 399.951 ms, 1419 iterations, rel=9.705e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/lap2d_768x768-subgroup-32.csv: 10 certified rows
+===== COMPLETE: lap2d_768x768 =====
+Mon Nov 30 13:27:04 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk17
+========================================
+Mon Nov 30 13:27:04 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk17 / jacobi_pcg / rhs=ones (10974 rows, 428650 nonzeros)
+RCM bandwidth: 521 -> 763; preprocessing: 36.1011 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk17.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk17.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk17: bandwidth 521 -> 763; RCM 33.747 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.377 ms
+  warmup: converged, 3059 iterations, rel=9.176e-09
+  repeat 0: 82.340 ms, 3050 iterations, rel=9.468e-09, converged [OK]
+  repeat 1: 58.516 ms, 3059 iterations, rel=9.180e-09, converged [OK]
+  repeat 2: 58.433 ms, 3054 iterations, rel=9.642e-09, converged [OK]
+  repeat 3: 58.419 ms, 3057 iterations, rel=8.272e-09, converged [OK]
+  repeat 4: 58.504 ms, 3058 iterations, rel=9.583e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.262 ms
+  warmup: converged, 3053 iterations, rel=9.398e-09
+  repeat 0: 58.676 ms, 3065 iterations, rel=8.592e-09, converged [OK]
+  repeat 1: 58.621 ms, 3054 iterations, rel=8.929e-09, converged [OK]
+  repeat 2: 58.600 ms, 3061 iterations, rel=8.581e-09, converged [OK]
+  repeat 3: 58.634 ms, 3060 iterations, rel=7.615e-09, converged [OK]
+  repeat 4: 58.603 ms, 3055 iterations, rel=9.654e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk17-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk17: bandwidth 521 -> 763; RCM 34.167 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.326 ms
+  warmup: converged, 3051 iterations, rel=7.937e-09
+  repeat 0: 93.236 ms, 3056 iterations, rel=8.656e-09, converged [OK]
+  repeat 1: 93.263 ms, 3054 iterations, rel=9.981e-09, converged [OK]
+  repeat 2: 91.834 ms, 3049 iterations, rel=9.489e-09, converged [OK]
+  repeat 3: 93.202 ms, 3059 iterations, rel=8.535e-09, converged [OK]
+  repeat 4: 93.231 ms, 3053 iterations, rel=9.490e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.387 ms
+  warmup: converged, 3059 iterations, rel=9.481e-09
+  repeat 0: 93.240 ms, 3057 iterations, rel=9.937e-09, converged [OK]
+  repeat 1: 93.250 ms, 3059 iterations, rel=9.906e-09, converged [OK]
+  repeat 2: 91.903 ms, 3045 iterations, rel=9.789e-09, converged [OK]
+  repeat 3: 91.890 ms, 3050 iterations, rel=8.862e-09, converged [OK]
+  repeat 4: 93.240 ms, 3052 iterations, rel=9.837e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk17-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk17: bandwidth 521 -> 763; RCM 35.630 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.289 ms
+  warmup: converged, 3044 iterations, rel=9.998e-09
+  repeat 0: 84.589 ms, 3058 iterations, rel=8.952e-09, converged [OK]
+  repeat 1: 84.546 ms, 3055 iterations, rel=9.472e-09, converged [OK]
+  repeat 2: 84.575 ms, 3054 iterations, rel=9.160e-09, converged [OK]
+  repeat 3: 84.584 ms, 3052 iterations, rel=9.039e-09, converged [OK]
+  repeat 4: 84.564 ms, 3055 iterations, rel=9.986e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.382 ms
+  warmup: converged, 3050 iterations, rel=9.041e-09
+  repeat 0: 75.553 ms, 3065 iterations, rel=9.675e-09, converged [OK]
+  repeat 1: 74.242 ms, 3049 iterations, rel=9.940e-09, converged [OK]
+  repeat 2: 75.342 ms, 3059 iterations, rel=9.619e-09, converged [OK]
+  repeat 3: 75.348 ms, 3059 iterations, rel=9.184e-09, converged [OK]
+  repeat 4: 75.329 ms, 3055 iterations, rel=9.381e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk17-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk17: bandwidth 521 -> 763; RCM 33.712 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.322 ms
+  warmup: converged, 3049 iterations, rel=9.723e-09
+  repeat 0: 63.578 ms, 3064 iterations, rel=9.969e-09, converged [OK]
+  repeat 1: 63.557 ms, 3058 iterations, rel=8.932e-09, converged [OK]
+  repeat 2: 62.625 ms, 3044 iterations, rel=9.886e-09, converged [OK]
+  repeat 3: 63.533 ms, 3056 iterations, rel=9.109e-09, converged [OK]
+  repeat 4: 63.540 ms, 3053 iterations, rel=9.317e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.313 ms
+  warmup: converged, 3059 iterations, rel=8.960e-09
+  repeat 0: 63.601 ms, 3056 iterations, rel=9.414e-09, converged [OK]
+  repeat 1: 63.586 ms, 3055 iterations, rel=9.257e-09, converged [OK]
+  repeat 2: 63.919 ms, 3060 iterations, rel=9.512e-09, converged [OK]
+  repeat 3: 63.555 ms, 3052 iterations, rel=9.435e-09, converged [OK]
+  repeat 4: 63.701 ms, 3052 iterations, rel=9.067e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk17-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk17: bandwidth 521 -> 763; RCM 33.898 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.322 ms
+  warmup: converged, 3052 iterations, rel=8.946e-09
+  repeat 0: 54.571 ms, 3058 iterations, rel=9.868e-09, converged [OK]
+  repeat 1: 54.577 ms, 3051 iterations, rel=9.090e-09, converged [OK]
+  repeat 2: 54.631 ms, 3060 iterations, rel=9.173e-09, converged [OK]
+  repeat 3: 54.633 ms, 3054 iterations, rel=9.312e-09, converged [OK]
+  repeat 4: 53.804 ms, 3045 iterations, rel=9.656e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.281 ms
+  warmup: converged, 3049 iterations, rel=9.685e-09
+  repeat 0: 54.468 ms, 3052 iterations, rel=8.653e-09, converged [OK]
+  repeat 1: 54.533 ms, 3053 iterations, rel=8.189e-09, converged [OK]
+  repeat 2: 54.500 ms, 3058 iterations, rel=9.188e-09, converged [OK]
+  repeat 3: 53.820 ms, 3043 iterations, rel=9.625e-09, converged [OK]
+  repeat 4: 55.256 ms, 3060 iterations, rel=9.435e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk17-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk17: bandwidth 521 -> 763; RCM 33.438 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.328 ms
+  warmup: converged, 3059 iterations, rel=9.718e-09
+  repeat 0: 58.726 ms, 3059 iterations, rel=9.336e-09, converged [OK]
+  repeat 1: 58.723 ms, 3052 iterations, rel=9.677e-09, converged [OK]
+  repeat 2: 58.748 ms, 3052 iterations, rel=8.782e-09, converged [OK]
+  repeat 3: 58.777 ms, 3059 iterations, rel=8.903e-09, converged [OK]
+  repeat 4: 58.735 ms, 3051 iterations, rel=9.660e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=1.282 ms
+  warmup: converged, 3060 iterations, rel=9.384e-09
+  repeat 0: 58.709 ms, 3061 iterations, rel=9.583e-09, converged [OK]
+  repeat 1: 57.852 ms, 3048 iterations, rel=9.456e-09, converged [OK]
+  repeat 2: 58.721 ms, 3063 iterations, rel=8.906e-09, converged [OK]
+  repeat 3: 58.708 ms, 3054 iterations, rel=8.578e-09, converged [OK]
+  repeat 4: 58.718 ms, 3061 iterations, rel=8.920e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk17-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk17 =====
+Mon Nov 30 13:28:03 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk18
+========================================
+Mon Nov 30 13:28:03 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk18 / jacobi_pcg / rhs=ones (11948 rows, 149090 nonzeros)
+RCM bandwidth: 1243 -> 1577; preprocessing: 32.1171 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk18.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk18.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk18: bandwidth 1243 -> 1577; RCM 31.134 ms
+bcsstk18 / original: n=11948 nnz=149090 setup=0.824 ms
+  warmup: converged, 1993 iterations, rel=9.700e-09
+  repeat 0: 54.702 ms, 1990 iterations, rel=9.906e-09, converged [OK]
+  repeat 1: 50.657 ms, 1991 iterations, rel=8.626e-09, converged [OK]
+  repeat 2: 50.632 ms, 1990 iterations, rel=9.841e-09, converged [OK]
+  repeat 3: 50.655 ms, 1989 iterations, rel=9.653e-09, converged [OK]
+  repeat 4: 46.313 ms, 1991 iterations, rel=9.787e-09, converged [OK]
+bcsstk18 / reordered: n=11948 nnz=149090 setup=0.729 ms
+  warmup: converged, 1992 iterations, rel=9.366e-09
+  repeat 0: 38.441 ms, 1994 iterations, rel=8.723e-09, converged [OK]
+  repeat 1: 38.437 ms, 1991 iterations, rel=9.168e-09, converged [OK]
+  repeat 2: 38.427 ms, 1993 iterations, rel=9.089e-09, converged [OK]
+  repeat 3: 38.414 ms, 1990 iterations, rel=9.484e-09, converged [OK]
+  repeat 4: 38.415 ms, 1990 iterations, rel=9.623e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk18-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk18: bandwidth 1243 -> 1577; RCM 31.141 ms
+bcsstk18 / original: n=11948 nnz=149090 setup=0.801 ms
+  warmup: converged, 1988 iterations, rel=9.007e-09
+  repeat 0: 40.842 ms, 1987 iterations, rel=9.966e-09, converged [OK]
+  repeat 1: 40.882 ms, 1988 iterations, rel=8.975e-09, converged [OK]
+  repeat 2: 40.897 ms, 1987 iterations, rel=9.984e-09, converged [OK]
+  repeat 3: 40.858 ms, 1986 iterations, rel=9.982e-09, converged [OK]
+  repeat 4: 40.856 ms, 1991 iterations, rel=8.667e-09, converged [OK]
+bcsstk18 / reordered: n=11948 nnz=149090 setup=0.725 ms
+  warmup: converged, 1988 iterations, rel=9.975e-09
+  repeat 0: 39.987 ms, 1988 iterations, rel=8.563e-09, converged [OK]
+  repeat 1: 39.991 ms, 1987 iterations, rel=9.700e-09, converged [OK]
+  repeat 2: 40.062 ms, 1991 iterations, rel=8.281e-09, converged [OK]
+  repeat 3: 40.018 ms, 1992 iterations, rel=9.167e-09, converged [OK]
+  repeat 4: 40.082 ms, 1989 iterations, rel=8.593e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk18-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk18: bandwidth 1243 -> 1577; RCM 30.739 ms
+bcsstk18 / original: n=11948 nnz=149090 setup=0.804 ms
+  warmup: converged, 1989 iterations, rel=9.966e-09
+  repeat 0: 34.588 ms, 1987 iterations, rel=9.818e-09, converged [OK]
+  repeat 1: 34.581 ms, 1988 iterations, rel=9.825e-09, converged [OK]
+  repeat 2: 34.576 ms, 1989 iterations, rel=9.901e-09, converged [OK]
+  repeat 3: 34.601 ms, 1993 iterations, rel=8.668e-09, converged [OK]
+  repeat 4: 34.578 ms, 1988 iterations, rel=9.788e-09, converged [OK]
+bcsstk18 / reordered: n=11948 nnz=149090 setup=0.724 ms
+  warmup: converged, 1988 iterations, rel=9.719e-09
+  repeat 0: 34.606 ms, 1991 iterations, rel=8.972e-09, converged [OK]
+  repeat 1: 34.589 ms, 1988 iterations, rel=9.203e-09, converged [OK]
+  repeat 2: 34.631 ms, 1986 iterations, rel=9.521e-09, converged [OK]
+  repeat 3: 34.648 ms, 1989 iterations, rel=9.881e-09, converged [OK]
+  repeat 4: 34.597 ms, 1985 iterations, rel=9.938e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk18-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk18: bandwidth 1243 -> 1577; RCM 30.823 ms
+bcsstk18 / original: n=11948 nnz=149090 setup=0.797 ms
+  warmup: converged, 1990 iterations, rel=9.434e-09
+  repeat 0: 32.646 ms, 1988 iterations, rel=9.766e-09, converged [OK]
+  repeat 1: 32.645 ms, 1992 iterations, rel=9.641e-09, converged [OK]
+  repeat 2: 32.609 ms, 1991 iterations, rel=8.467e-09, converged [OK]
+  repeat 3: 32.638 ms, 1993 iterations, rel=7.755e-09, converged [OK]
+  repeat 4: 32.611 ms, 1986 iterations, rel=9.861e-09, converged [OK]
+bcsstk18 / reordered: n=11948 nnz=149090 setup=0.729 ms
+  warmup: converged, 1987 iterations, rel=9.526e-09
+  repeat 0: 32.313 ms, 1992 iterations, rel=8.281e-09, converged [OK]
+  repeat 1: 32.284 ms, 1987 iterations, rel=9.721e-09, converged [OK]
+  repeat 2: 32.312 ms, 1993 iterations, rel=9.315e-09, converged [OK]
+  repeat 3: 32.314 ms, 1993 iterations, rel=8.715e-09, converged [OK]
+  repeat 4: 32.293 ms, 1986 iterations, rel=9.673e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk18-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk18: bandwidth 1243 -> 1577; RCM 30.770 ms
+bcsstk18 / original: n=11948 nnz=149090 setup=0.792 ms
+  warmup: converged, 1989 iterations, rel=9.554e-09
+  repeat 0: 33.056 ms, 1994 iterations, rel=8.906e-09, converged [OK]
+  repeat 1: 33.066 ms, 1992 iterations, rel=8.563e-09, converged [OK]
+  repeat 2: 33.090 ms, 1990 iterations, rel=9.855e-09, converged [OK]
+  repeat 3: 33.052 ms, 1991 iterations, rel=9.932e-09, converged [OK]
+  repeat 4: 33.083 ms, 1990 iterations, rel=9.511e-09, converged [OK]
+bcsstk18 / reordered: n=11948 nnz=149090 setup=0.724 ms
+  warmup: converged, 1990 iterations, rel=9.829e-09
+  repeat 0: 33.297 ms, 1991 iterations, rel=9.995e-09, converged [OK]
+  repeat 1: 33.286 ms, 1988 iterations, rel=9.788e-09, converged [OK]
+  repeat 2: 33.326 ms, 1990 iterations, rel=9.106e-09, converged [OK]
+  repeat 3: 33.276 ms, 1988 iterations, rel=9.769e-09, converged [OK]
+  repeat 4: 33.291 ms, 1991 iterations, rel=9.960e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk18-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk18: bandwidth 1243 -> 1577; RCM 30.992 ms
+bcsstk18 / original: n=11948 nnz=149090 setup=0.801 ms
+  warmup: converged, 1991 iterations, rel=9.004e-09
+  repeat 0: 37.693 ms, 1989 iterations, rel=9.383e-09, converged [OK]
+  repeat 1: 37.717 ms, 1991 iterations, rel=9.708e-09, converged [OK]
+  repeat 2: 37.745 ms, 1992 iterations, rel=9.754e-09, converged [OK]
+  repeat 3: 37.712 ms, 1988 iterations, rel=9.948e-09, converged [OK]
+  repeat 4: 37.715 ms, 1992 iterations, rel=8.688e-09, converged [OK]
+bcsstk18 / reordered: n=11948 nnz=149090 setup=0.734 ms
+  warmup: converged, 1995 iterations, rel=8.699e-09
+  repeat 0: 37.746 ms, 1994 iterations, rel=9.017e-09, converged [OK]
+  repeat 1: 37.796 ms, 1995 iterations, rel=9.988e-09, converged [OK]
+  repeat 2: 37.823 ms, 1995 iterations, rel=8.100e-09, converged [OK]
+  repeat 3: 37.794 ms, 1990 iterations, rel=9.790e-09, converged [OK]
+  repeat 4: 37.785 ms, 1991 iterations, rel=9.341e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk18-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk18 =====
+Mon Nov 30 13:28:29 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk11
+========================================
+Mon Nov 30 13:28:29 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk11 / jacobi_pcg / rhs=ones (1473 rows, 34241 nonzeros)
+RCM bandwidth: 650 -> 98; preprocessing: 1.87657 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk11.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk11.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk11: bandwidth 650 -> 98; RCM 1.620 ms
+bcsstk11 / original: n=1473 nnz=34241 setup=0.335 ms
+  warmup: converged, 5462 iterations, rel=8.061e-09
+  repeat 0: 107.036 ms, 5464 iterations, rel=8.276e-09, converged [OK]
+  repeat 1: 82.142 ms, 5461 iterations, rel=9.617e-09, converged [OK]
+  repeat 2: 82.315 ms, 5499 iterations, rel=9.744e-09, converged [OK]
+  repeat 3: 82.178 ms, 5462 iterations, rel=8.575e-09, converged [OK]
+  repeat 4: 82.187 ms, 5464 iterations, rel=7.301e-09, converged [OK]
+bcsstk11 / reordered: n=1473 nnz=34241 setup=0.266 ms
+  warmup: converged, 5459 iterations, rel=7.819e-09
+  repeat 0: 82.393 ms, 5466 iterations, rel=8.628e-09, converged [OK]
+  repeat 1: 82.355 ms, 5469 iterations, rel=8.532e-09, converged [OK]
+  repeat 2: 83.033 ms, 5503 iterations, rel=8.092e-09, converged [OK]
+  repeat 3: 83.049 ms, 5502 iterations, rel=9.764e-09, converged [OK]
+  repeat 4: 82.360 ms, 5459 iterations, rel=7.409e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk11-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk11: bandwidth 650 -> 98; RCM 1.607 ms
+bcsstk11 / original: n=1473 nnz=34241 setup=0.303 ms
+  warmup: converged, 5468 iterations, rel=9.530e-09
+  repeat 0: 107.715 ms, 5506 iterations, rel=9.131e-09, converged [OK]
+  repeat 1: 106.811 ms, 5473 iterations, rel=9.575e-09, converged [OK]
+  repeat 2: 107.688 ms, 5504 iterations, rel=7.329e-09, converged [OK]
+  repeat 3: 106.837 ms, 5465 iterations, rel=8.774e-09, converged [OK]
+  repeat 4: 106.810 ms, 5476 iterations, rel=9.474e-09, converged [OK]
+bcsstk11 / reordered: n=1473 nnz=34241 setup=0.270 ms
+  warmup: converged, 5480 iterations, rel=8.831e-09
+  repeat 0: 105.172 ms, 5469 iterations, rel=7.418e-09, converged [OK]
+  repeat 1: 105.095 ms, 5475 iterations, rel=6.286e-09, converged [OK]
+  repeat 2: 105.117 ms, 5467 iterations, rel=8.115e-09, converged [OK]
+  repeat 3: 105.943 ms, 5502 iterations, rel=8.865e-09, converged [OK]
+  repeat 4: 105.022 ms, 5459 iterations, rel=9.723e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk11-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk11: bandwidth 650 -> 98; RCM 1.620 ms
+bcsstk11 / original: n=1473 nnz=34241 setup=0.306 ms
+  warmup: converged, 5505 iterations, rel=9.536e-09
+  repeat 0: 92.408 ms, 5459 iterations, rel=9.606e-09, converged [OK]
+  repeat 1: 92.450 ms, 5465 iterations, rel=7.988e-09, converged [OK]
+  repeat 2: 92.382 ms, 5459 iterations, rel=8.969e-09, converged [OK]
+  repeat 3: 92.366 ms, 5466 iterations, rel=7.605e-09, converged [OK]
+  repeat 4: 92.430 ms, 5500 iterations, rel=9.583e-09, converged [OK]
+bcsstk11 / reordered: n=1473 nnz=34241 setup=0.262 ms
+  warmup: converged, 5459 iterations, rel=8.121e-09
+  repeat 0: 93.847 ms, 5502 iterations, rel=7.683e-09, converged [OK]
+  repeat 1: 93.083 ms, 5464 iterations, rel=9.199e-09, converged [OK]
+  repeat 2: 92.999 ms, 5468 iterations, rel=8.486e-09, converged [OK]
+  repeat 3: 92.957 ms, 5467 iterations, rel=8.171e-09, converged [OK]
+  repeat 4: 92.924 ms, 5460 iterations, rel=9.896e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk11-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk11: bandwidth 650 -> 98; RCM 1.633 ms
+bcsstk11 / original: n=1473 nnz=34241 setup=0.315 ms
+  warmup: converged, 5467 iterations, rel=8.929e-09
+  repeat 0: 84.983 ms, 5456 iterations, rel=7.633e-09, converged [OK]
+  repeat 1: 84.974 ms, 5456 iterations, rel=9.859e-09, converged [OK]
+  repeat 2: 84.950 ms, 5463 iterations, rel=7.486e-09, converged [OK]
+  repeat 3: 84.996 ms, 5462 iterations, rel=9.977e-09, converged [OK]
+  repeat 4: 84.992 ms, 5460 iterations, rel=9.573e-09, converged [OK]
+bcsstk11 / reordered: n=1473 nnz=34241 setup=0.264 ms
+  warmup: converged, 5458 iterations, rel=8.199e-09
+  repeat 0: 85.206 ms, 5462 iterations, rel=9.812e-09, converged [OK]
+  repeat 1: 85.259 ms, 5473 iterations, rel=7.558e-09, converged [OK]
+  repeat 2: 85.225 ms, 5467 iterations, rel=7.613e-09, converged [OK]
+  repeat 3: 85.214 ms, 5464 iterations, rel=9.488e-09, converged [OK]
+  repeat 4: 85.220 ms, 5457 iterations, rel=8.904e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk11-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk11: bandwidth 650 -> 98; RCM 1.624 ms
+bcsstk11 / original: n=1473 nnz=34241 setup=0.310 ms
+  warmup: converged, 5458 iterations, rel=8.473e-09
+  repeat 0: 82.798 ms, 5475 iterations, rel=9.127e-09, converged [OK]
+  repeat 1: 82.848 ms, 5498 iterations, rel=8.700e-09, converged [OK]
+  repeat 2: 82.685 ms, 5459 iterations, rel=7.946e-09, converged [OK]
+  repeat 3: 82.694 ms, 5453 iterations, rel=9.673e-09, converged [OK]
+  repeat 4: 83.424 ms, 5510 iterations, rel=7.808e-09, converged [OK]
+bcsstk11 / reordered: n=1473 nnz=34241 setup=0.268 ms
+  warmup: converged, 5459 iterations, rel=9.228e-09
+  repeat 0: 83.323 ms, 5464 iterations, rel=9.741e-09, converged [OK]
+  repeat 1: 83.403 ms, 5468 iterations, rel=9.732e-09, converged [OK]
+  repeat 2: 83.712 ms, 5456 iterations, rel=9.438e-09, converged [OK]
+  repeat 3: 84.145 ms, 5511 iterations, rel=7.737e-09, converged [OK]
+  repeat 4: 83.347 ms, 5459 iterations, rel=9.197e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk11-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk11: bandwidth 650 -> 98; RCM 1.614 ms
+bcsstk11 / original: n=1473 nnz=34241 setup=0.295 ms
+  warmup: converged, 5467 iterations, rel=9.324e-09
+  repeat 0: 82.234 ms, 5464 iterations, rel=8.152e-09, converged [OK]
+  repeat 1: 82.284 ms, 5468 iterations, rel=8.865e-09, converged [OK]
+  repeat 2: 82.981 ms, 5509 iterations, rel=9.216e-09, converged [OK]
+  repeat 3: 82.262 ms, 5458 iterations, rel=8.344e-09, converged [OK]
+  repeat 4: 82.268 ms, 5464 iterations, rel=9.559e-09, converged [OK]
+bcsstk11 / reordered: n=1473 nnz=34241 setup=0.263 ms
+  warmup: converged, 5462 iterations, rel=8.723e-09
+  repeat 0: 82.774 ms, 5459 iterations, rel=9.169e-09, converged [OK]
+  repeat 1: 82.720 ms, 5464 iterations, rel=8.348e-09, converged [OK]
+  repeat 2: 82.711 ms, 5462 iterations, rel=8.197e-09, converged [OK]
+  repeat 3: 82.774 ms, 5465 iterations, rel=9.706e-09, converged [OK]
+  repeat 4: 82.766 ms, 5464 iterations, rel=8.592e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk11-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk11 =====
+Mon Nov 30 13:28:53 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk12
+========================================
+Mon Nov 30 13:28:53 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk12 / jacobi_pcg / rhs=ones (1473 rows, 34241 nonzeros)
+RCM bandwidth: 650 -> 98; preprocessing: 1.88726 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk12.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk12.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk12: bandwidth 650 -> 98; RCM 1.615 ms
+bcsstk12 / original: n=1473 nnz=34241 setup=0.340 ms
+  warmup: converged, 5466 iterations, rel=8.888e-09
+  repeat 0: 124.700 ms, 5464 iterations, rel=8.267e-09, converged [OK]
+  repeat 1: 82.312 ms, 5468 iterations, rel=6.616e-09, converged [OK]
+  repeat 2: 82.300 ms, 5465 iterations, rel=8.993e-09, converged [OK]
+  repeat 3: 82.370 ms, 5471 iterations, rel=8.679e-09, converged [OK]
+  repeat 4: 82.321 ms, 5459 iterations, rel=9.156e-09, converged [OK]
+bcsstk12 / reordered: n=1473 nnz=34241 setup=0.261 ms
+  warmup: converged, 5463 iterations, rel=9.529e-09
+  repeat 0: 82.307 ms, 5463 iterations, rel=9.700e-09, converged [OK]
+  repeat 1: 82.374 ms, 5465 iterations, rel=9.180e-09, converged [OK]
+  repeat 2: 82.325 ms, 5465 iterations, rel=7.365e-09, converged [OK]
+  repeat 3: 82.457 ms, 5488 iterations, rel=9.674e-09, converged [OK]
+  repeat 4: 82.343 ms, 5459 iterations, rel=7.820e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk12-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk12: bandwidth 650 -> 98; RCM 1.630 ms
+bcsstk12 / original: n=1473 nnz=34241 setup=0.300 ms
+  warmup: converged, 5479 iterations, rel=9.593e-09
+  repeat 0: 108.553 ms, 5464 iterations, rel=6.067e-09, converged [OK]
+  repeat 1: 108.662 ms, 5510 iterations, rel=7.778e-09, converged [OK]
+  repeat 2: 108.636 ms, 5510 iterations, rel=9.874e-09, converged [OK]
+  repeat 3: 107.652 ms, 5474 iterations, rel=7.271e-09, converged [OK]
+  repeat 4: 108.653 ms, 5513 iterations, rel=8.793e-09, converged [OK]
+bcsstk12 / reordered: n=1473 nnz=34241 setup=0.274 ms
+  warmup: converged, 5476 iterations, rel=7.956e-09
+  repeat 0: 106.015 ms, 5467 iterations, rel=9.382e-09, converged [OK]
+  repeat 1: 105.960 ms, 5467 iterations, rel=8.756e-09, converged [OK]
+  repeat 2: 105.928 ms, 5463 iterations, rel=9.225e-09, converged [OK]
+  repeat 3: 106.928 ms, 5515 iterations, rel=8.150e-09, converged [OK]
+  repeat 4: 105.952 ms, 5471 iterations, rel=9.748e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk12-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk12: bandwidth 650 -> 98; RCM 1.625 ms
+bcsstk12 / original: n=1473 nnz=34241 setup=0.309 ms
+  warmup: converged, 5461 iterations, rel=8.649e-09
+  repeat 0: 91.228 ms, 5495 iterations, rel=9.872e-09, converged [OK]
+  repeat 1: 91.091 ms, 5456 iterations, rel=9.112e-09, converged [OK]
+  repeat 2: 91.104 ms, 5467 iterations, rel=7.851e-09, converged [OK]
+  repeat 3: 91.181 ms, 5480 iterations, rel=9.733e-09, converged [OK]
+  repeat 4: 91.138 ms, 5482 iterations, rel=9.416e-09, converged [OK]
+bcsstk12 / reordered: n=1473 nnz=34241 setup=0.260 ms
+  warmup: converged, 5471 iterations, rel=7.380e-09
+  repeat 0: 91.301 ms, 5460 iterations, rel=9.280e-09, converged [OK]
+  repeat 1: 91.347 ms, 5461 iterations, rel=9.678e-09, converged [OK]
+  repeat 2: 91.319 ms, 5463 iterations, rel=9.795e-09, converged [OK]
+  repeat 3: 91.369 ms, 5461 iterations, rel=9.724e-09, converged [OK]
+  repeat 4: 91.301 ms, 5472 iterations, rel=7.282e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk12-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk12: bandwidth 650 -> 98; RCM 1.620 ms
+bcsstk12 / original: n=1473 nnz=34241 setup=0.298 ms
+  warmup: converged, 5497 iterations, rel=9.984e-09
+  repeat 0: 84.157 ms, 5458 iterations, rel=6.646e-09, converged [OK]
+  repeat 1: 84.202 ms, 5463 iterations, rel=6.562e-09, converged [OK]
+  repeat 2: 84.189 ms, 5464 iterations, rel=8.847e-09, converged [OK]
+  repeat 3: 84.152 ms, 5460 iterations, rel=9.473e-09, converged [OK]
+  repeat 4: 84.189 ms, 5464 iterations, rel=7.321e-09, converged [OK]
+bcsstk12 / reordered: n=1473 nnz=34241 setup=0.258 ms
+  warmup: converged, 5464 iterations, rel=7.629e-09
+  repeat 0: 84.578 ms, 5464 iterations, rel=8.292e-09, converged [OK]
+  repeat 1: 84.499 ms, 5458 iterations, rel=8.339e-09, converged [OK]
+  repeat 2: 84.662 ms, 5452 iterations, rel=9.966e-09, converged [OK]
+  repeat 3: 84.556 ms, 5466 iterations, rel=9.975e-09, converged [OK]
+  repeat 4: 84.518 ms, 5463 iterations, rel=9.321e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk12-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk12: bandwidth 650 -> 98; RCM 1.606 ms
+bcsstk12 / original: n=1473 nnz=34241 setup=0.299 ms
+  warmup: converged, 5459 iterations, rel=7.730e-09
+  repeat 0: 83.431 ms, 5463 iterations, rel=9.836e-09, converged [OK]
+  repeat 1: 83.496 ms, 5467 iterations, rel=8.527e-09, converged [OK]
+  repeat 2: 83.377 ms, 5464 iterations, rel=8.103e-09, converged [OK]
+  repeat 3: 83.426 ms, 5461 iterations, rel=9.864e-09, converged [OK]
+  repeat 4: 83.432 ms, 5464 iterations, rel=6.201e-09, converged [OK]
+bcsstk12 / reordered: n=1473 nnz=34241 setup=0.265 ms
+  warmup: converged, 5461 iterations, rel=9.359e-09
+  repeat 0: 83.242 ms, 5460 iterations, rel=9.016e-09, converged [OK]
+  repeat 1: 83.267 ms, 5460 iterations, rel=8.116e-09, converged [OK]
+  repeat 2: 83.253 ms, 5461 iterations, rel=7.989e-09, converged [OK]
+  repeat 3: 83.265 ms, 5457 iterations, rel=9.732e-09, converged [OK]
+  repeat 4: 83.270 ms, 5464 iterations, rel=8.519e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk12-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk12: bandwidth 650 -> 98; RCM 1.615 ms
+bcsstk12 / original: n=1473 nnz=34241 setup=0.299 ms
+  warmup: converged, 5494 iterations, rel=9.171e-09
+  repeat 0: 82.654 ms, 5460 iterations, rel=8.319e-09, converged [OK]
+  repeat 1: 82.732 ms, 5466 iterations, rel=6.899e-09, converged [OK]
+  repeat 2: 82.698 ms, 5462 iterations, rel=8.456e-09, converged [OK]
+  repeat 3: 82.680 ms, 5466 iterations, rel=9.262e-09, converged [OK]
+  repeat 4: 82.739 ms, 5466 iterations, rel=9.926e-09, converged [OK]
+bcsstk12 / reordered: n=1473 nnz=34241 setup=0.265 ms
+  warmup: converged, 5472 iterations, rel=8.390e-09
+  repeat 0: 82.408 ms, 5464 iterations, rel=8.741e-09, converged [OK]
+  repeat 1: 82.384 ms, 5468 iterations, rel=9.316e-09, converged [OK]
+  repeat 2: 82.425 ms, 5462 iterations, rel=6.928e-09, converged [OK]
+  repeat 3: 82.400 ms, 5470 iterations, rel=7.412e-09, converged [OK]
+  repeat 4: 82.341 ms, 5462 iterations, rel=8.293e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk12-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk12 =====
+Mon Nov 30 13:29:17 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk13
+========================================
+Mon Nov 30 13:29:17 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk13 / jacobi_pcg / rhs=ones (2003 rows, 83883 nonzeros)
+RCM bandwidth: 1250 -> 421; preprocessing: 6.88227 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk13.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk13.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk13: bandwidth 1250 -> 421; RCM 6.284 ms
+bcsstk13 / original: n=2003 nnz=83883 setup=0.471 ms
+  warmup: converged, 1506 iterations, rel=9.889e-09
+  repeat 0: 40.585 ms, 1506 iterations, rel=9.152e-09, converged [OK]
+  repeat 1: 40.608 ms, 1506 iterations, rel=9.372e-09, converged [OK]
+  repeat 2: 40.643 ms, 1513 iterations, rel=9.246e-09, converged [OK]
+  repeat 3: 40.626 ms, 1504 iterations, rel=9.860e-09, converged [OK]
+  repeat 4: 33.027 ms, 1512 iterations, rel=8.913e-09, converged [OK]
+bcsstk13 / reordered: n=2003 nnz=83883 setup=0.432 ms
+  warmup: converged, 1508 iterations, rel=8.656e-09
+  repeat 0: 22.847 ms, 1508 iterations, rel=9.294e-09, converged [OK]
+  repeat 1: 22.895 ms, 1515 iterations, rel=9.020e-09, converged [OK]
+  repeat 2: 22.882 ms, 1513 iterations, rel=9.960e-09, converged [OK]
+  repeat 3: 22.918 ms, 1515 iterations, rel=9.563e-09, converged [OK]
+  repeat 4: 22.904 ms, 1514 iterations, rel=9.368e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk13-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk13: bandwidth 1250 -> 421; RCM 6.244 ms
+bcsstk13 / original: n=2003 nnz=83883 setup=0.444 ms
+  warmup: converged, 1513 iterations, rel=7.681e-09
+  repeat 0: 40.207 ms, 1514 iterations, rel=9.315e-09, converged [OK]
+  repeat 1: 39.003 ms, 1507 iterations, rel=9.901e-09, converged [OK]
+  repeat 2: 39.048 ms, 1516 iterations, rel=7.916e-09, converged [OK]
+  repeat 3: 39.031 ms, 1506 iterations, rel=9.039e-09, converged [OK]
+  repeat 4: 39.062 ms, 1515 iterations, rel=8.933e-09, converged [OK]
+bcsstk13 / reordered: n=2003 nnz=83883 setup=0.391 ms
+  warmup: converged, 1505 iterations, rel=9.808e-09
+  repeat 0: 38.292 ms, 1510 iterations, rel=9.809e-09, converged [OK]
+  repeat 1: 38.302 ms, 1511 iterations, rel=9.757e-09, converged [OK]
+  repeat 2: 38.312 ms, 1505 iterations, rel=9.908e-09, converged [OK]
+  repeat 3: 38.328 ms, 1508 iterations, rel=9.038e-09, converged [OK]
+  repeat 4: 38.335 ms, 1512 iterations, rel=9.607e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk13-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk13: bandwidth 1250 -> 421; RCM 6.351 ms
+bcsstk13 / original: n=2003 nnz=83883 setup=0.452 ms
+  warmup: converged, 1509 iterations, rel=9.741e-09
+  repeat 0: 33.527 ms, 1513 iterations, rel=9.184e-09, converged [OK]
+  repeat 1: 33.513 ms, 1509 iterations, rel=9.606e-09, converged [OK]
+  repeat 2: 33.555 ms, 1508 iterations, rel=9.599e-09, converged [OK]
+  repeat 3: 34.642 ms, 1548 iterations, rel=6.848e-09, converged [OK]
+  repeat 4: 33.561 ms, 1508 iterations, rel=8.472e-09, converged [OK]
+bcsstk13 / reordered: n=2003 nnz=83883 setup=0.393 ms
+  warmup: converged, 1505 iterations, rel=8.883e-09
+  repeat 0: 33.126 ms, 1510 iterations, rel=9.765e-09, converged [OK]
+  repeat 1: 33.087 ms, 1507 iterations, rel=9.948e-09, converged [OK]
+  repeat 2: 33.087 ms, 1518 iterations, rel=9.190e-09, converged [OK]
+  repeat 3: 33.088 ms, 1518 iterations, rel=9.631e-09, converged [OK]
+  repeat 4: 33.092 ms, 1509 iterations, rel=9.472e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk13-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk13: bandwidth 1250 -> 421; RCM 6.221 ms
+bcsstk13 / original: n=2003 nnz=83883 setup=0.436 ms
+  warmup: converged, 1514 iterations, rel=9.874e-09
+  repeat 0: 25.974 ms, 1516 iterations, rel=9.759e-09, converged [OK]
+  repeat 1: 25.844 ms, 1508 iterations, rel=9.016e-09, converged [OK]
+  repeat 2: 25.843 ms, 1512 iterations, rel=9.359e-09, converged [OK]
+  repeat 3: 25.863 ms, 1506 iterations, rel=9.651e-09, converged [OK]
+  repeat 4: 25.834 ms, 1506 iterations, rel=9.451e-09, converged [OK]
+bcsstk13 / reordered: n=2003 nnz=83883 setup=0.398 ms
+  warmup: converged, 1506 iterations, rel=9.826e-09
+  repeat 0: 25.989 ms, 1506 iterations, rel=9.792e-09, converged [OK]
+  repeat 1: 25.983 ms, 1507 iterations, rel=9.465e-09, converged [OK]
+  repeat 2: 25.962 ms, 1503 iterations, rel=9.689e-09, converged [OK]
+  repeat 3: 26.817 ms, 1551 iterations, rel=9.971e-09, converged [OK]
+  repeat 4: 26.031 ms, 1514 iterations, rel=8.835e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk13-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk13: bandwidth 1250 -> 421; RCM 6.213 ms
+bcsstk13 / original: n=2003 nnz=83883 setup=0.433 ms
+  warmup: converged, 1513 iterations, rel=9.277e-09
+  repeat 0: 23.851 ms, 1508 iterations, rel=8.720e-09, converged [OK]
+  repeat 1: 23.882 ms, 1513 iterations, rel=9.244e-09, converged [OK]
+  repeat 2: 23.919 ms, 1506 iterations, rel=9.654e-09, converged [OK]
+  repeat 3: 23.899 ms, 1510 iterations, rel=9.566e-09, converged [OK]
+  repeat 4: 23.898 ms, 1512 iterations, rel=9.097e-09, converged [OK]
+bcsstk13 / reordered: n=2003 nnz=83883 setup=0.389 ms
+  warmup: converged, 1515 iterations, rel=9.999e-09
+  repeat 0: 23.869 ms, 1509 iterations, rel=9.451e-09, converged [OK]
+  repeat 1: 23.880 ms, 1505 iterations, rel=9.930e-09, converged [OK]
+  repeat 2: 23.884 ms, 1503 iterations, rel=9.895e-09, converged [OK]
+  repeat 3: 23.959 ms, 1524 iterations, rel=9.844e-09, converged [OK]
+  repeat 4: 23.939 ms, 1512 iterations, rel=9.568e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk13-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk13: bandwidth 1250 -> 421; RCM 6.285 ms
+bcsstk13 / original: n=2003 nnz=83883 setup=0.444 ms
+  warmup: converged, 1521 iterations, rel=7.155e-09
+  repeat 0: 23.368 ms, 1506 iterations, rel=9.682e-09, converged [OK]
+  repeat 1: 23.388 ms, 1508 iterations, rel=9.657e-09, converged [OK]
+  repeat 2: 23.380 ms, 1503 iterations, rel=9.640e-09, converged [OK]
+  repeat 3: 23.382 ms, 1509 iterations, rel=9.429e-09, converged [OK]
+  repeat 4: 23.367 ms, 1503 iterations, rel=9.761e-09, converged [OK]
+bcsstk13 / reordered: n=2003 nnz=83883 setup=0.389 ms
+  warmup: converged, 1508 iterations, rel=9.901e-09
+  repeat 0: 23.570 ms, 1508 iterations, rel=9.157e-09, converged [OK]
+  repeat 1: 23.560 ms, 1505 iterations, rel=9.859e-09, converged [OK]
+  repeat 2: 23.608 ms, 1504 iterations, rel=9.950e-09, converged [OK]
+  repeat 3: 23.643 ms, 1513 iterations, rel=9.596e-09, converged [OK]
+  repeat 4: 23.640 ms, 1513 iterations, rel=9.355e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk13-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk13 =====
+Mon Nov 30 13:29:28 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk14
+========================================
+Mon Nov 30 13:29:28 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk14 / jacobi_pcg / rhs=ones (1806 rows, 63454 nonzeros)
+RCM bandwidth: 161 -> 346; preprocessing: 5.21042 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk14.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk14.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk14: bandwidth 161 -> 346; RCM 4.789 ms
+bcsstk14 / original: n=1806 nnz=63454 setup=0.415 ms
+  warmup: converged, 513 iterations, rel=9.725e-09
+  repeat 0: 12.617 ms, 508 iterations, rel=9.963e-09, converged [OK]
+  repeat 1: 12.644 ms, 514 iterations, rel=9.944e-09, converged [OK]
+  repeat 2: 12.608 ms, 506 iterations, rel=9.218e-09, converged [OK]
+  repeat 3: 12.620 ms, 508 iterations, rel=9.572e-09, converged [OK]
+  repeat 4: 12.599 ms, 506 iterations, rel=9.167e-09, converged [OK]
+bcsstk14 / reordered: n=1806 nnz=63454 setup=0.343 ms
+  warmup: converged, 506 iterations, rel=9.620e-09
+  repeat 0: 12.685 ms, 508 iterations, rel=9.471e-09, converged [OK]
+  repeat 1: 12.687 ms, 506 iterations, rel=9.667e-09, converged [OK]
+  repeat 2: 10.242 ms, 514 iterations, rel=9.281e-09, converged [OK]
+  repeat 3: 8.673 ms, 515 iterations, rel=8.108e-09, converged [OK]
+  repeat 4: 8.666 ms, 507 iterations, rel=9.900e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk14-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk14: bandwidth 161 -> 346; RCM 4.799 ms
+bcsstk14 / original: n=1806 nnz=63454 setup=0.398 ms
+  warmup: converged, 507 iterations, rel=9.591e-09
+  repeat 0: 12.410 ms, 506 iterations, rel=9.751e-09, converged [OK]
+  repeat 1: 12.417 ms, 507 iterations, rel=9.745e-09, converged [OK]
+  repeat 2: 12.426 ms, 510 iterations, rel=9.768e-09, converged [OK]
+  repeat 3: 12.401 ms, 505 iterations, rel=9.860e-09, converged [OK]
+  repeat 4: 12.462 ms, 514 iterations, rel=9.392e-09, converged [OK]
+bcsstk14 / reordered: n=1806 nnz=63454 setup=0.336 ms
+  warmup: converged, 507 iterations, rel=9.544e-09
+  repeat 0: 12.146 ms, 506 iterations, rel=9.400e-09, converged [OK]
+  repeat 1: 12.126 ms, 507 iterations, rel=9.534e-09, converged [OK]
+  repeat 2: 12.153 ms, 513 iterations, rel=9.431e-09, converged [OK]
+  repeat 3: 12.163 ms, 514 iterations, rel=9.537e-09, converged [OK]
+  repeat 4: 12.154 ms, 514 iterations, rel=9.164e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk14-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk14: bandwidth 161 -> 346; RCM 4.778 ms
+bcsstk14 / original: n=1806 nnz=63454 setup=0.369 ms
+  warmup: converged, 506 iterations, rel=9.981e-09
+  repeat 0: 9.564 ms, 508 iterations, rel=9.915e-09, converged [OK]
+  repeat 1: 9.592 ms, 513 iterations, rel=9.377e-09, converged [OK]
+  repeat 2: 9.560 ms, 508 iterations, rel=9.958e-09, converged [OK]
+  repeat 3: 9.634 ms, 509 iterations, rel=9.635e-09, converged [OK]
+  repeat 4: 9.742 ms, 507 iterations, rel=9.693e-09, converged [OK]
+bcsstk14 / reordered: n=1806 nnz=63454 setup=0.326 ms
+  warmup: converged, 515 iterations, rel=8.336e-09
+  repeat 0: 9.539 ms, 507 iterations, rel=9.496e-09, converged [OK]
+  repeat 1: 9.542 ms, 509 iterations, rel=9.931e-09, converged [OK]
+  repeat 2: 9.569 ms, 515 iterations, rel=8.541e-09, converged [OK]
+  repeat 3: 9.566 ms, 515 iterations, rel=8.374e-09, converged [OK]
+  repeat 4: 9.552 ms, 510 iterations, rel=9.255e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk14-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk14: bandwidth 161 -> 346; RCM 4.820 ms
+bcsstk14 / original: n=1806 nnz=63454 setup=0.375 ms
+  warmup: converged, 509 iterations, rel=9.934e-09
+  repeat 0: 8.473 ms, 515 iterations, rel=9.082e-09, converged [OK]
+  repeat 1: 8.439 ms, 508 iterations, rel=9.924e-09, converged [OK]
+  repeat 2: 8.449 ms, 514 iterations, rel=9.530e-09, converged [OK]
+  repeat 3: 8.441 ms, 508 iterations, rel=9.553e-09, converged [OK]
+  repeat 4: 8.649 ms, 510 iterations, rel=9.763e-09, converged [OK]
+bcsstk14 / reordered: n=1806 nnz=63454 setup=0.334 ms
+  warmup: converged, 510 iterations, rel=9.501e-09
+  repeat 0: 8.587 ms, 507 iterations, rel=9.139e-09, converged [OK]
+  repeat 1: 8.628 ms, 510 iterations, rel=9.691e-09, converged [OK]
+  repeat 2: 8.552 ms, 506 iterations, rel=9.504e-09, converged [OK]
+  repeat 3: 8.540 ms, 507 iterations, rel=9.995e-09, converged [OK]
+  repeat 4: 8.593 ms, 515 iterations, rel=8.439e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk14-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk14: bandwidth 161 -> 346; RCM 4.768 ms
+bcsstk14 / original: n=1806 nnz=63454 setup=0.391 ms
+  warmup: converged, 515 iterations, rel=9.000e-09
+  repeat 0: 8.259 ms, 508 iterations, rel=9.661e-09, converged [OK]
+  repeat 1: 8.277 ms, 515 iterations, rel=8.164e-09, converged [OK]
+  repeat 2: 8.276 ms, 514 iterations, rel=9.561e-09, converged [OK]
+  repeat 3: 8.279 ms, 516 iterations, rel=7.180e-09, converged [OK]
+  repeat 4: 8.250 ms, 513 iterations, rel=9.832e-09, converged [OK]
+bcsstk14 / reordered: n=1806 nnz=63454 setup=0.327 ms
+  warmup: converged, 515 iterations, rel=8.533e-09
+  repeat 0: 8.224 ms, 513 iterations, rel=9.843e-09, converged [OK]
+  repeat 1: 8.212 ms, 511 iterations, rel=9.722e-09, converged [OK]
+  repeat 2: 8.225 ms, 514 iterations, rel=8.982e-09, converged [OK]
+  repeat 3: 8.195 ms, 510 iterations, rel=9.585e-09, converged [OK]
+  repeat 4: 8.204 ms, 510 iterations, rel=9.720e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk14-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk14: bandwidth 161 -> 346; RCM 4.791 ms
+bcsstk14 / original: n=1806 nnz=63454 setup=0.386 ms
+  warmup: converged, 509 iterations, rel=9.925e-09
+  repeat 0: 8.319 ms, 515 iterations, rel=9.021e-09, converged [OK]
+  repeat 1: 8.319 ms, 515 iterations, rel=9.020e-09, converged [OK]
+  repeat 2: 8.286 ms, 506 iterations, rel=9.736e-09, converged [OK]
+  repeat 3: 8.269 ms, 506 iterations, rel=9.300e-09, converged [OK]
+  repeat 4: 8.289 ms, 506 iterations, rel=9.869e-09, converged [OK]
+bcsstk14 / reordered: n=1806 nnz=63454 setup=0.328 ms
+  warmup: converged, 510 iterations, rel=9.605e-09
+  repeat 0: 8.294 ms, 515 iterations, rel=8.235e-09, converged [OK]
+  repeat 1: 8.291 ms, 513 iterations, rel=9.593e-09, converged [OK]
+  repeat 2: 8.273 ms, 511 iterations, rel=9.548e-09, converged [OK]
+  repeat 3: 8.289 ms, 513 iterations, rel=9.717e-09, converged [OK]
+  repeat 4: 8.297 ms, 514 iterations, rel=9.177e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk14-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk14 =====
+Mon Nov 30 13:29:33 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk15
+========================================
+Mon Nov 30 13:29:33 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk15 / jacobi_pcg / rhs=ones (3948 rows, 117816 nonzeros)
+RCM bandwidth: 437 -> 556; preprocessing: 9.19759 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk15.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk15.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk15: bandwidth 437 -> 556; RCM 8.606 ms
+bcsstk15 / original: n=3948 nnz=117816 setup=0.546 ms
+  warmup: converged, 638 iterations, rel=9.447e-09
+  repeat 0: 18.302 ms, 640 iterations, rel=8.654e-09, converged [OK]
+  repeat 1: 18.099 ms, 640 iterations, rel=9.255e-09, converged [OK]
+  repeat 2: 18.111 ms, 640 iterations, rel=8.920e-09, converged [OK]
+  repeat 3: 18.088 ms, 640 iterations, rel=8.498e-09, converged [OK]
+  repeat 4: 18.105 ms, 639 iterations, rel=9.816e-09, converged [OK]
+bcsstk15 / reordered: n=3948 nnz=117816 setup=0.511 ms
+  warmup: converged, 640 iterations, rel=9.104e-09
+  repeat 0: 18.100 ms, 640 iterations, rel=8.347e-09, converged [OK]
+  repeat 1: 18.105 ms, 639 iterations, rel=9.212e-09, converged [OK]
+  repeat 2: 18.097 ms, 640 iterations, rel=8.787e-09, converged [OK]
+  repeat 3: 18.104 ms, 640 iterations, rel=9.642e-09, converged [OK]
+  repeat 4: 18.091 ms, 640 iterations, rel=8.970e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk15-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk15: bandwidth 437 -> 556; RCM 8.527 ms
+bcsstk15 / original: n=3948 nnz=117816 setup=0.514 ms
+  warmup: converged, 637 iterations, rel=9.880e-09
+  repeat 0: 13.459 ms, 640 iterations, rel=9.777e-09, converged [OK]
+  repeat 1: 13.669 ms, 640 iterations, rel=9.534e-09, converged [OK]
+  repeat 2: 13.478 ms, 640 iterations, rel=9.005e-09, converged [OK]
+  repeat 3: 13.490 ms, 638 iterations, rel=9.612e-09, converged [OK]
+  repeat 4: 13.498 ms, 641 iterations, rel=8.424e-09, converged [OK]
+bcsstk15 / reordered: n=3948 nnz=117816 setup=0.465 ms
+  warmup: converged, 638 iterations, rel=9.544e-09
+  repeat 0: 13.661 ms, 638 iterations, rel=9.874e-09, converged [OK]
+  repeat 1: 13.660 ms, 638 iterations, rel=9.476e-09, converged [OK]
+  repeat 2: 13.683 ms, 640 iterations, rel=9.038e-09, converged [OK]
+  repeat 3: 13.675 ms, 641 iterations, rel=7.599e-09, converged [OK]
+  repeat 4: 13.685 ms, 638 iterations, rel=9.622e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk15-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk15: bandwidth 437 -> 556; RCM 8.505 ms
+bcsstk15 / original: n=3948 nnz=117816 setup=0.488 ms
+  warmup: converged, 641 iterations, rel=9.071e-09
+  repeat 0: 11.187 ms, 638 iterations, rel=9.412e-09, converged [OK]
+  repeat 1: 11.372 ms, 637 iterations, rel=9.999e-09, converged [OK]
+  repeat 2: 11.193 ms, 638 iterations, rel=9.707e-09, converged [OK]
+  repeat 3: 11.209 ms, 638 iterations, rel=9.142e-09, converged [OK]
+  repeat 4: 11.197 ms, 641 iterations, rel=8.018e-09, converged [OK]
+bcsstk15 / reordered: n=3948 nnz=117816 setup=0.485 ms
+  warmup: converged, 638 iterations, rel=9.708e-09
+  repeat 0: 11.236 ms, 640 iterations, rel=8.371e-09, converged [OK]
+  repeat 1: 11.210 ms, 638 iterations, rel=9.328e-09, converged [OK]
+  repeat 2: 11.224 ms, 638 iterations, rel=9.612e-09, converged [OK]
+  repeat 3: 11.219 ms, 639 iterations, rel=9.775e-09, converged [OK]
+  repeat 4: 11.216 ms, 638 iterations, rel=9.271e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk15-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk15: bandwidth 437 -> 556; RCM 8.514 ms
+bcsstk15 / original: n=3948 nnz=117816 setup=0.490 ms
+  warmup: converged, 638 iterations, rel=9.910e-09
+  repeat 0: 10.321 ms, 640 iterations, rel=8.550e-09, converged [OK]
+  repeat 1: 10.514 ms, 638 iterations, rel=9.319e-09, converged [OK]
+  repeat 2: 10.345 ms, 641 iterations, rel=8.834e-09, converged [OK]
+  repeat 3: 10.346 ms, 640 iterations, rel=8.624e-09, converged [OK]
+  repeat 4: 10.341 ms, 641 iterations, rel=7.572e-09, converged [OK]
+bcsstk15 / reordered: n=3948 nnz=117816 setup=0.472 ms
+  warmup: converged, 639 iterations, rel=8.392e-09
+  repeat 0: 10.307 ms, 638 iterations, rel=9.767e-09, converged [OK]
+  repeat 1: 10.299 ms, 641 iterations, rel=8.849e-09, converged [OK]
+  repeat 2: 10.303 ms, 639 iterations, rel=9.408e-09, converged [OK]
+  repeat 3: 10.307 ms, 640 iterations, rel=9.570e-09, converged [OK]
+  repeat 4: 10.307 ms, 640 iterations, rel=8.631e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk15-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk15: bandwidth 437 -> 556; RCM 8.589 ms
+bcsstk15 / original: n=3948 nnz=117816 setup=0.526 ms
+  warmup: converged, 639 iterations, rel=9.658e-09
+  repeat 0: 10.097 ms, 642 iterations, rel=9.031e-09, converged [OK]
+  repeat 1: 10.076 ms, 638 iterations, rel=9.920e-09, converged [OK]
+  repeat 2: 10.081 ms, 638 iterations, rel=9.246e-09, converged [OK]
+  repeat 3: 10.099 ms, 639 iterations, rel=8.973e-09, converged [OK]
+  repeat 4: 10.099 ms, 640 iterations, rel=9.306e-09, converged [OK]
+bcsstk15 / reordered: n=3948 nnz=117816 setup=0.470 ms
+  warmup: converged, 638 iterations, rel=9.542e-09
+  repeat 0: 10.077 ms, 640 iterations, rel=9.529e-09, converged [OK]
+  repeat 1: 10.050 ms, 639 iterations, rel=9.212e-09, converged [OK]
+  repeat 2: 10.062 ms, 640 iterations, rel=8.464e-09, converged [OK]
+  repeat 3: 10.058 ms, 638 iterations, rel=9.429e-09, converged [OK]
+  repeat 4: 10.059 ms, 641 iterations, rel=7.632e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk15-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk15: bandwidth 437 -> 556; RCM 8.557 ms
+bcsstk15 / original: n=3948 nnz=117816 setup=0.512 ms
+  warmup: converged, 640 iterations, rel=9.640e-09
+  repeat 0: 10.362 ms, 640 iterations, rel=9.386e-09, converged [OK]
+  repeat 1: 10.567 ms, 642 iterations, rel=8.636e-09, converged [OK]
+  repeat 2: 10.389 ms, 640 iterations, rel=9.916e-09, converged [OK]
+  repeat 3: 10.397 ms, 641 iterations, rel=8.198e-09, converged [OK]
+  repeat 4: 10.398 ms, 638 iterations, rel=9.776e-09, converged [OK]
+bcsstk15 / reordered: n=3948 nnz=117816 setup=0.479 ms
+  warmup: converged, 641 iterations, rel=8.915e-09
+  repeat 0: 10.379 ms, 638 iterations, rel=9.423e-09, converged [OK]
+  repeat 1: 10.391 ms, 640 iterations, rel=8.353e-09, converged [OK]
+  repeat 2: 10.397 ms, 638 iterations, rel=9.598e-09, converged [OK]
+  repeat 3: 10.382 ms, 639 iterations, rel=9.824e-09, converged [OK]
+  repeat 4: 10.399 ms, 640 iterations, rel=8.917e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk15-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk15 =====
+Mon Nov 30 13:29:40 CST 2026
+
+========================================
+FINAL SWEEP: bcsstk16
+========================================
+Mon Nov 30 13:29:40 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+bcsstk16 / jacobi_pcg / rhs=ones (4884 rows, 290378 nonzeros)
+RCM bandwidth: 140 -> 320; preprocessing: 14.9413 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk16.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/bcsstk16.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk16: bandwidth 140 -> 320; RCM 12.712 ms
+bcsstk16 / original: n=4884 nnz=290378 setup=1.031 ms
+  warmup: converged, 213 iterations, rel=8.747e-09
+  repeat 0: 7.172 ms, 213 iterations, rel=8.764e-09, converged [OK]
+  repeat 1: 7.157 ms, 213 iterations, rel=9.279e-09, converged [OK]
+  repeat 2: 7.172 ms, 213 iterations, rel=8.917e-09, converged [OK]
+  repeat 3: 7.167 ms, 213 iterations, rel=9.933e-09, converged [OK]
+  repeat 4: 7.151 ms, 213 iterations, rel=8.746e-09, converged [OK]
+bcsstk16 / reordered: n=4884 nnz=290378 setup=0.930 ms
+  warmup: converged, 213 iterations, rel=8.992e-09
+  repeat 0: 7.140 ms, 213 iterations, rel=8.751e-09, converged [OK]
+  repeat 1: 7.166 ms, 213 iterations, rel=9.068e-09, converged [OK]
+  repeat 2: 7.141 ms, 213 iterations, rel=8.741e-09, converged [OK]
+  repeat 3: 7.144 ms, 213 iterations, rel=8.746e-09, converged [OK]
+  repeat 4: 7.146 ms, 213 iterations, rel=8.744e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk16-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk16: bandwidth 140 -> 320; RCM 13.063 ms
+bcsstk16 / original: n=4884 nnz=290378 setup=1.030 ms
+  warmup: converged, 213 iterations, rel=8.805e-09
+  repeat 0: 8.854 ms, 213 iterations, rel=8.380e-09, converged [OK]
+  repeat 1: 8.850 ms, 212 iterations, rel=9.997e-09, converged [OK]
+  repeat 2: 8.847 ms, 213 iterations, rel=9.416e-09, converged [OK]
+  repeat 3: 8.852 ms, 213 iterations, rel=8.764e-09, converged [OK]
+  repeat 4: 8.852 ms, 213 iterations, rel=8.641e-09, converged [OK]
+bcsstk16 / reordered: n=4884 nnz=290378 setup=0.995 ms
+  warmup: converged, 213 iterations, rel=8.924e-09
+  repeat 0: 8.652 ms, 213 iterations, rel=8.754e-09, converged [OK]
+  repeat 1: 8.659 ms, 213 iterations, rel=8.747e-09, converged [OK]
+  repeat 2: 8.608 ms, 213 iterations, rel=8.767e-09, converged [OK]
+  repeat 3: 8.427 ms, 213 iterations, rel=8.214e-09, converged [OK]
+  repeat 4: 8.398 ms, 213 iterations, rel=9.915e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk16-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk16: bandwidth 140 -> 320; RCM 13.155 ms
+bcsstk16 / original: n=4884 nnz=290378 setup=0.961 ms
+  warmup: converged, 213 iterations, rel=8.745e-09
+  repeat 0: 7.142 ms, 213 iterations, rel=9.500e-09, converged [OK]
+  repeat 1: 7.142 ms, 213 iterations, rel=8.808e-09, converged [OK]
+  repeat 2: 7.152 ms, 213 iterations, rel=9.557e-09, converged [OK]
+  repeat 3: 7.134 ms, 213 iterations, rel=8.940e-09, converged [OK]
+  repeat 4: 7.127 ms, 213 iterations, rel=9.896e-09, converged [OK]
+bcsstk16 / reordered: n=4884 nnz=290378 setup=0.893 ms
+  warmup: converged, 213 iterations, rel=8.746e-09
+  repeat 0: 7.154 ms, 213 iterations, rel=8.744e-09, converged [OK]
+  repeat 1: 7.120 ms, 213 iterations, rel=8.740e-09, converged [OK]
+  repeat 2: 7.105 ms, 213 iterations, rel=8.811e-09, converged [OK]
+  repeat 3: 7.101 ms, 213 iterations, rel=8.746e-09, converged [OK]
+  repeat 4: 7.118 ms, 213 iterations, rel=8.264e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk16-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk16: bandwidth 140 -> 320; RCM 13.022 ms
+bcsstk16 / original: n=4884 nnz=290378 setup=1.000 ms
+  warmup: converged, 213 iterations, rel=9.359e-09
+  repeat 0: 5.597 ms, 213 iterations, rel=9.202e-09, converged [OK]
+  repeat 1: 5.607 ms, 213 iterations, rel=8.990e-09, converged [OK]
+  repeat 2: 5.616 ms, 213 iterations, rel=9.817e-09, converged [OK]
+  repeat 3: 5.614 ms, 213 iterations, rel=8.223e-09, converged [OK]
+  repeat 4: 5.611 ms, 213 iterations, rel=8.859e-09, converged [OK]
+bcsstk16 / reordered: n=4884 nnz=290378 setup=0.973 ms
+  warmup: converged, 213 iterations, rel=8.753e-09
+  repeat 0: 5.566 ms, 213 iterations, rel=8.789e-09, converged [OK]
+  repeat 1: 5.553 ms, 213 iterations, rel=8.188e-09, converged [OK]
+  repeat 2: 5.559 ms, 213 iterations, rel=8.749e-09, converged [OK]
+  repeat 3: 5.563 ms, 213 iterations, rel=9.086e-09, converged [OK]
+  repeat 4: 5.545 ms, 213 iterations, rel=8.745e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk16-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk16: bandwidth 140 -> 320; RCM 13.133 ms
+bcsstk16 / original: n=4884 nnz=290378 setup=1.028 ms
+  warmup: converged, 213 iterations, rel=8.862e-09
+  repeat 0: 5.247 ms, 213 iterations, rel=8.757e-09, converged [OK]
+  repeat 1: 5.239 ms, 213 iterations, rel=8.762e-09, converged [OK]
+  repeat 2: 5.236 ms, 213 iterations, rel=9.213e-09, converged [OK]
+  repeat 3: 5.222 ms, 213 iterations, rel=8.744e-09, converged [OK]
+  repeat 4: 5.234 ms, 213 iterations, rel=8.757e-09, converged [OK]
+bcsstk16 / reordered: n=4884 nnz=290378 setup=0.975 ms
+  warmup: converged, 213 iterations, rel=8.751e-09
+  repeat 0: 5.230 ms, 213 iterations, rel=9.822e-09, converged [OK]
+  repeat 1: 5.251 ms, 213 iterations, rel=8.805e-09, converged [OK]
+  repeat 2: 5.245 ms, 213 iterations, rel=9.485e-09, converged [OK]
+  repeat 3: 5.247 ms, 213 iterations, rel=8.746e-09, converged [OK]
+  repeat 4: 5.242 ms, 213 iterations, rel=8.764e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk16-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+bcsstk16: bandwidth 140 -> 320; RCM 13.064 ms
+bcsstk16 / original: n=4884 nnz=290378 setup=1.028 ms
+  warmup: converged, 213 iterations, rel=8.771e-09
+  repeat 0: 6.009 ms, 213 iterations, rel=8.869e-09, converged [OK]
+  repeat 1: 6.009 ms, 213 iterations, rel=8.746e-09, converged [OK]
+  repeat 2: 6.022 ms, 213 iterations, rel=8.885e-09, converged [OK]
+  repeat 3: 6.011 ms, 213 iterations, rel=8.745e-09, converged [OK]
+  repeat 4: 6.006 ms, 213 iterations, rel=8.745e-09, converged [OK]
+bcsstk16 / reordered: n=4884 nnz=290378 setup=0.963 ms
+  warmup: converged, 213 iterations, rel=8.665e-09
+  repeat 0: 6.007 ms, 213 iterations, rel=8.746e-09, converged [OK]
+  repeat 1: 6.012 ms, 213 iterations, rel=8.755e-09, converged [OK]
+  repeat 2: 6.009 ms, 213 iterations, rel=9.552e-09, converged [OK]
+  repeat 3: 6.008 ms, 213 iterations, rel=8.746e-09, converged [OK]
+  repeat 4: 6.022 ms, 213 iterations, rel=8.833e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/bcsstk16-subgroup-32.csv: 10 certified rows
+===== COMPLETE: bcsstk16 =====
+Mon Nov 30 13:29:47 CST 2026
+
+========================================
+FINAL SWEEP: nos3
+========================================
+Mon Nov 30 13:29:47 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+nos3 / jacobi_pcg / rhs=ones (960 rows, 15844 nonzeros)
+RCM bandwidth: 43 -> 79; preprocessing: 0.7413 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/nos3.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/nos3.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+nos3: bandwidth 43 -> 79; RCM 0.717 ms
+nos3 / original: n=960 nnz=15844 setup=0.272 ms
+  warmup: converged, 227 iterations, rel=9.891e-09
+  repeat 0: 6.325 ms, 228 iterations, rel=6.881e-09, converged [OK]
+  repeat 1: 6.327 ms, 227 iterations, rel=9.837e-09, converged [OK]
+  repeat 2: 6.332 ms, 227 iterations, rel=8.871e-09, converged [OK]
+  repeat 3: 6.322 ms, 228 iterations, rel=6.871e-09, converged [OK]
+  repeat 4: 6.329 ms, 227 iterations, rel=9.022e-09, converged [OK]
+nos3 / reordered: n=960 nnz=15844 setup=0.228 ms
+  warmup: converged, 228 iterations, rel=6.828e-09
+  repeat 0: 6.433 ms, 227 iterations, rel=9.351e-09, converged [OK]
+  repeat 1: 6.425 ms, 227 iterations, rel=9.209e-09, converged [OK]
+  repeat 2: 6.425 ms, 227 iterations, rel=9.933e-09, converged [OK]
+  repeat 3: 6.430 ms, 227 iterations, rel=8.980e-09, converged [OK]
+  repeat 4: 6.425 ms, 227 iterations, rel=9.562e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/nos3-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+nos3: bandwidth 43 -> 79; RCM 0.714 ms
+nos3 / original: n=960 nnz=15844 setup=0.267 ms
+  warmup: converged, 227 iterations, rel=9.069e-09
+  repeat 0: 7.217 ms, 227 iterations, rel=8.989e-09, converged [OK]
+  repeat 1: 7.217 ms, 227 iterations, rel=9.480e-09, converged [OK]
+  repeat 2: 7.209 ms, 227 iterations, rel=8.948e-09, converged [OK]
+  repeat 3: 7.206 ms, 227 iterations, rel=8.597e-09, converged [OK]
+  repeat 4: 7.204 ms, 227 iterations, rel=9.966e-09, converged [OK]
+nos3 / reordered: n=960 nnz=15844 setup=0.230 ms
+  warmup: converged, 227 iterations, rel=9.219e-09
+  repeat 0: 7.429 ms, 227 iterations, rel=9.198e-09, converged [OK]
+  repeat 1: 7.627 ms, 227 iterations, rel=9.061e-09, converged [OK]
+  repeat 2: 7.456 ms, 227 iterations, rel=9.165e-09, converged [OK]
+  repeat 3: 7.460 ms, 227 iterations, rel=9.577e-09, converged [OK]
+  repeat 4: 7.468 ms, 227 iterations, rel=9.387e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/nos3-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+nos3: bandwidth 43 -> 79; RCM 0.717 ms
+nos3 / original: n=960 nnz=15844 setup=0.273 ms
+  warmup: converged, 227 iterations, rel=8.966e-09
+  repeat 0: 5.083 ms, 228 iterations, rel=6.803e-09, converged [OK]
+  repeat 1: 5.094 ms, 228 iterations, rel=6.797e-09, converged [OK]
+  repeat 2: 5.082 ms, 227 iterations, rel=9.201e-09, converged [OK]
+  repeat 3: 5.069 ms, 227 iterations, rel=9.409e-09, converged [OK]
+  repeat 4: 5.073 ms, 227 iterations, rel=8.959e-09, converged [OK]
+nos3 / reordered: n=960 nnz=15844 setup=0.218 ms
+  warmup: converged, 227 iterations, rel=9.945e-09
+  repeat 0: 5.114 ms, 228 iterations, rel=6.837e-09, converged [OK]
+  repeat 1: 5.120 ms, 227 iterations, rel=8.765e-09, converged [OK]
+  repeat 2: 5.112 ms, 227 iterations, rel=8.770e-09, converged [OK]
+  repeat 3: 5.110 ms, 227 iterations, rel=9.572e-09, converged [OK]
+  repeat 4: 5.118 ms, 227 iterations, rel=8.817e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/nos3-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+nos3: bandwidth 43 -> 79; RCM 0.715 ms
+nos3 / original: n=960 nnz=15844 setup=0.257 ms
+  warmup: converged, 227 iterations, rel=9.290e-09
+  repeat 0: 4.932 ms, 227 iterations, rel=9.681e-09, converged [OK]
+  repeat 1: 4.926 ms, 227 iterations, rel=8.941e-09, converged [OK]
+  repeat 2: 4.929 ms, 228 iterations, rel=6.823e-09, converged [OK]
+  repeat 3: 4.932 ms, 228 iterations, rel=6.850e-09, converged [OK]
+  repeat 4: 4.929 ms, 228 iterations, rel=6.823e-09, converged [OK]
+nos3 / reordered: n=960 nnz=15844 setup=0.212 ms
+  warmup: converged, 227 iterations, rel=9.840e-09
+  repeat 0: 4.999 ms, 228 iterations, rel=6.909e-09, converged [OK]
+  repeat 1: 4.995 ms, 227 iterations, rel=9.697e-09, converged [OK]
+  repeat 2: 5.000 ms, 228 iterations, rel=6.798e-09, converged [OK]
+  repeat 3: 4.992 ms, 227 iterations, rel=9.885e-09, converged [OK]
+  repeat 4: 5.014 ms, 227 iterations, rel=8.745e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/nos3-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+nos3: bandwidth 43 -> 79; RCM 0.720 ms
+nos3 / original: n=960 nnz=15844 setup=0.262 ms
+  warmup: converged, 227 iterations, rel=9.315e-09
+  repeat 0: 4.956 ms, 227 iterations, rel=9.393e-09, converged [OK]
+  repeat 1: 4.961 ms, 228 iterations, rel=6.869e-09, converged [OK]
+  repeat 2: 4.959 ms, 228 iterations, rel=6.802e-09, converged [OK]
+  repeat 3: 4.954 ms, 227 iterations, rel=9.358e-09, converged [OK]
+  repeat 4: 4.950 ms, 227 iterations, rel=9.157e-09, converged [OK]
+nos3 / reordered: n=960 nnz=15844 setup=0.219 ms
+  warmup: converged, 228 iterations, rel=6.858e-09
+  repeat 0: 5.009 ms, 227 iterations, rel=9.182e-09, converged [OK]
+  repeat 1: 5.016 ms, 228 iterations, rel=6.783e-09, converged [OK]
+  repeat 2: 5.009 ms, 227 iterations, rel=9.701e-09, converged [OK]
+  repeat 3: 5.024 ms, 227 iterations, rel=9.404e-09, converged [OK]
+  repeat 4: 5.032 ms, 228 iterations, rel=6.899e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/nos3-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+nos3: bandwidth 43 -> 79; RCM 0.715 ms
+nos3 / original: n=960 nnz=15844 setup=0.260 ms
+  warmup: converged, 227 iterations, rel=9.476e-09
+  repeat 0: 4.941 ms, 227 iterations, rel=9.426e-09, converged [OK]
+  repeat 1: 4.926 ms, 227 iterations, rel=9.613e-09, converged [OK]
+  repeat 2: 4.930 ms, 227 iterations, rel=8.752e-09, converged [OK]
+  repeat 3: 4.920 ms, 227 iterations, rel=9.261e-09, converged [OK]
+  repeat 4: 4.928 ms, 227 iterations, rel=9.045e-09, converged [OK]
+nos3 / reordered: n=960 nnz=15844 setup=0.227 ms
+  warmup: converged, 227 iterations, rel=9.967e-09
+  repeat 0: 4.971 ms, 227 iterations, rel=9.891e-09, converged [OK]
+  repeat 1: 4.986 ms, 228 iterations, rel=6.897e-09, converged [OK]
+  repeat 2: 4.972 ms, 227 iterations, rel=9.247e-09, converged [OK]
+  repeat 3: 4.974 ms, 227 iterations, rel=9.512e-09, converged [OK]
+  repeat 4: 4.973 ms, 227 iterations, rel=9.581e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/nos3-subgroup-32.csv: 10 certified rows
+===== COMPLETE: nos3 =====
+Mon Nov 30 13:29:50 CST 2026
+
+========================================
+FINAL SWEEP: s1rmq4m1
+========================================
+Mon Nov 30 13:29:50 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+s1rmq4m1 / jacobi_pcg / rhs=ones (5489 rows, 281111 nonzeros)
+RCM bandwidth: 191 -> 359; preprocessing: 12.0538 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s1rmq4m1.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s1rmq4m1.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmq4m1: bandwidth 191 -> 359; RCM 10.189 ms
+s1rmq4m1 / original: n=5489 nnz=281111 setup=0.972 ms
+  warmup: converged, 816 iterations, rel=8.571e-09
+  repeat 0: 25.028 ms, 817 iterations, rel=8.535e-09, converged [OK]
+  repeat 1: 25.030 ms, 816 iterations, rel=9.224e-09, converged [OK]
+  repeat 2: 25.011 ms, 816 iterations, rel=9.083e-09, converged [OK]
+  repeat 3: 25.030 ms, 817 iterations, rel=8.051e-09, converged [OK]
+  repeat 4: 20.913 ms, 816 iterations, rel=9.088e-09, converged [OK]
+s1rmq4m1 / reordered: n=5489 nnz=281111 setup=0.841 ms
+  warmup: converged, 817 iterations, rel=7.972e-09
+  repeat 0: 15.639 ms, 816 iterations, rel=9.197e-09, converged [OK]
+  repeat 1: 15.661 ms, 816 iterations, rel=9.188e-09, converged [OK]
+  repeat 2: 15.676 ms, 816 iterations, rel=8.416e-09, converged [OK]
+  repeat 3: 15.648 ms, 816 iterations, rel=8.684e-09, converged [OK]
+  repeat 4: 15.668 ms, 816 iterations, rel=8.596e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmq4m1-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmq4m1: bandwidth 191 -> 359; RCM 10.358 ms
+s1rmq4m1 / original: n=5489 nnz=281111 setup=0.909 ms
+  warmup: converged, 816 iterations, rel=8.376e-09
+  repeat 0: 17.824 ms, 816 iterations, rel=9.488e-09, converged [OK]
+  repeat 1: 17.815 ms, 816 iterations, rel=8.805e-09, converged [OK]
+  repeat 2: 17.814 ms, 816 iterations, rel=8.750e-09, converged [OK]
+  repeat 3: 17.819 ms, 816 iterations, rel=8.614e-09, converged [OK]
+  repeat 4: 17.800 ms, 815 iterations, rel=9.948e-09, converged [OK]
+s1rmq4m1 / reordered: n=5489 nnz=281111 setup=0.835 ms
+  warmup: converged, 816 iterations, rel=8.797e-09
+  repeat 0: 17.732 ms, 816 iterations, rel=8.653e-09, converged [OK]
+  repeat 1: 17.721 ms, 816 iterations, rel=8.326e-09, converged [OK]
+  repeat 2: 17.718 ms, 816 iterations, rel=8.761e-09, converged [OK]
+  repeat 3: 17.736 ms, 816 iterations, rel=8.861e-09, converged [OK]
+  repeat 4: 17.740 ms, 816 iterations, rel=8.628e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmq4m1-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmq4m1: bandwidth 191 -> 359; RCM 10.198 ms
+s1rmq4m1 / original: n=5489 nnz=281111 setup=0.910 ms
+  warmup: converged, 816 iterations, rel=9.384e-09
+  repeat 0: 14.519 ms, 815 iterations, rel=9.972e-09, converged [OK]
+  repeat 1: 14.524 ms, 815 iterations, rel=9.760e-09, converged [OK]
+  repeat 2: 14.506 ms, 816 iterations, rel=9.079e-09, converged [OK]
+  repeat 3: 14.507 ms, 816 iterations, rel=8.665e-09, converged [OK]
+  repeat 4: 14.511 ms, 816 iterations, rel=9.600e-09, converged [OK]
+s1rmq4m1 / reordered: n=5489 nnz=281111 setup=0.830 ms
+  warmup: converged, 816 iterations, rel=8.431e-09
+  repeat 0: 14.766 ms, 816 iterations, rel=8.662e-09, converged [OK]
+  repeat 1: 14.753 ms, 816 iterations, rel=8.197e-09, converged [OK]
+  repeat 2: 14.747 ms, 816 iterations, rel=9.135e-09, converged [OK]
+  repeat 3: 14.758 ms, 816 iterations, rel=8.175e-09, converged [OK]
+  repeat 4: 14.759 ms, 816 iterations, rel=9.102e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmq4m1-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmq4m1: bandwidth 191 -> 359; RCM 10.287 ms
+s1rmq4m1 / original: n=5489 nnz=281111 setup=0.924 ms
+  warmup: converged, 816 iterations, rel=8.559e-09
+  repeat 0: 13.394 ms, 816 iterations, rel=8.439e-09, converged [OK]
+  repeat 1: 13.407 ms, 816 iterations, rel=8.154e-09, converged [OK]
+  repeat 2: 13.401 ms, 817 iterations, rel=8.380e-09, converged [OK]
+  repeat 3: 13.401 ms, 816 iterations, rel=8.911e-09, converged [OK]
+  repeat 4: 13.394 ms, 816 iterations, rel=8.601e-09, converged [OK]
+s1rmq4m1 / reordered: n=5489 nnz=281111 setup=0.861 ms
+  warmup: converged, 816 iterations, rel=8.980e-09
+  repeat 0: 13.433 ms, 816 iterations, rel=8.663e-09, converged [OK]
+  repeat 1: 13.416 ms, 816 iterations, rel=9.103e-09, converged [OK]
+  repeat 2: 13.420 ms, 815 iterations, rel=9.688e-09, converged [OK]
+  repeat 3: 13.432 ms, 816 iterations, rel=8.993e-09, converged [OK]
+  repeat 4: 13.432 ms, 816 iterations, rel=8.836e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmq4m1-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmq4m1: bandwidth 191 -> 359; RCM 10.194 ms
+s1rmq4m1 / original: n=5489 nnz=281111 setup=0.940 ms
+  warmup: converged, 816 iterations, rel=9.749e-09
+  repeat 0: 13.746 ms, 816 iterations, rel=9.093e-09, converged [OK]
+  repeat 1: 13.750 ms, 816 iterations, rel=8.710e-09, converged [OK]
+  repeat 2: 13.742 ms, 817 iterations, rel=8.234e-09, converged [OK]
+  repeat 3: 13.747 ms, 816 iterations, rel=8.622e-09, converged [OK]
+  repeat 4: 13.748 ms, 816 iterations, rel=8.811e-09, converged [OK]
+s1rmq4m1 / reordered: n=5489 nnz=281111 setup=0.903 ms
+  warmup: converged, 816 iterations, rel=9.017e-09
+  repeat 0: 13.841 ms, 816 iterations, rel=9.132e-09, converged [OK]
+  repeat 1: 13.834 ms, 815 iterations, rel=9.982e-09, converged [OK]
+  repeat 2: 13.859 ms, 816 iterations, rel=8.802e-09, converged [OK]
+  repeat 3: 13.831 ms, 816 iterations, rel=9.804e-09, converged [OK]
+  repeat 4: 13.838 ms, 816 iterations, rel=8.585e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmq4m1-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmq4m1: bandwidth 191 -> 359; RCM 10.178 ms
+s1rmq4m1 / original: n=5489 nnz=281111 setup=0.918 ms
+  warmup: converged, 816 iterations, rel=9.045e-09
+  repeat 0: 14.031 ms, 815 iterations, rel=9.887e-09, converged [OK]
+  repeat 1: 14.061 ms, 816 iterations, rel=9.325e-09, converged [OK]
+  repeat 2: 14.062 ms, 816 iterations, rel=9.396e-09, converged [OK]
+  repeat 3: 14.052 ms, 816 iterations, rel=8.682e-09, converged [OK]
+  repeat 4: 14.060 ms, 816 iterations, rel=9.177e-09, converged [OK]
+s1rmq4m1 / reordered: n=5489 nnz=281111 setup=0.874 ms
+  warmup: converged, 816 iterations, rel=8.714e-09
+  repeat 0: 14.022 ms, 816 iterations, rel=9.634e-09, converged [OK]
+  repeat 1: 14.018 ms, 816 iterations, rel=9.681e-09, converged [OK]
+  repeat 2: 14.039 ms, 816 iterations, rel=8.658e-09, converged [OK]
+  repeat 3: 14.018 ms, 816 iterations, rel=8.704e-09, converged [OK]
+  repeat 4: 14.028 ms, 816 iterations, rel=9.221e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmq4m1-subgroup-32.csv: 10 certified rows
+===== COMPLETE: s1rmq4m1 =====
+Mon Nov 30 13:30:03 CST 2026
+
+========================================
+FINAL SWEEP: s1rmt3m1
+========================================
+Mon Nov 30 13:30:03 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+s1rmt3m1 / jacobi_pcg / rhs=ones (5489 rows, 219521 nonzeros)
+RCM bandwidth: 191 -> 186; preprocessing: 9.69343 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s1rmt3m1.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s1rmt3m1.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmt3m1: bandwidth 191 -> 186; RCM 8.893 ms
+s1rmt3m1 / original: n=5489 nnz=219521 setup=0.839 ms
+  warmup: converged, 926 iterations, rel=9.058e-09
+  repeat 0: 22.765 ms, 926 iterations, rel=9.670e-09, converged [OK]
+  repeat 1: 22.764 ms, 925 iterations, rel=9.743e-09, converged [OK]
+  repeat 2: 22.751 ms, 925 iterations, rel=9.001e-09, converged [OK]
+  repeat 3: 20.278 ms, 926 iterations, rel=9.897e-09, converged [OK]
+  repeat 4: 19.823 ms, 925 iterations, rel=9.169e-09, converged [OK]
+s1rmt3m1 / reordered: n=5489 nnz=219521 setup=0.804 ms
+  warmup: converged, 926 iterations, rel=9.546e-09
+  repeat 0: 19.903 ms, 926 iterations, rel=9.691e-09, converged [OK]
+  repeat 1: 19.899 ms, 925 iterations, rel=9.607e-09, converged [OK]
+  repeat 2: 19.889 ms, 926 iterations, rel=9.793e-09, converged [OK]
+  repeat 3: 19.883 ms, 925 iterations, rel=9.075e-09, converged [OK]
+  repeat 4: 19.921 ms, 926 iterations, rel=9.775e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmt3m1-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmt3m1: bandwidth 191 -> 186; RCM 8.629 ms
+s1rmt3m1 / original: n=5489 nnz=219521 setup=0.838 ms
+  warmup: converged, 926 iterations, rel=8.842e-09
+  repeat 0: 19.272 ms, 925 iterations, rel=9.590e-09, converged [OK]
+  repeat 1: 19.246 ms, 925 iterations, rel=9.415e-09, converged [OK]
+  repeat 2: 19.254 ms, 925 iterations, rel=9.859e-09, converged [OK]
+  repeat 3: 19.291 ms, 926 iterations, rel=8.898e-09, converged [OK]
+  repeat 4: 19.310 ms, 925 iterations, rel=9.472e-09, converged [OK]
+s1rmt3m1 / reordered: n=5489 nnz=219521 setup=0.753 ms
+  warmup: converged, 925 iterations, rel=9.960e-09
+  repeat 0: 19.559 ms, 926 iterations, rel=9.582e-09, converged [OK]
+  repeat 1: 19.543 ms, 926 iterations, rel=8.690e-09, converged [OK]
+  repeat 2: 19.563 ms, 926 iterations, rel=9.582e-09, converged [OK]
+  repeat 3: 19.556 ms, 925 iterations, rel=9.720e-09, converged [OK]
+  repeat 4: 19.576 ms, 925 iterations, rel=9.751e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmt3m1-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmt3m1: bandwidth 191 -> 186; RCM 8.647 ms
+s1rmt3m1 / original: n=5489 nnz=219521 setup=0.830 ms
+  warmup: converged, 926 iterations, rel=6.516e-09
+  repeat 0: 16.173 ms, 925 iterations, rel=9.594e-09, converged [OK]
+  repeat 1: 16.177 ms, 925 iterations, rel=9.148e-09, converged [OK]
+  repeat 2: 16.181 ms, 925 iterations, rel=9.711e-09, converged [OK]
+  repeat 3: 16.157 ms, 926 iterations, rel=9.120e-09, converged [OK]
+  repeat 4: 16.186 ms, 925 iterations, rel=9.387e-09, converged [OK]
+s1rmt3m1 / reordered: n=5489 nnz=219521 setup=0.716 ms
+  warmup: converged, 925 iterations, rel=8.820e-09
+  repeat 0: 16.226 ms, 926 iterations, rel=8.421e-09, converged [OK]
+  repeat 1: 16.240 ms, 926 iterations, rel=9.044e-09, converged [OK]
+  repeat 2: 16.197 ms, 925 iterations, rel=9.124e-09, converged [OK]
+  repeat 3: 16.228 ms, 926 iterations, rel=9.882e-09, converged [OK]
+  repeat 4: 16.240 ms, 926 iterations, rel=8.711e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmt3m1-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmt3m1: bandwidth 191 -> 186; RCM 8.767 ms
+s1rmt3m1 / original: n=5489 nnz=219521 setup=0.809 ms
+  warmup: converged, 925 iterations, rel=9.692e-09
+  repeat 0: 14.990 ms, 925 iterations, rel=9.202e-09, converged [OK]
+  repeat 1: 14.982 ms, 925 iterations, rel=9.714e-09, converged [OK]
+  repeat 2: 14.985 ms, 926 iterations, rel=9.917e-09, converged [OK]
+  repeat 3: 14.973 ms, 925 iterations, rel=9.488e-09, converged [OK]
+  repeat 4: 14.968 ms, 925 iterations, rel=9.751e-09, converged [OK]
+s1rmt3m1 / reordered: n=5489 nnz=219521 setup=0.733 ms
+  warmup: converged, 927 iterations, rel=8.359e-09
+  repeat 0: 14.990 ms, 926 iterations, rel=8.856e-09, converged [OK]
+  repeat 1: 14.987 ms, 925 iterations, rel=9.193e-09, converged [OK]
+  repeat 2: 14.981 ms, 926 iterations, rel=9.721e-09, converged [OK]
+  repeat 3: 14.992 ms, 926 iterations, rel=8.434e-09, converged [OK]
+  repeat 4: 14.967 ms, 926 iterations, rel=8.287e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmt3m1-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmt3m1: bandwidth 191 -> 186; RCM 8.733 ms
+s1rmt3m1 / original: n=5489 nnz=219521 setup=0.787 ms
+  warmup: converged, 925 iterations, rel=9.828e-09
+  repeat 0: 14.966 ms, 925 iterations, rel=9.515e-09, converged [OK]
+  repeat 1: 14.940 ms, 926 iterations, rel=8.849e-09, converged [OK]
+  repeat 2: 14.962 ms, 925 iterations, rel=9.261e-09, converged [OK]
+  repeat 3: 14.945 ms, 926 iterations, rel=9.635e-09, converged [OK]
+  repeat 4: 14.930 ms, 925 iterations, rel=9.729e-09, converged [OK]
+s1rmt3m1 / reordered: n=5489 nnz=219521 setup=0.713 ms
+  warmup: converged, 925 iterations, rel=8.886e-09
+  repeat 0: 15.018 ms, 926 iterations, rel=9.106e-09, converged [OK]
+  repeat 1: 14.995 ms, 925 iterations, rel=9.580e-09, converged [OK]
+  repeat 2: 15.003 ms, 926 iterations, rel=8.989e-09, converged [OK]
+  repeat 3: 15.018 ms, 926 iterations, rel=9.925e-09, converged [OK]
+  repeat 4: 14.999 ms, 925 iterations, rel=9.345e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmt3m1-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s1rmt3m1: bandwidth 191 -> 186; RCM 8.680 ms
+s1rmt3m1 / original: n=5489 nnz=219521 setup=0.777 ms
+  warmup: converged, 926 iterations, rel=9.347e-09
+  repeat 0: 15.650 ms, 926 iterations, rel=9.634e-09, converged [OK]
+  repeat 1: 15.637 ms, 926 iterations, rel=9.773e-09, converged [OK]
+  repeat 2: 15.663 ms, 926 iterations, rel=8.393e-09, converged [OK]
+  repeat 3: 15.648 ms, 925 iterations, rel=9.528e-09, converged [OK]
+  repeat 4: 15.660 ms, 926 iterations, rel=9.670e-09, converged [OK]
+s1rmt3m1 / reordered: n=5489 nnz=219521 setup=0.709 ms
+  warmup: converged, 925 iterations, rel=8.932e-09
+  repeat 0: 15.605 ms, 926 iterations, rel=8.720e-09, converged [OK]
+  repeat 1: 15.645 ms, 925 iterations, rel=9.648e-09, converged [OK]
+  repeat 2: 15.634 ms, 926 iterations, rel=9.643e-09, converged [OK]
+  repeat 3: 15.611 ms, 925 iterations, rel=9.275e-09, converged [OK]
+  repeat 4: 15.637 ms, 925 iterations, rel=9.997e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s1rmt3m1-subgroup-32.csv: 10 certified rows
+===== COMPLETE: s1rmt3m1 =====
+Mon Nov 30 13:30:15 CST 2026
+
+========================================
+FINAL SWEEP: s2rmq4m1
+========================================
+Mon Nov 30 13:30:15 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+s2rmq4m1 / jacobi_pcg / rhs=ones (5489 rows, 281111 nonzeros)
+RCM bandwidth: 191 -> 359; preprocessing: 11.9498 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s2rmq4m1.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s2rmq4m1.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmq4m1: bandwidth 191 -> 359; RCM 9.921 ms
+s2rmq4m1 / original: n=5489 nnz=281111 setup=0.968 ms
+  warmup: converged, 1754 iterations, rel=6.838e-09
+  repeat 0: 53.598 ms, 1754 iterations, rel=6.960e-09, converged [OK]
+  repeat 1: 49.083 ms, 1753 iterations, rel=7.357e-09, converged [OK]
+  repeat 2: 30.142 ms, 1754 iterations, rel=6.944e-09, converged [OK]
+  repeat 3: 30.134 ms, 1754 iterations, rel=6.996e-09, converged [OK]
+  repeat 4: 30.159 ms, 1754 iterations, rel=7.057e-09, converged [OK]
+s2rmq4m1 / reordered: n=5489 nnz=281111 setup=0.856 ms
+  warmup: converged, 1754 iterations, rel=7.000e-09
+  repeat 0: 30.051 ms, 1754 iterations, rel=6.970e-09, converged [OK]
+  repeat 1: 30.082 ms, 1753 iterations, rel=7.261e-09, converged [OK]
+  repeat 2: 30.088 ms, 1753 iterations, rel=7.252e-09, converged [OK]
+  repeat 3: 30.076 ms, 1753 iterations, rel=7.271e-09, converged [OK]
+  repeat 4: 30.093 ms, 1754 iterations, rel=6.965e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmq4m1-warp.csv: 10 certified rows
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmq4m1: bandwidth 191 -> 359; RCM 9.936 ms
+s2rmq4m1 / original: n=5489 nnz=281111 setup=0.924 ms
+  warmup: converged, 1753 iterations, rel=7.023e-09
+  repeat 0: 39.025 ms, 1754 iterations, rel=7.000e-09, converged [OK]
+  repeat 1: 39.047 ms, 1754 iterations, rel=7.008e-09, converged [OK]
+  repeat 2: 39.042 ms, 1753 iterations, rel=7.285e-09, converged [OK]
+  repeat 3: 39.033 ms, 1754 iterations, rel=6.971e-09, converged [OK]
+  repeat 4: 39.036 ms, 1753 iterations, rel=7.157e-09, converged [OK]
+s2rmq4m1 / reordered: n=5489 nnz=281111 setup=0.848 ms
+  warmup: converged, 1754 iterations, rel=7.039e-09
+  repeat 0: 38.832 ms, 1754 iterations, rel=6.986e-09, converged [OK]
+  repeat 1: 38.864 ms, 1754 iterations, rel=7.038e-09, converged [OK]
+  repeat 2: 38.844 ms, 1754 iterations, rel=6.886e-09, converged [OK]
+  repeat 3: 38.855 ms, 1754 iterations, rel=7.033e-09, converged [OK]
+  repeat 4: 38.853 ms, 1754 iterations, rel=6.919e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmq4m1-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmq4m1: bandwidth 191 -> 359; RCM 10.292 ms
+s2rmq4m1 / original: n=5489 nnz=281111 setup=0.940 ms
+  warmup: converged, 1754 iterations, rel=6.955e-09
+  repeat 0: 31.943 ms, 1754 iterations, rel=7.062e-09, converged [OK]
+  repeat 1: 31.959 ms, 1754 iterations, rel=6.924e-09, converged [OK]
+  repeat 2: 31.964 ms, 1753 iterations, rel=7.153e-09, converged [OK]
+  repeat 3: 31.964 ms, 1753 iterations, rel=7.283e-09, converged [OK]
+  repeat 4: 31.938 ms, 1754 iterations, rel=7.033e-09, converged [OK]
+s2rmq4m1 / reordered: n=5489 nnz=281111 setup=0.880 ms
+  warmup: converged, 1754 iterations, rel=6.972e-09
+  repeat 0: 32.256 ms, 1753 iterations, rel=7.182e-09, converged [OK]
+  repeat 1: 32.276 ms, 1753 iterations, rel=7.398e-09, converged [OK]
+  repeat 2: 32.243 ms, 1754 iterations, rel=7.010e-09, converged [OK]
+  repeat 3: 32.261 ms, 1754 iterations, rel=6.986e-09, converged [OK]
+  repeat 4: 32.252 ms, 1753 iterations, rel=7.242e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmq4m1-subgroup-4.csv: 10 certified rows
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmq4m1: bandwidth 191 -> 359; RCM 10.368 ms
+s2rmq4m1 / original: n=5489 nnz=281111 setup=0.938 ms
+  warmup: converged, 1753 iterations, rel=7.310e-09
+  repeat 0: 29.366 ms, 1754 iterations, rel=6.993e-09, converged [OK]
+  repeat 1: 29.377 ms, 1754 iterations, rel=6.976e-09, converged [OK]
+  repeat 2: 29.392 ms, 1754 iterations, rel=6.915e-09, converged [OK]
+  repeat 3: 29.354 ms, 1754 iterations, rel=7.138e-09, converged [OK]
+  repeat 4: 29.372 ms, 1754 iterations, rel=6.890e-09, converged [OK]
+s2rmq4m1 / reordered: n=5489 nnz=281111 setup=0.882 ms
+  warmup: converged, 1754 iterations, rel=6.937e-09
+  repeat 0: 29.387 ms, 1753 iterations, rel=7.226e-09, converged [OK]
+  repeat 1: 29.389 ms, 1754 iterations, rel=7.023e-09, converged [OK]
+  repeat 2: 29.399 ms, 1754 iterations, rel=6.982e-09, converged [OK]
+  repeat 3: 29.405 ms, 1754 iterations, rel=6.955e-09, converged [OK]
+  repeat 4: 29.416 ms, 1754 iterations, rel=6.985e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmq4m1-subgroup-8.csv: 10 certified rows
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmq4m1: bandwidth 191 -> 359; RCM 10.276 ms
+s2rmq4m1 / original: n=5489 nnz=281111 setup=0.974 ms
+  warmup: converged, 1754 iterations, rel=7.011e-09
+  repeat 0: 29.887 ms, 1753 iterations, rel=7.021e-09, converged [OK]
+  repeat 1: 29.892 ms, 1753 iterations, rel=7.204e-09, converged [OK]
+  repeat 2: 29.902 ms, 1754 iterations, rel=6.957e-09, converged [OK]
+  repeat 3: 29.921 ms, 1754 iterations, rel=7.019e-09, converged [OK]
+  repeat 4: 29.948 ms, 1754 iterations, rel=6.965e-09, converged [OK]
+s2rmq4m1 / reordered: n=5489 nnz=281111 setup=0.886 ms
+  warmup: converged, 1754 iterations, rel=6.944e-09
+  repeat 0: 29.979 ms, 1754 iterations, rel=6.912e-09, converged [OK]
+  repeat 1: 29.956 ms, 1753 iterations, rel=7.312e-09, converged [OK]
+  repeat 2: 29.993 ms, 1754 iterations, rel=6.958e-09, converged [OK]
+  repeat 3: 29.981 ms, 1754 iterations, rel=6.974e-09, converged [OK]
+  repeat 4: 29.994 ms, 1754 iterations, rel=7.101e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmq4m1-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmq4m1: bandwidth 191 -> 359; RCM 9.868 ms
+s2rmq4m1 / original: n=5489 nnz=281111 setup=0.913 ms
+  warmup: converged, 1754 iterations, rel=6.841e-09
+  repeat 0: 31.017 ms, 1753 iterations, rel=7.352e-09, converged [OK]
+  repeat 1: 31.046 ms, 1754 iterations, rel=6.976e-09, converged [OK]
+  repeat 2: 31.051 ms, 1753 iterations, rel=7.231e-09, converged [OK]
+  repeat 3: 31.041 ms, 1753 iterations, rel=7.318e-09, converged [OK]
+  repeat 4: 31.069 ms, 1754 iterations, rel=7.042e-09, converged [OK]
+s2rmq4m1 / reordered: n=5489 nnz=281111 setup=0.833 ms
+  warmup: converged, 1754 iterations, rel=6.875e-09
+  repeat 0: 30.754 ms, 1753 iterations, rel=7.328e-09, converged [OK]
+  repeat 1: 30.765 ms, 1753 iterations, rel=7.209e-09, converged [OK]
+  repeat 2: 30.781 ms, 1753 iterations, rel=7.189e-09, converged [OK]
+  repeat 3: 30.819 ms, 1754 iterations, rel=6.864e-09, converged [OK]
+  repeat 4: 30.780 ms, 1754 iterations, rel=7.013e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmq4m1-subgroup-32.csv: 10 certified rows
+===== COMPLETE: s2rmq4m1 =====
+Mon Nov 30 13:30:39 CST 2026
+
+========================================
+FINAL SWEEP: s2rmt3m1
+========================================
+Mon Nov 30 13:30:39 CST 2026
+--- CPU ---
+Compiler: 11.2.0; OpenMP: 201511; available processors: 128
+s2rmt3m1 / jacobi_pcg / rhs=ones (5489 rows, 219521 nonzeros)
+RCM bandwidth: 191 -> 186; preprocessing: 9.61777 ms
+All checks passed; wrote /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s2rmt3m1.csv
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/cpu/s2rmt3m1.csv: 70 certified rows
+--- GPU WARP ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmt3m1: bandwidth 191 -> 186; RCM 8.874 ms
+s2rmt3m1 / original: n=5489 nnz=219521 setup=0.824 ms
+  warmup: converged, 2482 iterations, rel=9.999e-09
+  repeat 0: 58.480 ms, 2482 iterations, rel=6.913e-09, converged [OK]
+  repeat 1: 57.865 ms, 2481 iterations, rel=9.944e-09, converged [OK]
+  repeat 2: 57.870 ms, 2482 iterations, rel=6.863e-09, converged [OK]
+  repeat 3: 55.062 ms, 2481 iterations, rel=7.450e-09, converged [OK]
+  repeat 4: 41.626 ms, 2481 iterations, rel=7.447e-09, converged [OK]
+s2rmt3m1 / reordered: n=5489 nnz=219521 setup=0.731 ms
+  warmup: converged, 2479 iterations, rel=9.902e-09
+  repeat 0: 41.610 ms, 2482 iterations, rel=9.962e-09, converged [OK]
+  repeat 1: 41.603 ms, 2480 iterations, rel=7.503e-09, converged [OK]
+  repeat 2: 41.660 ms, 2482 iterations, rel=9.671e-09, converged [OK]
+  repeat 3: 41.609 ms, 2480 iterations, rel=1.002e-08, numerical_failure [FAIL]
+  repeat 4: 41.631 ms, 2480 iterations, rel=7.338e-09, converged [OK]
+FAIL: /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmt3m1-warp.csv: failed residual/status/timing at row 10
+--- GPU SUBGROUP lanes=2 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmt3m1: bandwidth 191 -> 186; RCM 8.804 ms
+s2rmt3m1 / original: n=5489 nnz=219521 setup=0.800 ms
+  warmup: converged, 2480 iterations, rel=7.146e-09
+  repeat 0: 51.826 ms, 2480 iterations, rel=7.376e-09, converged [OK]
+  repeat 1: 51.801 ms, 2478 iterations, rel=7.477e-09, converged [OK]
+  repeat 2: 51.828 ms, 2479 iterations, rel=7.413e-09, converged [OK]
+  repeat 3: 51.812 ms, 2480 iterations, rel=7.516e-09, converged [OK]
+  repeat 4: 52.763 ms, 2480 iterations, rel=7.565e-09, converged [OK]
+s2rmt3m1 / reordered: n=5489 nnz=219521 setup=0.780 ms
+  warmup: converged, 2481 iterations, rel=7.216e-09
+  repeat 0: 52.911 ms, 2480 iterations, rel=7.330e-09, converged [OK]
+  repeat 1: 52.946 ms, 2480 iterations, rel=9.731e-09, converged [OK]
+  repeat 2: 52.961 ms, 2481 iterations, rel=9.951e-09, converged [OK]
+  repeat 3: 52.964 ms, 2481 iterations, rel=7.291e-09, converged [OK]
+  repeat 4: 52.936 ms, 2480 iterations, rel=9.885e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmt3m1-subgroup-2.csv: 10 certified rows
+--- GPU SUBGROUP lanes=4 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmt3m1: bandwidth 191 -> 186; RCM 8.875 ms
+s2rmt3m1 / original: n=5489 nnz=219521 setup=0.813 ms
+  warmup: converged, 2481 iterations, rel=7.572e-09
+  repeat 0: 43.229 ms, 2480 iterations, rel=1.000e-08, numerical_failure [FAIL]
+  repeat 1: 43.282 ms, 2480 iterations, rel=7.242e-09, converged [OK]
+  repeat 2: 43.279 ms, 2481 iterations, rel=7.293e-09, converged [OK]
+  repeat 3: 43.277 ms, 2480 iterations, rel=1.005e-08, numerical_failure [FAIL]
+  repeat 4: 43.287 ms, 2481 iterations, rel=7.509e-09, converged [OK]
+s2rmt3m1 / reordered: n=5489 nnz=219521 setup=0.790 ms
+  warmup: converged, 2480 iterations, rel=9.940e-09
+  repeat 0: 43.463 ms, 2481 iterations, rel=7.426e-09, converged [OK]
+  repeat 1: 43.484 ms, 2480 iterations, rel=9.943e-09, converged [OK]
+  repeat 2: 43.451 ms, 2481 iterations, rel=7.407e-09, converged [OK]
+  repeat 3: 43.463 ms, 2480 iterations, rel=7.416e-09, converged [OK]
+  repeat 4: 43.464 ms, 2481 iterations, rel=9.766e-09, converged [OK]
+FAIL: /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmt3m1-subgroup-4.csv: failed residual/status/timing at row 2
+--- GPU SUBGROUP lanes=8 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmt3m1: bandwidth 191 -> 186; RCM 8.761 ms
+s2rmt3m1 / original: n=5489 nnz=219521 setup=0.802 ms
+  warmup: converged, 2479 iterations, rel=7.359e-09
+  repeat 0: 40.260 ms, 2481 iterations, rel=7.480e-09, converged [OK]
+  repeat 1: 40.220 ms, 2479 iterations, rel=7.460e-09, converged [OK]
+  repeat 2: 40.259 ms, 2481 iterations, rel=7.219e-09, converged [OK]
+  repeat 3: 40.254 ms, 2481 iterations, rel=7.059e-09, converged [OK]
+  repeat 4: 40.267 ms, 2481 iterations, rel=7.370e-09, converged [OK]
+s2rmt3m1 / reordered: n=5489 nnz=219521 setup=0.715 ms
+  warmup: converged, 2481 iterations, rel=9.834e-09
+  repeat 0: 40.471 ms, 2481 iterations, rel=7.262e-09, converged [OK]
+  repeat 1: 40.461 ms, 2479 iterations, rel=7.829e-09, converged [OK]
+  repeat 2: 40.481 ms, 2481 iterations, rel=1.000e-08, numerical_failure [FAIL]
+  repeat 3: 40.473 ms, 2481 iterations, rel=9.975e-09, converged [OK]
+  repeat 4: 40.452 ms, 2481 iterations, rel=7.267e-09, converged [OK]
+FAIL: /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmt3m1-subgroup-8.csv: failed residual/status/timing at row 9
+--- GPU SUBGROUP lanes=16 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmt3m1: bandwidth 191 -> 186; RCM 8.712 ms
+s2rmt3m1 / original: n=5489 nnz=219521 setup=0.793 ms
+  warmup: converged, 2479 iterations, rel=7.690e-09
+  repeat 0: 40.169 ms, 2481 iterations, rel=7.391e-09, converged [OK]
+  repeat 1: 40.162 ms, 2481 iterations, rel=9.852e-09, converged [OK]
+  repeat 2: 40.123 ms, 2481 iterations, rel=7.391e-09, converged [OK]
+  repeat 3: 40.096 ms, 2481 iterations, rel=7.425e-09, converged [OK]
+  repeat 4: 40.109 ms, 2481 iterations, rel=7.443e-09, converged [OK]
+s2rmt3m1 / reordered: n=5489 nnz=219521 setup=0.744 ms
+  warmup: converged, 2480 iterations, rel=9.729e-09
+  repeat 0: 40.184 ms, 2481 iterations, rel=7.217e-09, converged [OK]
+  repeat 1: 40.153 ms, 2479 iterations, rel=9.949e-09, converged [OK]
+  repeat 2: 40.212 ms, 2480 iterations, rel=7.391e-09, converged [OK]
+  repeat 3: 40.162 ms, 2481 iterations, rel=7.146e-09, converged [OK]
+  repeat 4: 40.140 ms, 2481 iterations, rel=7.219e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmt3m1-subgroup-16.csv: 10 certified rows
+--- GPU SUBGROUP lanes=32 ---
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: ones
+s2rmt3m1: bandwidth 191 -> 186; RCM 8.702 ms
+s2rmt3m1 / original: n=5489 nnz=219521 setup=0.822 ms
+  warmup: converged, 2480 iterations, rel=7.313e-09
+  repeat 0: 42.347 ms, 2483 iterations, rel=7.192e-09, converged [OK]
+  repeat 1: 42.384 ms, 2483 iterations, rel=6.916e-09, converged [OK]
+  repeat 2: 43.138 ms, 2480 iterations, rel=7.761e-09, converged [OK]
+  repeat 3: 42.392 ms, 2481 iterations, rel=9.640e-09, converged [OK]
+  repeat 4: 42.380 ms, 2482 iterations, rel=7.092e-09, converged [OK]
+s2rmt3m1 / reordered: n=5489 nnz=219521 setup=0.709 ms
+  warmup: converged, 2479 iterations, rel=7.611e-09
+  repeat 0: 42.397 ms, 2480 iterations, rel=7.271e-09, converged [OK]
+  repeat 1: 42.371 ms, 2479 iterations, rel=9.994e-09, converged [OK]
+  repeat 2: 43.106 ms, 2481 iterations, rel=7.726e-09, converged [OK]
+  repeat 3: 42.380 ms, 2481 iterations, rel=7.425e-09, converged [OK]
+  repeat 4: 43.134 ms, 2480 iterations, rel=7.756e-09, converged [OK]
+PASS /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/gpu/s2rmt3m1-subgroup-32.csv: 10 certified rows
+===== INCOMPLETE/FAILED: s2rmt3m1 =====
+Mon Nov 30 13:31:06 CST 2026
+
+===== FINAL SWEEP SCRIPT REACHED END =====
+Mon Nov 30 13:31:06 CST 2026

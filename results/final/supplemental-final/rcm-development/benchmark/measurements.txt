@@ -1,0 +1,463 @@
+
+=== bcsstk11.old.txt ===
+Rows: 1473
+NNZ: 34241
+Compute RCM: 1.182993 ms
+Apply RCM: 0.489604 ms
+Total RCM: 1.672597 ms
+Original bandwidth: 650
+Reordered bandwidth: 98
+
+
+=== bcsstk13.old.txt ===
+Rows: 2003
+NNZ: 83883
+Compute RCM: 4.785813 ms
+Apply RCM: 1.761114 ms
+Total RCM: 6.554762 ms
+Original bandwidth: 1250
+Reordered bandwidth: 421
+
+
+=== bcsstk14.old.txt ===
+Rows: 1806
+NNZ: 63454
+Compute RCM: 3.639479 ms
+Apply RCM: 1.292019 ms
+Total RCM: 4.927862 ms
+Original bandwidth: 161
+Reordered bandwidth: 346
+
+
+=== bcsstk15.old.txt ===
+Rows: 3948
+NNZ: 117816
+Compute RCM: 6.027277 ms
+Apply RCM: 2.674248 ms
+Total RCM: 8.701664 ms
+Original bandwidth: 437
+Reordered bandwidth: 556
+
+
+=== bcsstk16.old.txt ===
+Rows: 4884
+NNZ: 290378
+Compute RCM: 9.836656 ms
+Apply RCM: 3.025941 ms
+Total RCM: 12.863340 ms
+Original bandwidth: 140
+Reordered bandwidth: 320
+
+
+=== bcsstk17.old.txt ===
+Rows: 10974
+NNZ: 428650
+Compute RCM: 28.623957 ms
+Apply RCM: 6.022848 ms
+Total RCM: 34.681170 ms
+Original bandwidth: 521
+Reordered bandwidth: 763
+
+
+=== bcsstk18.old.txt ===
+Rows: 11948
+NNZ: 149090
+Compute RCM: 29.480113 ms
+Apply RCM: 3.537728 ms
+Total RCM: 33.017841 ms
+Original bandwidth: 1243
+Reordered bandwidth: 1577
+
+
+=== Flan_1565.old.txt ===
+Rows: 1564794
+NNZ: 117406044
+Compute RCM: 3694.507998 ms
+Apply RCM: 1603.884308 ms
+Total RCM: 5299.448429 ms
+Original bandwidth: 20702
+Reordered bandwidth: 23159
+
+
+=== G3_circuit.old.txt ===
+Rows: 1585478
+NNZ: 7660826
+Compute RCM: 366.755606 ms
+Apply RCM: 261.840019 ms
+Total RCM: 629.619117 ms
+Original bandwidth: 947128
+Reordered bandwidth: 5093
+
+
+=== Geo_1438.old.txt ===
+Rows: 1437960
+NNZ: 63156690
+Compute RCM: 2269.427180 ms
+Apply RCM: 1080.801397 ms
+Total RCM: 3350.849438 ms
+Original bandwidth: 26018
+Reordered bandwidth: 30623
+
+
+=== Hook_1498.old.txt ===
+Rows: 1498023
+NNZ: 60917445
+Compute RCM: 2805.633601 ms
+Apply RCM: 1020.529905 ms
+Total RCM: 3831.897739 ms
+Original bandwidth: 29036
+Reordered bandwidth: 29036
+
+
+=== lap2d_128x128.old.txt ===
+Rows: 16384
+NNZ: 81408
+Compute RCM: 2.584608 ms
+Apply RCM: 1.558692 ms
+Total RCM: 4.145836 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+
+=== lap2d_256x256.old.txt ===
+Rows: 65536
+NNZ: 326656
+Compute RCM: 10.337462 ms
+Apply RCM: 6.427572 ms
+Total RCM: 16.774692 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+
+=== lap2d_512x512.old.txt ===
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 40.750607 ms
+Apply RCM: 26.849919 ms
+Total RCM: 67.564276 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+
+=== lap2d_768x768.old.txt ===
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 93.668989 ms
+Apply RCM: 63.221730 ms
+Total RCM: 156.970199 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+
+=== nos3.old.txt ===
+Rows: 960
+NNZ: 15844
+Compute RCM: 0.450140 ms
+Apply RCM: 0.236266 ms
+Total RCM: 0.679162 ms
+Original bandwidth: 43
+Reordered bandwidth: 79
+
+
+=== s1rmq4m1.old.txt ===
+Rows: 5489
+NNZ: 281111
+Compute RCM: 6.964165 ms
+Apply RCM: 3.203857 ms
+Total RCM: 10.166449 ms
+Original bandwidth: 191
+Reordered bandwidth: 359
+
+
+=== s1rmt3m1.old.txt ===
+Rows: 5489
+NNZ: 219521
+Compute RCM: 5.507344 ms
+Apply RCM: 2.561214 ms
+Total RCM: 8.062407 ms
+Original bandwidth: 191
+Reordered bandwidth: 186
+
+
+=== s2rmq4m1.old.txt ===
+Rows: 5489
+NNZ: 281111
+Compute RCM: 6.964194 ms
+Apply RCM: 3.191965 ms
+Total RCM: 10.152132 ms
+Original bandwidth: 191
+Reordered bandwidth: 359
+
+
+=== s2rmt3m1.old.txt ===
+Rows: 5489
+NNZ: 219521
+Compute RCM: 5.524908 ms
+Apply RCM: 2.556586 ms
+Total RCM: 8.073208 ms
+Original bandwidth: 191
+Reordered bandwidth: 186
+
+
+=== Serena.old.txt ===
+Rows: 1391349
+NNZ: 64531701
+Compute RCM: 3062.512496 ms
+Apply RCM: 1130.662138 ms
+Total RCM: 4194.441055 ms
+Original bandwidth: 81578
+Reordered bandwidth: 96086
+
+
+=== thermal2.old.txt ===
+Rows: 1228045
+NNZ: 8580313
+Compute RCM: 3554.143813 ms
+Apply RCM: 281.061649 ms
+Total RCM: 3835.771642 ms
+Original bandwidth: 1226000
+Reordered bandwidth: 864
+
+
+=== bcsstk11.optimized.txt ===
+Rows: 1473
+NNZ: 34241
+Compute RCM: 0.981643 ms
+Apply RCM: 0.270911 ms
+Total RCM: 1.252554 ms
+Original bandwidth: 650
+Reordered bandwidth: 98
+
+
+=== bcsstk13.optimized.txt ===
+Rows: 2003
+NNZ: 83883
+Compute RCM: 4.200749 ms
+Apply RCM: 1.368453 ms
+Total RCM: 5.569793 ms
+Original bandwidth: 1250
+Reordered bandwidth: 421
+
+
+=== bcsstk14.optimized.txt ===
+Rows: 1806
+NNZ: 63454
+Compute RCM: 3.037764 ms
+Apply RCM: 0.968749 ms
+Total RCM: 4.008205 ms
+Original bandwidth: 161
+Reordered bandwidth: 346
+
+
+=== bcsstk15.optimized.txt ===
+Rows: 3948
+NNZ: 117816
+Compute RCM: 5.095107 ms
+Apply RCM: 2.026535 ms
+Total RCM: 7.121642 ms
+Original bandwidth: 437
+Reordered bandwidth: 556
+
+
+=== bcsstk16.optimized.txt ===
+Rows: 4884
+NNZ: 290378
+Compute RCM: 8.025037 ms
+Apply RCM: 1.867204 ms
+Total RCM: 9.892241 ms
+Original bandwidth: 140
+Reordered bandwidth: 320
+
+
+=== bcsstk17.optimized.txt ===
+Rows: 10974
+NNZ: 428650
+Compute RCM: 13.180818 ms
+Apply RCM: 4.092574 ms
+Total RCM: 17.269055 ms
+Original bandwidth: 521
+Reordered bandwidth: 763
+
+
+=== bcsstk18.optimized.txt ===
+Rows: 11948
+NNZ: 149090
+Compute RCM: 6.122136 ms
+Apply RCM: 2.440897 ms
+Total RCM: 8.565898 ms
+Original bandwidth: 1243
+Reordered bandwidth: 1577
+
+
+=== Bump_2911.optimized.txt ===
+Rows: 2911419
+NNZ: 127729899
+Compute RCM: 2770.850399 ms
+Apply RCM: 387.697312 ms
+Total RCM: 3157.862418 ms
+Original bandwidth: 31343
+Reordered bandwidth: 40295
+
+
+=== Flan_1565.optimized.txt ===
+Rows: 1564794
+NNZ: 117406044
+Compute RCM: 3018.504642 ms
+Apply RCM: 321.709231 ms
+Total RCM: 3339.700404 ms
+Original bandwidth: 20702
+Reordered bandwidth: 23156
+
+
+=== G3_circuit.optimized.txt ===
+Rows: 1585478
+NNZ: 7660826
+Compute RCM: 190.127853 ms
+Apply RCM: 39.478625 ms
+Total RCM: 229.460784 ms
+Original bandwidth: 947128
+Reordered bandwidth: 5093
+
+
+=== Geo_1438.optimized.txt ===
+Rows: 1437960
+NNZ: 63156690
+Compute RCM: 1320.052019 ms
+Apply RCM: 195.045185 ms
+Total RCM: 1515.258087 ms
+Original bandwidth: 26018
+Reordered bandwidth: 29372
+
+
+=== Hook_1498.optimized.txt ===
+Rows: 1498023
+NNZ: 60917445
+Compute RCM: 1714.805960 ms
+Apply RCM: 190.573945 ms
+Total RCM: 1905.312078 ms
+Original bandwidth: 29036
+Reordered bandwidth: 27575
+
+
+=== lap2d_128x128.optimized.txt ===
+Rows: 16384
+NNZ: 81408
+Compute RCM: 2.257010 ms
+Apply RCM: 0.637703 ms
+Total RCM: 2.894804 ms
+Original bandwidth: 128
+Reordered bandwidth: 128
+
+
+=== lap2d_256x256.optimized.txt ===
+Rows: 65536
+NNZ: 326656
+Compute RCM: 9.591955 ms
+Apply RCM: 2.435166 ms
+Total RCM: 12.054743 ms
+Original bandwidth: 256
+Reordered bandwidth: 256
+
+
+=== lap2d_512x512.optimized.txt ===
+Rows: 262144
+NNZ: 1308672
+Compute RCM: 39.119919 ms
+Apply RCM: 3.757312 ms
+Total RCM: 42.820322 ms
+Original bandwidth: 512
+Reordered bandwidth: 512
+
+
+=== lap2d_768x768.optimized.txt ===
+Rows: 589824
+NNZ: 2946048
+Compute RCM: 90.430406 ms
+Apply RCM: 13.237285 ms
+Total RCM: 103.667691 ms
+Original bandwidth: 768
+Reordered bandwidth: 768
+
+
+=== nos3.optimized.txt ===
+Rows: 960
+NNZ: 15844
+Compute RCM: 0.324643 ms
+Apply RCM: 0.104497 ms
+Total RCM: 0.433789 ms
+Original bandwidth: 43
+Reordered bandwidth: 79
+
+
+=== s1rmq4m1.optimized.txt ===
+Rows: 5489
+NNZ: 281111
+Compute RCM: 10.907859 ms
+Apply RCM: 2.200985 ms
+Total RCM: 13.114013 ms
+Original bandwidth: 191
+Reordered bandwidth: 358
+
+
+=== s1rmt3m1.optimized.txt ===
+Rows: 5489
+NNZ: 219521
+Compute RCM: 6.198890 ms
+Apply RCM: 1.614027 ms
+Total RCM: 7.811234 ms
+Original bandwidth: 191
+Reordered bandwidth: 186
+
+
+=== s2rmq4m1.optimized.txt ===
+Rows: 5489
+NNZ: 281111
+Compute RCM: 10.649841 ms
+Apply RCM: 2.204441 ms
+Total RCM: 12.853521 ms
+Original bandwidth: 191
+Reordered bandwidth: 358
+
+
+=== s2rmt3m1.optimized.txt ===
+Rows: 5489
+NNZ: 219521
+Compute RCM: 6.161400 ms
+Apply RCM: 1.618905 ms
+Total RCM: 7.781127 ms
+Original bandwidth: 191
+Reordered bandwidth: 186
+
+
+=== Serena.optimized.txt ===
+Rows: 1391349
+NNZ: 64531701
+Compute RCM: 1816.079853 ms
+Apply RCM: 213.996835 ms
+Total RCM: 2029.748931 ms
+Original bandwidth: 81578
+Reordered bandwidth: 83576
+
+
+=== thermal2.optimized.txt ===
+Rows: 1228045
+NNZ: 8580313
+Compute RCM: 292.287608 ms
+Apply RCM: 42.494217 ms
+Total RCM: 334.754524 ms
+Original bandwidth: 1226000
+Reordered bandwidth: 864
+
+
+=== Bump_2911.old.3632130.txt ===
+Rows: 2911419
+NNZ: 127729899
+Compute RCM: 395730.139325 ms
+Apply RCM: 2045.578778 ms
+Total RCM: 397775.718103 ms
+Original bandwidth: 31343
+Reordered bandwidth: 40295
+real 2428.61
+user 2412.59
+sys 5.11
+

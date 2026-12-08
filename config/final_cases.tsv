@@ -1,0 +1,25 @@
+# matrix	path-relative-to-MATRIX_ROOT	cpu_single(serial|openmp|auto)	cpu_threads	gpu_kernel	gpu_lanes
+# Seeded from Emmas main sweep; each selected backend is held fixed across original/new-RCM.
+# bcsstk12 is deliberately excluded until its duplicate input is repaired.
+bcsstk11	NIST_matrices/bcsstk11.mtx	serial	8	warp	32
+bcsstk13	NIST_matrices/bcsstk13.mtx	serial	8	warp	32
+bcsstk14	NIST_matrices/bcsstk14.mtx	serial	8	subgroup	16
+bcsstk15	NIST_matrices/bcsstk15.mtx	serial	8	subgroup	16
+bcsstk16	NIST_matrices/bcsstk16.mtx	serial	8	subgroup	16
+bcsstk17	NIST_matrices/bcsstk17.mtx	serial	16	subgroup	16
+bcsstk18	NIST_matrices/bcsstk18.mtx	openmp	8	subgroup	8
+lap2d_128x128	generated_symmetric_matrices/lap2d_128x128.mtx	openmp	8	subgroup	4
+lap2d_256x256	generated_symmetric_matrices/lap2d_256x256.mtx	openmp	16	subgroup	2
+lap2d_512x512	generated_symmetric_matrices/lap2d_512x512.mtx	openmp	32	subgroup	2
+lap2d_768x768	generated_symmetric_matrices/lap2d_768x768.mtx	openmp	32	subgroup	2
+nos3	NIST_matrices/nos3.mtx	serial	4	subgroup	32
+s1rmq4m1	NIST_matrices/s1rmq4m1.mtx	serial	8	subgroup	8
+s1rmt3m1	NIST_matrices/s1rmt3m1.mtx	serial	8	subgroup	16
+s2rmq4m1	NIST_matrices/s2rmq4m1.mtx	serial	8	subgroup	8
+s2rmt3m1	NIST_matrices/s2rmt3m1.mtx	serial	8	subgroup	16
+# Replace these five paths/IDs with the node filenames. auto tunes ONLY these new cases (3 repetitions).
+Bump_2911	SuiteSparse/Bump_2911.mtx	auto	auto	auto	auto
+Flan_1565	SuiteSparse/Flan_1565.mtx	auto	auto	auto	auto
+Hook_1498	SuiteSparse/Hook_1498.mtx	auto	auto	auto	auto
+PFlow_742	SuiteSparse/PFlow_742.mtx	auto	auto	auto	auto
+Queen_4147	SuiteSparse/Queen_4147.mtx	auto	auto	auto	auto

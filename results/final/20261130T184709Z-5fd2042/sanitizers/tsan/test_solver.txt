@@ -1,0 +1,24 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=70267)
+  Read of size 4 at 0x7ffc28bd0bc4 by main thread:
+    #0 fem::jacobi_pcg_openmp(CSR const&, std::vector<double, std::allocator<double> > const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&, fem::CgOptions const&, std::vector<double, std::allocator<double> > const&) [clone ._omp_fn.0] tests/correctness/../../src/cpu/solver_openmp.cpp:36 (test_solver+0x406557)
+    #1 GOMP_parallel ../.././libgomp/parallel.c:178 (libgomp.so.1+0x15295)
+    #2 fem::jacobi_pcg(CSR const&, std::vector<double, std::allocator<double> > const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&, fem::CgOptions const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&) tests/correctness/../../src/cpu/solver.cpp:175 (test_solver+0x409681)
+    #3 main tests/correctness/test_solver.cpp:41 (test_solver+0x40de6e)
+
+  Previous write of size 4 at 0x7ffc28bd0bc4 by thread T1:
+    #0 fem::jacobi_pcg_openmp(CSR const&, std::vector<double, std::allocator<double> > const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&, fem::CgOptions const&, std::vector<double, std::allocator<double> > const&) [clone ._omp_fn.0] tests/correctness/../../src/cpu/solver_openmp.cpp:36 (test_solver+0x40656b)
+    #1 gomp_thread_start ../.././libgomp/team.c:125 (libgomp.so.1+0x1da55)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x00000001dbc4)
+
+  Thread T1 (tid=70269, running) created by main thread at:
+    #0 pthread_create ../../.././libsanitizer/tsan/tsan_interceptors_posix.cpp:969 (libtsan.so.0+0x5edc5)
+    #1 gomp_team_start ../.././libgomp/team.c:845 (libgomp.so.1+0x1e06b)
+    #2 fem::jacobi_pcg(CSR const&, std::vector<double, std::allocator<double> > const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&, fem::CgOptions const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&) tests/correctness/../../src/cpu/solver.cpp:175 (test_solver+0x409681)
+    #3 main tests/correctness/test_solver.cpp:41 (test_solver+0x40de6e)
+
+SUMMARY: ThreadSanitizer: data race tests/correctness/../../src/cpu/solver_openmp.cpp:36 in fem::jacobi_pcg_openmp(CSR const&, std::vector<double, std::allocator<double> > const&, std::function<void (CSR const&, std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> >&)> const&, std::vector<double, std::allocator<double> > const&, fem::CgOptions const&, std::vector<double, std::allocator<double> > const&) [clone ._omp_fn.0]
+==================

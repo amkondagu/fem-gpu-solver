@@ -1,0 +1,19 @@
+# started on Mon Nov 30 15:42:32 2026
+
+
+ Performance counter stats for 'build/run_cpu_benchmarks matrices/generated_symmetric_matrices/lap2d_256x256.mtx /home1/11811/emmawang5807/final/fem-gpu-solver/results/final/20261130T184709Z-5fd2042/profiling/cpu-1.csv --solver jacobi_pcg --rhs ones --rtol 1e-8 --max-iterations 50000 --repeats 5 --warmups 1 --repeats 10 --threads 1 --parallel-only --ordering original':
+
+          4,286.24 msec task-clock                #    0.999 CPUs utilized          
+    15,070,101,366      cycles                    #    3.516 GHz                    
+    41,656,828,681      instructions              #    2.76  insn per cycle         
+     1,672,926,885      cache-references          #  390.301 M/sec                  
+        23,268,310      cache-misses              #    1.391 % of all cache refs    
+                16      context-switches          #    3.733 /sec                   
+                 1      cpu-migrations            #    0.233 /sec                   
+
+       4.291094077 seconds time elapsed
+
+       4.243856000 seconds user
+       0.030889000 seconds sys
+
+

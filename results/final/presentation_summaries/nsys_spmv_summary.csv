@@ -1,0 +1,7 @@
+matrix,spmv_gpu_kernel_time_percent
+bcsstk18,46.3
+G3_circuit,53.4
+lap2d_768,62.1
+thermal2,65.0
+Geo_1438,87.3
+Serena,89.5

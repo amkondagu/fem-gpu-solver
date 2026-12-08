@@ -1,0 +1,26 @@
+
+========================================
+MATRIX: bcsstk17
+PATH: matrices/NIST_matrices/bcsstk17.mtx
+========================================
+
+----------------------------------------
+bcsstk17 / warp / memcheck
+START: Mon Nov 30 14:37:36 CST 2026
+----------------------------------------
+========= COMPUTE-SANITIZER
+GPU: NVIDIA A100-PCIE-40GB; memory: 40442 MiB; CUDA runtime: 11040; solver: jacobi_pcg; rhs: known
+bcsstk17: bandwidth 521 -> 763; RCM 33.508 ms
+bcsstk17 / original: n=10974 nnz=428650 setup=1.415 ms
+  repeat 0: 2023.037 ms, 2590 iterations, rel=9.649e-09, converged [OK]
+bcsstk17 / reordered: n=10974 nnz=428650 setup=2.766 ms
+  repeat 0: 2028.306 ms, 2584 iterations, rel=9.953e-09, converged [OK]
+========= ERROR SUMMARY: 0 errors
+END: Mon Nov 30 14:37:41 CST 2026
+EXIT CODE: 0
+
+----------------------------------------
+bcsstk17 / warp / racecheck
+START: Mon Nov 30 14:37:41 CST 2026
+----------------------------------------
+========= COMPUTE-SANITIZER
